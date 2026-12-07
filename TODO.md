@@ -24,3 +24,5 @@ Zgłoszone 07.12.2026 wieczorem (czeka na „rób”):
 - [ ] Staging: dociągnąć wydania 1.3.2, 1.4.0, 1.4.1, 1.4.2 i 1.5.0 (wydane jako [bez-strony], więc nie trafiły ani na main, ani na staging). APK z wydań repo aplikacji, notatki z docs/release-notes/public/, przez tools/add_release.py.
 - [ ] Na przyszłość (repo aplikacji, CI): wydanie z [bez-strony] wysyła APK i releases.json na `staging` zamiast nic nie robić, żeby staging zawsze miał najnowszą wersję, a publikacja na main była tylko scaleniem paczki.
 - [ ] Historia wydań (changelog) niżej: pod sekcję Opinie. Menu „Wersje” przesuwa się odpowiednio; przy przycisku pobierania zostaje mały link „Co nowego w X.Y.Z” do tej sekcji.
+- [ ] Etykieta w hero, wersja PL: „Android · Twoje osobiste centrum zdrowia” (podtytuł PL z marki) zamiast angielskiego „Personal Health Manager”; EN bez zmian. Jeśli na wąskim telefonie łamie się na dwie linie: „Android · Osobiste centrum zdrowia”.
+- [ ] Sekcja „Wygląd” (galeria) nad sekcją pobierania: hero → Wygląd → Pobierz → Funkcje…; kolejność pozycji menu odpowiednio.
