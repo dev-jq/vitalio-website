@@ -351,3 +351,8 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .support h3 { margin: 0 0 4px; font-size: 18px; }
 .support p { margin: 0; color: var(--muted); }
 .support .btn .ico { width: 18px; height: 18px; }
+.support h3 .opt { font-weight: 400; font-size: 15px; color: var(--muted); }
+.support .pay { flex-basis: 100%; margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; opacity: .85; }
+.support .pay .ico { width: 34px; height: 22px; }
+.support .pay .blik { font-weight: 800; letter-spacing: .02em; font-size: 12px; }
+.support .pay .sep { opacity: .6; }
