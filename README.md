@@ -78,6 +78,8 @@ src/ ───────────┘    (PL /, EN /en/, prywatność, mapa 
 - **Statyczny HTML, CSS i odrobina JS** (motyw jasny/ciemny, menu). Lista wydań jest renderowana w HTML przy budowaniu, więc działa bez JavaScriptu i jest czytelna dla wyszukiwarek.
 - **Build bez zależności:** tylko biblioteka standardowa Pythona.
 - **Nowe wydanie bez ręcznej edycji HTML:** CI repozytorium aplikacji po opublikowaniu wersji uruchamia `tools/add_release.py`, który kopiuje APK, liczy rozmiar i SHA-256, dopisuje changelog PL/EN do `releases.json` i wysyła commit. Netlify publikuje resztę.
+- **Szybkość (Core Web Vitals):** CSS i inicjalizacja motywu inline (zero zasobów blokujących), font Inter z własnego serwera z metrykami fontu zastępczego (CLS 0), obrazy WebP w 3 rozmiarach (`srcset`), wczesne ładowanie głównego obrazu, `content-visibility` dla dalszych sekcji. Lighthouse: 100 w wydajności, dostępności, dobrych praktykach i SEO.
+- **SEO:** adresy kanoniczne, `hreflang` PL/EN, Open Graph i Twitter z obrazem 1200×630 dla każdego języka, dane strukturalne (MobileApplication, WebSite, Organization, FAQPage, BreadcrumbList), mapa strony z obrazami.
 - **Dostępność:** natywne akordeony `<details>`, obsługa klawiatury, opisy dla czytników ekranu, poszanowanie `prefers-reduced-motion` i `prefers-color-scheme`.
 
 | Ścieżka | Zawartość |
@@ -88,7 +90,7 @@ src/ ───────────┘    (PL /, EN /en/, prywatność, mapa 
 | `src/` | style, skrypty, font Inter, ikony Lucide, logo i zrzuty ekranu |
 | `tools/build.py` | generator stron |
 | `tools/add_release.py` | dodawanie wydania |
-| `netlify.toml` | build, nagłówki bezpieczeństwa, typ i cache plików APK |
+| `netlify.toml` | build, nagłówki bezpieczeństwa, typ i cache plików APK (CSP z hashami generuje build do `dist/_headers`) |
 
 ### Podgląd lokalny
 

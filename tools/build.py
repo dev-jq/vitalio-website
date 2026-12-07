@@ -13,7 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
-SITE = (os.environ.get("SITE_URL") or os.environ.get("URL") or "").rstrip("/")
+# Adres produkcyjny: kanoniczne linki, Open Graph i mapa strony zawsze wskazują stronę główną (także w podglądach Netlify).
+SITE = (os.environ.get("SITE_URL") or "https://vitalio-android.netlify.app").rstrip("/")
+import hashlib
+import base64
+import re
 DB = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
 RELEASES = DB["releases"]
 LATEST = RELEASES[0]
@@ -27,8 +31,19 @@ MONTHS = {
 }
 
 
+USED_ICONS = set()
+
+
 def icon(name, cls="ico"):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+    """Ikona Lucide jako odwołanie do symbolu w sprite na stronie (jedna kopia ścieżek na stronę)."""
+    USED_ICONS.add(name)
+    return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def sprite():
+    syms = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[n]}</symbol>'
+                   for n in sorted(USED_ICONS))
+    return f'<svg width="0" height="0" class="sprite" aria-hidden="true">{syms}</svg>'
 
 
 def long_date(iso, lang):
@@ -90,7 +105,7 @@ T = {
         ],
         "verify_h": "Sprawdź plik przed instalacją.",
         "verify_t": "Przy każdej wersji podajemy sumę SHA-256 pliku. Wszystkie wersje są podpisane tym samym certyfikatem (SHA-256): ",
-        "g_eyebrow": "Galeria", "g_h": "Zobacz, jak wygląda.", "g_sub": "Zrzuty ekranu z aplikacji na danych przykładowych.",
+        "shot_prefix": "Zrzut ekranu aplikacji Vitalio: ", "g_eyebrow": "Galeria", "g_h": "Zobacz, jak wygląda.", "g_sub": "Zrzuty ekranu z aplikacji na danych przykładowych.",
         "gallery": [("przeglad", "Przegląd"), ("wyniki", "Wyniki badań"), ("parametr", "Wykres parametru"), ("terminy", "Kalendarz"),
                     ("terminy-lista", "Terminy, motyw ciemny"), ("sprawy", "Sprawy"), ("leki", "Leki i zapasy"), ("wzrok", "Wzrok"),
                     ("aktywnosc", "Aktywność"), ("kopie", "Kopie i historia"), ("przeglad-ciemny", "Przegląd, motyw ciemny")],
@@ -171,7 +186,7 @@ T = {
         ],
         "verify_h": "Check the file before installing.",
         "verify_t": "Every version lists the SHA-256 checksum of its file. All versions are signed with the same certificate (SHA-256): ",
-        "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
+        "shot_prefix": "Vitalio app screenshot: ", "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
         "gallery": [("przeglad", "Overview"), ("wyniki", "Lab results"), ("parametr", "Parameter chart"), ("terminy", "Calendar"),
                     ("terminy-lista", "Appointments, dark theme"), ("sprawy", "To-dos"), ("leki", "Medicines and stock"), ("wzrok", "Vision"),
                     ("aktywnosc", "Activity"), ("kopie", "Backups and history"), ("przeglad-ciemny", "Overview, dark theme")],
@@ -214,11 +229,31 @@ IDS = {"pl": {"features": "funkcje", "privacy": "prywatnosc", "versions": "wersj
        "en": {"features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
 
 
-def head(lang, title, desc, path, alternate_pl, alternate_en, extra=""):
-    canon = f'<link rel="canonical" href="{SITE}{path}">' if SITE else ""
-    alts = (f'<link rel="alternate" hreflang="pl" href="{SITE}{alternate_pl}"><link rel="alternate" hreflang="en" href="{SITE}{alternate_en}">'
-            f'<link rel="alternate" hreflang="x-default" href="{SITE}{alternate_pl}">') if SITE else ""
-    og_img = f"{SITE}/assets/img/og.png" if SITE else "/assets/img/og.png"
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};:,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip()
+
+
+def minify_js(js):
+    return "\n".join(l.strip() for l in js.splitlines() if l.strip() and not l.strip().startswith("//"))
+
+
+CSS = minify_css((SRC / "style.css").read_text(encoding="utf-8"))
+THEME_JS = minify_js((SRC / "theme-init.js").read_text(encoding="utf-8"))
+
+
+def csp_hash(text):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode() + "'"
+
+
+def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
+    """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
+    og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}"
+    og_alt = "Vitalio: Twoje zdrowie. Twoje dane." if lang == "pl" else "Vitalio: Your health. Your data."
+    lcp = ('<link rel="preload" as="image" href="/assets/img/shots/przeglad-360.webp" '
+           'imagesrcset="/assets/img/shots/przeglad-240.webp 240w, /assets/img/shots/przeglad-360.webp 360w, /assets/img/shots/przeglad.webp 540w" imagesizes="(max-width: 900px) 168px, 230px" fetchpriority="high">') if preload_lcp else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-theme="light">
 <head>
@@ -226,23 +261,41 @@ def head(lang, title, desc, path, alternate_pl, alternate_en, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{canon}{alts}
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="alternate" hreflang="pl" href="{SITE}{alternate_pl}">
+<link rel="alternate" hreflang="en" href="{SITE}{alternate_en}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{alternate_pl}">
+<script>{THEME_JS}</script>
+<link rel="preload" href="/assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+{lcp}
+<style>{CSS}</style>
 <meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10151F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="Vitalio">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vitalio">
+<meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{og_img}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(og_alt)}">
 <meta property="og:locale" content="{'pl_PL' if lang == 'pl' else 'en_US'}">
+<meta property="og:locale:alternate" content="{'en_US' if lang == 'pl' else 'pl_PL'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{e(og_alt)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme-init.js"></script>
-<link rel="stylesheet" href="/assets/style.css?v={STAMP}">
 {extra}
 </head>"""
 
@@ -256,10 +309,10 @@ def header(lang, here):
     cur_en = ' aria-current="true"' if lang == "en" else ""
     return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="{p}/" aria-label="Vitalio"><img class="logo-light" src="/assets/img/logo-256.png" alt="" width="36" height="36"><img class="logo-dark" src="/assets/img/logo-dark-256.png" alt="" width="36" height="36">Vitalio</a>
+<a class="brand" href="{p}/" aria-label="Vitalio"><img class="logo-light" src="/assets/img/logo-72.webp" alt="" width="36" height="36"><img class="logo-dark" src="/assets/img/logo-dark-72.webp" alt="" width="36" height="36">Vitalio</a>
 <button class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">{icon('menu')}<span class="sr">{e(t['menu'])}</span></button>
 <nav class="main" id="main-nav" aria-label="{e(t['menu'])}">{links}
-<a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" aria-label="{e(t['lang_label'])}"><span{cur_pl}>PL</span>&nbsp;/&nbsp;<span{cur_en}>EN</span></a>
+<a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" title="{e(t['lang_label'])}"><span{cur_pl}>PL</span> / <span{cur_en}>EN</span><span class="sr">: {e(t['lang_label'])}</span></a>
 <button class="icon-btn" id="theme-btn" type="button" aria-label="{e(t['theme'])}" aria-pressed="false"><span class="t-moon">{icon('moon')}</span><span class="t-sun" hidden>{icon('sun')}</span></button>
 </nav></div></header>"""
 
@@ -268,7 +321,7 @@ def footer(lang):
     t = T[lang]
     links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"])
     return f"""<footer><div class="wrap">
-<img class="fl" src="/assets/img/logo-dark-256.png" alt="" width="56" height="56">
+<img class="fl" src="/assets/img/logo-dark-112.webp" alt="" width="56" height="56" loading="lazy">
 <p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
 <p>© {dt.date.today().year} Vitalio · Personal Health Manager</p>
 <nav aria-label="Stopka">{links}</nav>
@@ -280,7 +333,7 @@ def footer(lang):
 
 def notes_html(r, lang, heading=True):
     n = r["notes"][lang]
-    items = "".join(f"<li>{icon('check')}<span>{e(i)}</span></li>" for i in n["items"])
+    items = "".join(f"<li>{e(i)}</li>" for i in n["items"])
     h = f"<h4>{e(n['title'])}</h4>" if heading else ""
     return f'<div class="changes">{h}<ul>{items}</ul></div>'
 
@@ -331,7 +384,7 @@ def install_visual(lang):
     """Makiety (HTML/CSS) kolejnych okien Androida przy instalacji z pliku APK: nic nie straszy, bo wiadomo, czego się spodziewać."""
     m = MOCKS[lang]
     v, size = LATEST["version"], mb(LATEST["size"], lang)
-    logo = '<img src="/assets/img/icon-192.png" alt="" width="40" height="40">'
+    logo = '<img src="/assets/img/logo-72.webp" alt="" width="34" height="34" loading="lazy">'
     n1 = m["m1"]
     s1 = f"""<div class="scr"><div class="notif">{icon('download')}<div><b>{e(n1[0])}</b><span>{e(n1[1].format(v=v, s=size))}</span></div></div>
 <div class="notif-act"><span class="hl">{e(n1[2])}</span></div></div>"""
@@ -350,23 +403,43 @@ def install_visual(lang):
     return f"""<div class="install-visual"><h3 class="mb">{e(m['h'])}</h3><ol class="mocks">{items}</ol><p class="meta">{e(m['note'])}</p></div>"""
 
 
+def shot_img(k, alt, sizes, priority=None, lazy=False):
+    """Zrzut ekranu z wariantami 360/540 px: telefon pobiera mniejszy plik."""
+    extra = (f' fetchpriority="{priority}"' if priority else "") + (' loading="lazy" decoding="async"' if lazy else "")
+    return (f'<img src="/assets/img/shots/{k}-360.webp" srcset="/assets/img/shots/{k}-240.webp 240w, /assets/img/shots/{k}-360.webp 360w, /assets/img/shots/{k}.webp 540w" '
+            f'sizes="{sizes}" alt="{e(alt)}" width="540" height="1086"{extra}>')
+
+
 def home(lang):
     t, ids = T[lang], IDS[lang]
     L = LATEST
     v = L["version"]
     path = "/" if lang == "pl" else "/en/"
-    ld = {
-        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vitalio",
-        "operatingSystem": f"Android {L['minAndroid']}+", "applicationCategory": "HealthApplication",
-        "softwareVersion": v, "datePublished": L["date"], "fileSize": mb(L["size"], "en"), "inLanguage": "pl",
-        "description": t["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"},
-    }
-    if SITE:
-        ld["downloadUrl"] = f"{SITE}/{L['file']}"
-        ld["url"] = f"{SITE}{path}"
-        ld["image"] = f"{SITE}/assets/img/logo-256.png"
+    url = f"{SITE}{path}"
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Vitalio", "url": f"{SITE}/",
+           "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/icon-512.png", "width": 512, "height": 512}}
+    site = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Vitalio",
+            "inLanguage": ["pl-PL", "en"], "publisher": {"@id": f"{SITE}/#org"}}
+    page = {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": t["title"], "description": t["desc"],
+            "inLanguage": "pl-PL" if lang == "pl" else "en", "isPartOf": {"@id": f"{SITE}/#website"},
+            "about": {"@id": f"{SITE}/#app"}, "primaryImageOfPage": f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}",
+            "dateModified": L["date"]}
+    app = {"@type": "MobileApplication", "@id": f"{SITE}/#app", "name": "Vitalio", "alternateName": "Vitalio Personal Health Manager",
+           "description": t["desc"], "url": url, "operatingSystem": f"Android {L['minAndroid']}+",
+           "applicationCategory": "HealthApplication", "applicationSubCategory": "Personal Health Record",
+           "softwareVersion": v, "datePublished": RELEASES[-1]["date"], "dateModified": L["date"],
+           "downloadUrl": f"{SITE}/{L['file']}", "installUrl": f"{SITE}/{L['file']}", "fileSize": mb(L["size"], "en"),
+           "releaseNotes": f"{url}#v{v.replace('.', '-')}", "inLanguage": "pl-PL", "isAccessibleForFree": True,
+           "permissions": "none" if lang == "en" else "brak (aplikacja nie ma uprawnienia do internetu)",
+           "featureList": [f[1] for f in t["features"]],
+           "screenshot": [f"{SITE}/assets/img/shots/{k}.webp" for k in ("przeglad", "wyniki", "terminy", "aktywnosc")],
+           "image": f"{SITE}/assets/img/icon-512.png", "publisher": {"@id": f"{SITE}/#org"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN", "availability": "https://schema.org/InStock"}}
+    faq = {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": page["inLanguage"],
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(a)}} for q, a in t["faq"]]}
+    ld = {"@context": "https://schema.org", "@graph": [org, site, page, app, faq]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-    out = [head(lang, t["title"], t["desc"], path, "/", "/en/", extra), "<body>", header(lang, "home"), '<main id="main">']
+    out = [head(lang, t["title"], t["desc"], path, "/", "/en/", extra, preload_lcp=True), "<body>", "<!--SPRITE-->", header(lang, "home"), '<main id="main">']
 
     shots = t["shots_alt"]
     perks = "".join(f"<li>{icon(i)}{e(l)}</li>" for i, l in t["perks"])
@@ -379,10 +452,10 @@ def home(lang):
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <ul class="perks">{perks}</ul>
 </div>
-<div class="phones" aria-hidden="false">
-<div class="phone side left"><img src="/assets/img/shots/wyniki.webp" alt="{e(shots['wyniki'])}" width="540" height="1086" fetchpriority="high"></div>
-<div class="phone mid"><img src="/assets/img/shots/przeglad.webp" alt="{e(shots['przeglad'])}" width="540" height="1086" fetchpriority="high"></div>
-<div class="phone side right"><img src="/assets/img/shots/aktywnosc.webp" alt="{e(shots['aktywnosc'])}" width="540" height="1086"></div>
+<div class="phones">
+<div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
+<div class="phone mid">{shot_img('przeglad', shots['przeglad'], '(max-width: 420px) 150px, (max-width: 900px) 168px, 230px', 'high')}</div>
+<div class="phone side right">{shot_img('aktywnosc', shots['aktywnosc'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
 </div>
 </div></section>""")
 
@@ -392,14 +465,14 @@ def home(lang):
         rv = r["version"]
         badge = f'<span class="badge">{e(t["latest"])}</span>' if i == 0 else ""
         hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}"{' open' if i == 0 else ''}>
-<summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d">{short_date(r['date'], lang)} · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
+<summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
 <div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
 <a class="btn btn-ghost btn-block" href="/{r['file']}" download>{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
 </details>""")
     out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="dl-h"><div class="wrap">
 <p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
 <article class="release-card">
-<div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date">{long_date(L['date'], lang)}</p></div><span class="badge">{e(t['latest'])}</span></div>
+<div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
 <div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
 <a class="btn btn-primary btn-block" href="/{L['file']}" download>{icon('download')}{e(t['dl_apk'])}</a>
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
@@ -409,7 +482,7 @@ def home(lang):
 </div></section>""")
 
     cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
-    out.append(f"""<section id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
+    out.append(f"""<section class="cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
 <p class="eyebrow">{e(t['f_eyebrow'])}</p><h2 id="f-h">{e(t['f_h'])}</h2><p class="sub">{e(t['f_sub'])}</p>
 <div class="grid">{cards}</div></div></section>""")
 
@@ -420,13 +493,13 @@ def home(lang):
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
 </div></section>""")
 
-    gal = "".join(f'<li><figure class="fig"><div class="phone"><img src="/assets/img/shots/{k}.webp" alt="{e(c)}" width="540" height="1086" loading="lazy"></div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
-    out.append(f"""<section class="alt" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
+    gal = "".join(f'<li><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
+    out.append(f"""<section class="alt cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
 <p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
 <ul class="gallery" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul></div></section>""")
 
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
-    out.append(f"""<section id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
+    out.append(f"""<section class="cv" id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
 <p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
 {install_visual(lang)}
 <div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
@@ -435,7 +508,7 @@ def home(lang):
 </div></section>""")
 
     faqs = "".join(f'<details class="acc"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for q, a in t["faq"])
-    out.append(f"""<section class="alt" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
+    out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
@@ -486,12 +559,24 @@ def privacy(lang):
     path = t["privacy_url"]
     body = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{p}</li>' for p in ps)}</ul>" for h, ps in PRIVACY[lang])
     upd = ("Ostatnia aktualizacja: " if lang == "pl" else "Last updated: ") + short_date(PRIVACY_DATE, lang)
-    return "\n".join([head(lang, t["pp_title"], t["desc"], path, "/prywatnosc/", "/en/privacy/"), "<body>", header(lang, "doc"),
-                      f'<main id="main" class="doc"><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
+    bc = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": f"{SITE}{path}#page", "url": f"{SITE}{path}", "name": t["pp_title"], "inLanguage": "pl-PL" if lang == "pl" else "en",
+         "isPartOf": {"@id": f"{SITE}/#website"}, "dateModified": PRIVACY_DATE},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Vitalio", "item": f"{SITE}{t['prefix']}/"},
+            {"@type": "ListItem", "position": 2, "name": t["pp_h"], "item": f"{SITE}{path}"}]}]}
+    extra = f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>'
+    return "\n".join([head(lang, t["pp_title"], t["desc"], path, "/prywatnosc/", "/en/privacy/", extra), "<body>", "<!--SPRITE-->", header(lang, "doc"),
+                      f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
 PRIVACY_DATE = "2026-12-07"
 STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
+
+
+def minify_html(h):
+    """Usuwa zbędne odstępy między znacznikami (bez dotykania <pre>, którego strona nie używa)."""
+    return re.sub(r">\s+<", "><", re.sub(r"\n\s*", "\n", h)).strip()
 
 
 def main():
@@ -500,38 +585,44 @@ def main():
     (DIST / "assets").mkdir(parents=True)
     shutil.copytree(SRC / "assets" / "fonts", DIST / "assets" / "fonts")
     shutil.copy(ROOT / "LICENSES" / "inter-OFL-1.1.txt", DIST / "assets" / "fonts" / "OFL.txt")
-    shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img")
-    for f in ("style.css", "app.js", "theme-init.js"):
-        shutil.copy(SRC / f, DIST / "assets" / f)
+    shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img", ignore=shutil.ignore_patterns("logo-256.png", "logo-dark-256.png"))
+    (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
+    shutil.copy(SRC / "favicon.ico", DIST / "favicon.ico")
     shutil.copytree(ROOT / "apk", DIST / "apk")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
-    for p, content in pages.items():
-        out = DIST / p
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(content, encoding="utf-8")
-    nf = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/404.html", "/", "/en/"), "<body>", header("pl", "doc"),
+    pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
                     '<a href="/">Wróć na stronę główną</a> albo <a href="/#wersje">pobierz najnowszą wersję</a>.</p>'
                     '<p lang="en">Page not found. <a href="/en/">Go to the home page</a>.</p></main>', footer("pl")])
-    (DIST / "404.html").write_text(nf, encoding="utf-8")
+    sp = sprite()
+    for p, content in pages.items():
+        out = DIST / p
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(minify_html(content.replace("<!--SPRITE-->", sp)), encoding="utf-8")
+    # CSP z hashami jedynego inline CSS i skryptu motywu (bez 'unsafe-inline').
+    csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) +
+           "; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
+    (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
-        "name": "Vitalio", "short_name": "Vitalio", "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
-                                                         {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
-        "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}), encoding="utf-8")
-    robots = "User-agent: *\nAllow: /\n" + (f"Sitemap: {SITE}/sitemap.xml\n" if SITE else "")
-    (DIST / "robots.txt").write_text(robots, encoding="utf-8")
-    if SITE:
-        today = dt.date.today().isoformat()
-        urls = [("/", "/en/"), ("/prywatnosc/", "/en/privacy/")]
-        items = []
-        for pl, en in urls:
-            for loc in (pl, en):
-                items.append(f"<url><loc>{SITE}{loc}</loc><lastmod>{today}</lastmod>"
-                             f'<xhtml:link rel="alternate" hreflang="pl" href="{SITE}{pl}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/></url>')
-        (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                                          'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(items) + "</urlset>\n", encoding="utf-8")
-    print(f"Zbudowano dist/ (wersja {LATEST['version']}, wydań: {len(RELEASES)}, adres: {SITE or 'względny'})")
+        "name": "Vitalio", "short_name": "Vitalio", "description": T["pl"]["desc"], "start_url": "/", "lang": "pl",
+        "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+        "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE}
+    items = []
+    for pl, en in (("/", "/en/"), ("/prywatnosc/", "/en/privacy/")):
+        for loc in (pl, en):
+            img = "".join(f"<image:image><image:loc>{SITE}/assets/img/shots/{k}.webp</image:loc></image:image>"
+                          for k in ("przeglad", "wyniki", "terminy", "aktywnosc")) if loc in ("/", "/en/") else ""
+            items.append(f"<url><loc>{SITE}{loc}</loc><lastmod>{lastmod[loc]}</lastmod>"
+                         f'<xhtml:link rel="alternate" hreflang="pl" href="{SITE}{pl}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>'
+                         f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{pl}"/>{img}</url>')
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+                                      + "".join(items) + "</urlset>\n", encoding="utf-8")
+    print(f"Zbudowano dist/ (wersja {LATEST['version']}, wydań: {len(RELEASES)}, adres: {SITE})")
 
 
 if __name__ == "__main__":
