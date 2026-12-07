@@ -2,6 +2,138 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.5.0",
+      "date": "2026-12-07",
+      "file": "apk/vitalio-1.5.0.apk",
+      "size": 3547249,
+      "sha256": "da24994676f46bbc4cdb59514408e3fb5d699bfe39fc06d82a870735db88659e",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Nowe 7 filarów zdrowia",
+          "items": [
+            "Odświeżona instrukcja „Człowiek 2.0”: siedem filarów z zasadami „Rób” i „Unikaj”",
+            "Źródła zaleceń dostępne na dole zakładki",
+            "Spokojniejsze dotknięcie przy rozwijaniu spraw"
+          ]
+        },
+        "en": {
+          "title": "New 7 pillars of health",
+          "items": [
+            "Refreshed \"Human 2.0\" guide: seven pillars with Do and Avoid tips",
+            "Sources for the recommendations at the bottom of the tab",
+            "Calmer touch feedback when expanding tasks"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-07",
+      "file": "apk/vitalio-1.4.2.apk",
+      "size": 3546029,
+      "sha256": "5e77eeacf36099fe240bc615ec78a89f3765dfa95c280acdc7aea06d7702760b",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Kopiowanie i poprawki",
+          "items": [
+            "Przytrzymaj wartość, np. grupę krwi albo receptę na okulary, żeby skopiować ją do schowka",
+            "Wykres pomiarów także przy jednym pomiarze",
+            "Wygodniejsze menu „Więcej” i uporządkowane ustawienia"
+          ]
+        },
+        "en": {
+          "title": "Copying and fixes",
+          "items": [
+            "Long-press a value, such as your blood type or glasses prescription, to copy it",
+            "Measurement chart even with a single reading",
+            "Easier More menu and tidier settings"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-07",
+      "file": "apk/vitalio-1.4.1.apk",
+      "size": 3546029,
+      "sha256": "463fb14f82590b50eb47055f22b01d98985ae9e9beda17d62b29c29654f41f7f",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Drobne usprawnienia",
+          "items": [
+            "Możliwość dobrowolnego wsparcia autora w ustawieniach i w menu „Więcej”",
+            "Podpowiedzi przy listach, których kolejność można zmieniać"
+          ]
+        },
+        "en": {
+          "title": "Small improvements",
+          "items": [
+            "Option to voluntarily support the author in settings and in the More menu",
+            "Hints on lists you can reorder"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-07",
+      "file": "apk/vitalio-1.4.0.apk",
+      "size": 3546029,
+      "sha256": "3518dcddd3499f23c3f47d81c6feb7a2cc86b0f1dc752fc59abe59b2c554c709",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Pomiary domowe i dziennik objawów",
+          "items": [
+            "Nowy moduł Pomiary domowe: ciśnienie, tętno, glukoza i masa ciała, ze średnimi i wykresami",
+            "Nowy moduł Dziennik objawów: wpisy z nasileniem i czasem trwania, historia i trend",
+            "Podsumowanie pomiarów i objawów w karcie wizyty",
+            "Znaczniki na wykresach do włączenia, dodania i poprawienia w ustawieniach",
+            "Przypomnienie co 3 miesiące o sprawdzeniu nowej wersji"
+          ]
+        },
+        "en": {
+          "title": "Home measurements and symptom diary",
+          "items": [
+            "New Home measurements module: blood pressure, pulse, glucose and weight, with averages and charts",
+            "New Symptom diary module: entries with severity and duration, history and trend",
+            "Measurements and symptoms summary in the visit card",
+            "Chart markers you can toggle, add and edit in settings",
+            "A reminder every 3 months to check for a new version"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-12-07",
+      "file": "apk/vitalio-1.3.2.apk",
+      "size": 3464105,
+      "sha256": "e523b03546b170b31fb275b412c93ca430370fb59aa94bcdc19a23fc1109b755",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Badania wzroku z jednej wizyty w jednym wpisie",
+          "items": [
+            "Wyniki badań wzroku z tej samej wizyty łączą się w jeden wpis, także te zapisane wcześniej",
+            "Import przez czat AI tworzy jeden wiersz na jedną wizytę",
+            "W ustawieniach przycisk prowadzący do strony z nowymi wersjami"
+          ]
+        },
+        "en": {
+          "title": "Eye exams from one visit in a single entry",
+          "items": [
+            "Eye exam results from the same visit are merged into one entry, including ones saved earlier",
+            "AI chat import creates one row per visit",
+            "A button in Settings opens the page with new versions"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.3.1",
       "date": "2026-12-06",
       "file": "apk/vitalio-1.3.1.apk",
