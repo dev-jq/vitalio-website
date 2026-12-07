@@ -96,7 +96,7 @@ section { padding: 64px 0; background: var(--bg); }
 section.alt { background: var(--surface); }
 .eyebrow { color: var(--red); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 800; }
-.sub { color: var(--muted); font-size: 18px; margin: 0 0 32px; max-width: 40em; }
+.sub { color: var(--muted); font-size: 18px; margin: 0 0 32px; max-width: 48em; }
 h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
 
 /* Centrum pobierania */
@@ -284,3 +284,8 @@ section .faq details.acc.faq-hl { background: var(--green-bg); box-shadow: 0 0 0
 /* Menu z 5 pozycjami: ciaśniej na średnich ekranach */
 @media (max-width: 1100px) and (min-width: 761px) { nav.main a, .icon-btn { padding: 8px 8px; font-size: 14px; } }
 @media (max-width: 900px) and (min-width: 761px) { .brand { font-size: 0; gap: 0; } }
+
+/* Opinie: stan pusty (bez wymyślonych recenzji) */
+.reviews-empty { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; max-width: 760px; padding: 24px; border-radius: var(--r-lg);
+  border: 1.5px dashed color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--bg); }
+.reviews-empty p { margin: 0; color: var(--muted); }

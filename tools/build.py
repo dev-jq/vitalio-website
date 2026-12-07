@@ -193,8 +193,11 @@ T = {
             ("icon:user-check", "Człowiek", "Pomysł, decyzje, testy na telefonie i akceptacja każdej wersji", "human"),
         ],
         "tip_hint": "Stuknij lub najedź, aby zobaczyć rolę.",
+        "r_eyebrow": "Opinie", "r_h": "Co mówią użytkownicy.",
+        "r_empty_h": "Opinie pojawią się wkrótce",
+        "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
         "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
-        "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka całej rodziny miały być w jednym miejscu, bez kont, chmury i reklam. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
+        "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont, chmury i reklam. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
         "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
         "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC. Claude, ChatGPT, GitHub i Netlify są znakami towarowymi ich właścicieli; strona nie jest z nimi powiązana ani przez nie wspierana.",
@@ -321,16 +324,19 @@ T = {
             ("icon:user-check", "Human", "Idea, decisions, on-device testing and approval of every version", "human"),
         ],
         "tip_hint": "Tap or hover to see the role.",
+        "r_eyebrow": "Reviews", "r_h": "What users say.",
+        "r_empty_h": "Reviews coming soon",
+        "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
         "a_eyebrow": "About", "a_h": "Why Vitalio?",
-        "about": ["Vitalio started as a private project: a family's lab results, appointments, medicines and prevention in one place, without accounts, cloud or ads. It grew into a full app that we share for free.",
+        "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts, cloud or ads. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
         "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
         "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC. Claude, ChatGPT, GitHub and Netlify are trademarks of their respective owners; this site is not affiliated with or endorsed by them.",
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
 }
-IDS = {"pl": {"security": "bezpieczenstwo", "features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
-       "en": {"security": "security", "features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
+IDS = {"pl": {"reviews": "opinie", "security": "bezpieczenstwo", "features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
+       "en": {"reviews": "reviews", "security": "security", "features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
 
 
 def minify_css(css):
@@ -640,7 +646,11 @@ def home(lang):
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
-    out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
+    out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
+<p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
+<div class="reviews-empty"><span class="ibox">{icon('message-square-quote')}</span><div><h3>{e(t['r_empty_h'])}</h3><p>{e(t['r_empty'])}</p></div></div>
+</div></section>""")
+    out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
 <p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p>
