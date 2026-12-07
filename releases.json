@@ -1,0 +1,153 @@
+{
+  "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
+  "releases": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-06",
+      "file": "apk/vitalio-1.3.1.apk",
+      "size": 3464109,
+      "sha256": "e1b0e8610c0f86827842a8b5115288c752fc8f90e46674b3e670b47e736ffe91",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Nowy wygląd terminarza",
+          "items": [
+            "Miękkie kolory etykiet w kalendarzu i na listach, w jasnym i ciemnym motywie",
+            "Wyraźny dzień dzisiejszy i wybrany, przygaszone terminy minione",
+            "Lista terminów w jednej karcie, na czerwono tylko „dziś” i „jutro”",
+            "Kafle podsumowania z ikonami i mniejszy przycisk „Nowy termin”"
+          ]
+        },
+        "en": {
+          "title": "Refreshed calendar",
+          "items": [
+            "Soft label colours in the calendar and lists, in light and dark mode",
+            "Clear markers for today and the selected day, past appointments dimmed",
+            "Appointment list in a single card, only “today” and “tomorrow” highlighted",
+            "Summary tiles with icons and a smaller “New appointment” button"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-06",
+      "file": "apk/vitalio-1.3.0.apk",
+      "size": 3464105,
+      "sha256": "59ddc656f85b8c4f434202eefdc248f26a79f806fd6d51a872f28700d992069c",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Własne etykiety i historia kopii",
+          "items": [
+            "Własne etykiety terminów z dowolnym kolorem, zmiana nazwy i ukrywanie wbudowanych",
+            "Filtr terminów po stuknięciu w legendę kalendarza",
+            "Stan kopii zapasowej i historia importów oraz eksportów",
+            "Przypomnienie, gdy kopii brak albo ma ponad 30 dni",
+            "Skróty w wolnych miejscach dolnego paska"
+          ]
+        },
+        "en": {
+          "title": "Custom labels and backup history",
+          "items": [
+            "Custom appointment labels with any colour; rename or hide the built-in ones",
+            "Filter appointments by tapping the calendar legend",
+            "Backup status and a history of imports and exports",
+            "A reminder when there is no backup or the last one is older than 30 days",
+            "Shortcuts fill free spots in the bottom bar"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-06",
+      "file": "apk/vitalio-1.2.0.apk",
+      "size": 3398569,
+      "sha256": "c66f35e23d8f6f7f570820a8b4359cf475ac481a922b87da36fca129a0c2fd7e",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Bezpieczeństwo danych i nowe Sprawy",
+          "items": [
+            "Kopia zapasowa może być zaszyfrowana hasłem (AES-256), a zapis jest sprawdzany przez ponowny odczyt",
+            "Punkty przywracania: powrót do stanu sprzed importu kopii",
+            "Wyniki w innych jednostkach (np. mmol/l) przeliczane według parametru, z zachowaniem oryginału",
+            "Aplikacja nie otwiera się bez blokady ekranu telefonu, powiadomienia nie pokazują treści na zablokowanym ekranie",
+            "Nowe Sprawy: wyszukiwanie, sortowanie i lista w jednej karcie",
+            "Mniejszy plik APK"
+          ]
+        },
+        "en": {
+          "title": "Data security and redesigned To-dos",
+          "items": [
+            "Backups can be encrypted with a password (AES-256) and every write is verified by reading it back",
+            "Restore points: go back to the state before importing a backup",
+            "Results in other units (e.g. mmol/l) are converted per parameter, keeping the original value",
+            "The app does not open without a screen lock on the phone, notifications hide their content on the lock screen",
+            "Redesigned To-dos: search, sorting and a single-card list",
+            "Smaller APK"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "file": "apk/vitalio-1.1.0.apk",
+      "size": 9657998,
+      "sha256": "6b76975a0afb635a5581492f2f4bb0fe6a1a96ed42ace0d589c80911ebfce06c",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Daty wykonania i tętno",
+          "items": [
+            "Sprawy zapamiętują datę wykonania",
+            "Treningi mają opcjonalne średnie tętno",
+            "Pełna zgodność kopii zapasowej z wcześniejszym prototypem"
+          ]
+        },
+        "en": {
+          "title": "Completion dates and heart rate",
+          "items": [
+            "To-dos remember when they were completed",
+            "Workouts have an optional average heart rate",
+            "Full backup compatibility with the earlier prototype"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "file": "apk/vitalio-1.0.0.apk",
+      "size": 9657998,
+      "sha256": "5f685219a4e69038fd95fe744a945760d40c644187342585a5fb9783275cfd2e",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Pierwsze oficjalne wydanie",
+          "items": [
+            "Wyniki badań: ok. 120 parametrów z normami zależnymi od płci, wykresy w czasie i wskaźniki wyliczane automatycznie",
+            "Wydruk PDF dla lekarza i wyniki ze zdjęcia przez dowolny czat AI",
+            "Terminy, sprawy i karta wizyty z pytaniami do lekarza",
+            "Leki i suplementy z prognozą zapasu",
+            "Stomatologia, wzrok, aktywność i płodność jako moduły do włączenia",
+            "Działa bez internetu i bez konta, blokada odciskiem palca lub PIN-em telefonu"
+          ]
+        },
+        "en": {
+          "title": "First official release",
+          "items": [
+            "Lab results: about 120 parameters with sex-specific ranges, charts over time and automatically calculated indices",
+            "One-page PDF for your doctor and results from a photo via any AI chat",
+            "Appointments, to-dos and a visit card with questions for the doctor",
+            "Medicines and supplements with stock forecast",
+            "Dental care, vision, activity and fertility as optional modules",
+            "Works offline and without an account, locked with fingerprint or phone PIN"
+          ]
+        }
+      }
+    }
+  ]
+}

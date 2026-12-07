@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""Buduje statyczną stronę Vitalio do dist/ (PL: /, EN: /en/). Tylko biblioteka standardowa Pythona.
+
+Dane: releases.json (wydania), src/ (style, skrypty, ikony, obrazy), apk/ (pliki APK).
+Adres strony: zmienna SITE_URL albo URL (ustawiana przez Netlify), domyślnie względne linki bez kanonicznego adresu.
+"""
+import datetime as dt
+import html
+import json
+import os
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC, DIST = ROOT / "src", ROOT / "dist"
+SITE = (os.environ.get("SITE_URL") or os.environ.get("URL") or "").rstrip("/")
+DB = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
+RELEASES = DB["releases"]
+LATEST = RELEASES[0]
+CERT = DB.get("certificateSha256", "")
+ICONS = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "icons").glob("*.svg")}
+e = html.escape
+
+MONTHS = {
+    "pl": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+}
+
+
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def long_date(iso, lang):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {MONTHS['pl'][d.month - 1]} {d.year}" if lang == "pl" else f"{MONTHS['en'][d.month - 1]} {d.day}, {d.year}"
+
+
+def short_date(iso, lang):
+    d = dt.date.fromisoformat(iso)
+    return d.strftime("%d.%m.%Y") if lang == "pl" else d.isoformat()
+
+
+def mb(n, lang):
+    s = f"{n / 1048576:.1f}"
+    return (s.replace(".", ",") if lang == "pl" else s) + " MB"
+
+
+T = {
+    "pl": {
+        "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
+        "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
+        "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
+        "skip": "Przejdź do treści", "nav": [("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#wersje", "Wersje")],
+        "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
+        "pill": "Personal Health Manager · Android", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
+        "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
+        "cta": "Pobierz Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
+        "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
+        "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
+        "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Wybierz najnowszą wersję lub sprawdź historię rozwoju aplikacji.",
+        "latest": "Najnowsza", "apk_release": "APK · Release", "dl_apk": "Pobierz APK", "whats_new": "Co nowego w tej wersji?",
+        "size": "Rozmiar", "req": "Wymagania", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} lub nowszy",
+        "history": "Historia wydań", "dl_ver": "Pobierz wersję {v}", "install_link": "Jak zainstalować aplikację z pliku APK?",
+        "verify_link": "Jak sprawdzić, że plik jest oryginalny?",
+        "older_note": "Zalecamy zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa.",
+        "f_eyebrow": "Funkcjonalności", "f_h": "Całe Twoje zdrowie w jednym miejscu.",
+        "f_sub": "Moduły włączasz według potrzeb. Każdy działa w całości na telefonie.",
+        "features": [
+            ("flask-conical", "Wyniki badań", "Historia, wykresy, trendy i normy."),
+            ("calendar-days", "Terminy", "Kalendarz wizyt i przypomnienia."),
+            ("list-checks", "Sprawy", "Zadania i pytania do lekarzy."),
+            ("pill", "Leki", "Dawkowanie i kontrola zapasów."),
+            ("leaf", "Suplementy", "Twój plan suplementacji."),
+            ("footprints", "Aktywność", "Treningi i monitorowanie postępów."),
+            ("dna", "Płodność", "Monitoring i historia badań."),
+            ("tooth", "Stomatologia", "Historia leczenia i profilaktyka."),
+            ("eye", "Wzrok", "Recepty okularowe i wyniki badań."),
+            ("book-open", "Filary zdrowia", "Holistyczne podejście do profilaktyki."),
+        ],
+        "p_eyebrow": "Privacy first", "p_h": "Twoje dane należą do Ciebie.",
+        "p_sub": "Vitalio nie ma serwera, konta ani reklam. Nie ma też uprawnienia do internetu, więc nie może niczego wysłać.",
+        "privacy": [
+            ("wifi-off", "Działa bez internetu", "Aplikacja nie ma uprawnienia do sieci: korzystasz z niej niezależnie od połączenia."),
+            ("shield-check", "Prywatność od podstaw", "Dane zdrowotne przechowywane lokalnie na urządzeniu, bez chmury Androida."),
+            ("user-round", "Bez rejestracji", "Nie potrzebujesz konta ani logowania do zewnętrznego serwisu."),
+            ("fingerprint", "Ochrona dostępu", "Opcjonalna blokada odciskiem palca lub PIN-em telefonu."),
+            ("database-backup", "Kontrola nad danymi", "Samodzielnie tworzysz i przywracasz kopie zapasowe, także zaszyfrowane hasłem."),
+            ("sliders-horizontal", "Personalizacja", "Dopasuj moduły i wygląd do swoich potrzeb."),
+        ],
+        "verify_h": "Sprawdź plik przed instalacją.",
+        "verify_t": "Przy każdej wersji podajemy sumę SHA-256 pliku. Wszystkie wersje są podpisane tym samym certyfikatem (SHA-256): ",
+        "g_eyebrow": "Galeria", "g_h": "Zobacz, jak wygląda.", "g_sub": "Zrzuty ekranu z aplikacji na danych przykładowych.",
+        "gallery": [("przeglad", "Przegląd"), ("wyniki", "Wyniki badań"), ("parametr", "Wykres parametru"), ("terminy", "Kalendarz"),
+                    ("terminy-lista", "Terminy, motyw ciemny"), ("sprawy", "Sprawy"), ("leki", "Leki i zapasy"), ("wzrok", "Wzrok"),
+                    ("aktywnosc", "Aktywność"), ("kopie", "Kopie i historia"), ("przeglad-ciemny", "Przegląd, motyw ciemny")],
+        "i_eyebrow": "Instalacja", "i_h": "Instalacja i aktualizacja.",
+        "i_sub": "Vitalio nie pochodzi ze Sklepu Play, dlatego instalujesz go z pliku APK. To zajmuje minutę.",
+        "install_h": "Pierwsza instalacja",
+        "install": [
+            ("Pobierz plik APK", "Stuknij „Pobierz APK” na telefonie z Androidem 8.0 lub nowszym."),
+            ("Otwórz pobrany plik", "Z powiadomienia o pobraniu albo z folderu Pobrane."),
+            ("Zezwól na instalację", "Android zapyta o zgodę dla przeglądarki lub menedżera plików. Zgoda dotyczy tylko tej aplikacji, możesz ją potem wyłączyć."),
+            ("Zainstaluj", "Jeśli pojawi się Google Play Protect, wybierz „Zainstaluj mimo to” albo skanowanie. Aplikacji nie ma w Sklepie Play, więc Android jej nie zna."),
+        ],
+        "update_h": "Aktualizacja",
+        "update": [
+            ("Zrób kopię zapasową", "Ustawienia, Dane, Eksport. Dobrze trzymać ją poza telefonem."),
+            ("Pobierz nowszą wersję", "Vitalio nie aktualizuje się sam: nowe wersje są zawsze na tej stronie."),
+            ("Zainstaluj na obecną", "Wybierz „Aktualizuj”. Nie odinstalowuj starej wersji: dane zostają na miejscu."),
+        ],
+        "update_note": "Każda wersja jest podpisana tym samym kluczem, więc instaluje się na poprzednią bez utraty danych.",
+        "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
+        "faq": [
+            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy."]),
+            ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Aplikacja jest bezpłatna i niezależna. Dystrybucja przez tę stronę nie wymaga konta Google ani zgody na dodatkowe usługi."]),
+            ("Czy aplikacja wysyła gdzieś moje dane?", ["Nie. Vitalio nie ma uprawnienia do internetu, więc technicznie nie może niczego wysłać. Dane opuszczają telefon tylko wtedy, gdy sam zapiszesz kopię albo udostępnisz plik."]),
+            ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
+            ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia, Dane, Eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
+            ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia, O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
+            ("Czy jest wersja na iPhone'a?", ["Nie. Vitalio działa na Androidzie 8.0 lub nowszym."]),
+            ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje informacje i pomaga przygotować się do wizyty. Nie jest wyrobem medycznym i nie zastępuje porady lekarza."]),
+        ],
+        "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
+        "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka całej rodziny miały być w jednym miejscu, bez kont, chmury i reklam. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
+                  "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
+        "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
+        "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC.",
+        "pp_title": "Polityka prywatności: Vitalio", "pp_h": "Polityka prywatności",
+    },
+    "en": {
+        "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
+        "title": "Vitalio: offline health record app for Android, no account needed",
+        "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
+        "skip": "Skip to content", "nav": [("#features", "Features"), ("#privacy", "Privacy"), ("#versions", "Versions")],
+        "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
+        "pill": "Personal Health Manager · Android", "h1a": "Your health.", "h1b": "Your data.",
+        "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
+        "cta": "Download Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Free",
+        "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
+        "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
+        "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "Get the latest version or browse the release history.",
+        "latest": "Latest", "apk_release": "APK · Release", "dl_apk": "Download APK", "whats_new": "What's new in this version?",
+        "size": "Size", "req": "Requires", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} or newer",
+        "history": "Release history", "dl_ver": "Download version {v}", "install_link": "How to install an app from an APK file?",
+        "verify_link": "How to check the file is genuine?",
+        "older_note": "We recommend always using the latest version: it includes all fixes, including security ones.",
+        "f_eyebrow": "Features", "f_h": "All your health in one place.",
+        "f_sub": "Turn on the modules you need. Everything runs entirely on your phone.",
+        "features": [
+            ("flask-conical", "Lab results", "History, charts, trends and ranges."),
+            ("calendar-days", "Appointments", "Visit calendar and reminders."),
+            ("list-checks", "To-dos", "Tasks and questions for your doctors."),
+            ("pill", "Medicines", "Dosage and stock tracking."),
+            ("leaf", "Supplements", "Your supplement plan."),
+            ("footprints", "Activity", "Workouts and progress."),
+            ("dna", "Fertility", "Monitoring and test history."),
+            ("tooth", "Dental care", "Treatment history and prevention."),
+            ("eye", "Vision", "Glasses prescriptions and eye exams."),
+            ("book-open", "Health pillars", "A holistic approach to prevention."),
+        ],
+        "p_eyebrow": "Privacy first", "p_h": "Your data belongs to you.",
+        "p_sub": "Vitalio has no server, no account and no ads. It doesn't even have the internet permission, so it can't send anything.",
+        "privacy": [
+            ("wifi-off", "Works offline", "The app has no network permission: use it regardless of your connection."),
+            ("shield-check", "Private by design", "Health data is stored locally on your device, without Android cloud backup."),
+            ("user-round", "No sign-up", "No account and no login to any external service."),
+            ("fingerprint", "Access protection", "Optional lock with fingerprint or phone PIN."),
+            ("database-backup", "You control your data", "Create and restore backups yourself, optionally password-encrypted."),
+            ("sliders-horizontal", "Personalisation", "Choose the modules and look that suit you."),
+        ],
+        "verify_h": "Check the file before installing.",
+        "verify_t": "Every version lists the SHA-256 checksum of its file. All versions are signed with the same certificate (SHA-256): ",
+        "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
+        "gallery": [("przeglad", "Overview"), ("wyniki", "Lab results"), ("parametr", "Parameter chart"), ("terminy", "Calendar"),
+                    ("terminy-lista", "Appointments, dark theme"), ("sprawy", "To-dos"), ("leki", "Medicines and stock"), ("wzrok", "Vision"),
+                    ("aktywnosc", "Activity"), ("kopie", "Backups and history"), ("przeglad-ciemny", "Overview, dark theme")],
+        "i_eyebrow": "Installation", "i_h": "Install and update.",
+        "i_sub": "Vitalio is not on Google Play, so you install it from an APK file. It takes a minute.",
+        "install_h": "First install",
+        "install": [
+            ("Download the APK", "Tap “Download APK” on a phone with Android 8.0 or newer."),
+            ("Open the downloaded file", "From the download notification or your Downloads folder."),
+            ("Allow the installation", "Android asks for permission for your browser or file manager. It applies only to that app and you can turn it off later."),
+            ("Install", "If Google Play Protect appears, choose “Install anyway” or scan the app. It's not on Google Play, so Android doesn't know it yet."),
+        ],
+        "update_h": "Updating",
+        "update": [
+            ("Make a backup", "Settings, Data, Export. Keep it somewhere off the phone."),
+            ("Download the newer version", "Vitalio doesn't update itself: new versions are always on this page."),
+            ("Install over the current one", "Choose “Update”. Don't uninstall the old version: your data stays in place."),
+        ],
+        "update_note": "Every version is signed with the same key, so it installs over the previous one without losing data.",
+        "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
+        "faq": [
+            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher."]),
+            ("Why isn't Vitalio on Google Play?", ["The app is free and independent. Distributing it here needs no Google account and no consent to extra services."]),
+            ("Does the app send my data anywhere?", ["No. Vitalio has no internet permission, so it technically can't send anything. Data leaves your phone only when you save a backup or share a file yourself."]),
+            ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
+            ("How do I move my data to a new phone?", ["Make a backup (Settings, Data, Export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
+            ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings, About. Install them over the current version without losing data."]),
+            ("Is there an iPhone version?", ["No. Vitalio runs on Android 8.0 or newer."]),
+            ("Does Vitalio give diagnoses?", ["No. Vitalio organises information and helps you prepare for appointments. It is not a medical device and does not replace medical advice."]),
+        ],
+        "a_eyebrow": "About", "a_h": "Why Vitalio?",
+        "about": ["Vitalio started as a private project: a family's lab results, appointments, medicines and prevention in one place, without accounts, cloud or ads. It grew into a full app that we share for free.",
+                  "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
+        "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
+        "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC.",
+        "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
+    },
+}
+IDS = {"pl": {"features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
+       "en": {"features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
+
+
+def head(lang, title, desc, path, alternate_pl, alternate_en, extra=""):
+    canon = f'<link rel="canonical" href="{SITE}{path}">' if SITE else ""
+    alts = (f'<link rel="alternate" hreflang="pl" href="{SITE}{alternate_pl}"><link rel="alternate" hreflang="en" href="{SITE}{alternate_en}">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}{alternate_pl}">') if SITE else ""
+    og_img = f"{SITE}/assets/img/og.png" if SITE else "/assets/img/og.png"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{canon}{alts}
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitalio">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:locale" content="{'pl_PL' if lang == 'pl' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v={STAMP}">
+{extra}
+</head>"""
+
+
+def header(lang, here):
+    t = T[lang]
+    p = t["prefix"]
+    links = "".join(f'<a href="{p}/{h}">{e(l)}</a>' for h, l in t["nav"]) if here == "home" else "".join(f'<a href="{p}/{h}">{e(l)}</a>' for h, l in t["nav"])
+    other = t["other"] if here == "home" else ("/prywatnosc/" if lang == "en" else "/en/privacy/")
+    cur_pl = ' aria-current="true"' if lang == "pl" else ""
+    cur_en = ' aria-current="true"' if lang == "en" else ""
+    return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="{p}/" aria-label="Vitalio"><img class="logo-light" src="/assets/img/logo-256.png" alt="" width="36" height="36"><img class="logo-dark" src="/assets/img/logo-dark-256.png" alt="" width="36" height="36">Vitalio</a>
+<button class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">{icon('menu')}<span class="sr">{e(t['menu'])}</span></button>
+<nav class="main" id="main-nav" aria-label="{e(t['menu'])}">{links}
+<a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" aria-label="{e(t['lang_label'])}"><span{cur_pl}>PL</span>&nbsp;/&nbsp;<span{cur_en}>EN</span></a>
+<button class="icon-btn" id="theme-btn" type="button" aria-label="{e(t['theme'])}" aria-pressed="false"><span class="t-moon">{icon('moon')}</span><span class="t-sun" hidden>{icon('sun')}</span></button>
+</nav></div></header>"""
+
+
+def footer(lang):
+    t = T[lang]
+    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"])
+    return f"""<footer><div class="wrap">
+<img class="fl" src="/assets/img/logo-dark-256.png" alt="" width="56" height="56">
+<p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
+<p>© {dt.date.today().year} Vitalio · Personal Health Manager</p>
+<nav aria-label="Stopka">{links}</nav>
+<small>{e(t['f_disc'])}</small>
+</div></footer>
+<script src="/assets/app.js?v={STAMP}" defer></script>
+</body></html>"""
+
+
+def notes_html(r, lang, heading=True):
+    n = r["notes"][lang]
+    items = "".join(f"<li>{icon('check')}<span>{e(i)}</span></li>" for i in n["items"])
+    h = f"<h4>{e(n['title'])}</h4>" if heading else ""
+    return f'<div class="changes">{h}<ul>{items}</ul></div>'
+
+
+def facts_html(r, lang):
+    t = T[lang]
+    return f"""<dl class="facts"><dt>{t['fmt']}</dt><dd>APK</dd><dt>{t['req']}</dt><dd>{e(t['android'].format(a=r['minAndroid']))}</dd>
+<dt>{t['size']}</dt><dd>{mb(r['size'], lang)}</dd><dt>{t['sha']}</dt><dd><code>{r['sha256']}</code></dd></dl>"""
+
+
+def home(lang):
+    t, ids = T[lang], IDS[lang]
+    L = LATEST
+    v = L["version"]
+    path = "/" if lang == "pl" else "/en/"
+    ld = {
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vitalio",
+        "operatingSystem": f"Android {L['minAndroid']}+", "applicationCategory": "HealthApplication",
+        "softwareVersion": v, "datePublished": L["date"], "fileSize": mb(L["size"], "en"), "inLanguage": "pl",
+        "description": t["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"},
+    }
+    if SITE:
+        ld["downloadUrl"] = f"{SITE}/{L['file']}"
+        ld["url"] = f"{SITE}{path}"
+        ld["image"] = f"{SITE}/assets/img/logo-256.png"
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    out = [head(lang, t["title"], t["desc"], path, "/", "/en/", extra), "<body>", header(lang, "home"), '<main id="main">']
+
+    shots = t["shots_alt"]
+    perks = "".join(f"<li>{icon(i)}{e(l)}</li>" for i, l in t["perks"])
+    out.append(f"""<section class="hero"><div class="wrap">
+<div>
+<span class="pill">{e(t['pill'])}</span>
+<h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
+<p class="lead">{e(t['lead'])}</p>
+<a class="btn btn-primary" href="/{L['file']}" download>{icon('download')}{e(t['cta'].format(v=v))}</a>
+<p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
+<ul class="perks">{perks}</ul>
+</div>
+<div class="phones" aria-hidden="false">
+<div class="phone side left"><img src="/assets/img/shots/wyniki.webp" alt="{e(shots['wyniki'])}" width="540" height="1086" fetchpriority="high"></div>
+<div class="phone mid"><img src="/assets/img/shots/przeglad.webp" alt="{e(shots['przeglad'])}" width="540" height="1086" fetchpriority="high"></div>
+<div class="phone side right"><img src="/assets/img/shots/aktywnosc.webp" alt="{e(shots['aktywnosc'])}" width="540" height="1086"></div>
+</div>
+</div></section>""")
+
+    # Centrum pobierania: najnowsza wersja + historia (najnowsza na górze, rozwinięta).
+    hist = []
+    for i, r in enumerate(RELEASES):
+        rv = r["version"]
+        badge = f'<span class="badge">{e(t["latest"])}</span>' if i == 0 else ""
+        hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}"{' open' if i == 0 else ''}>
+<summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d">{short_date(r['date'], lang)} · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
+<div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
+<a class="btn btn-ghost btn-block" href="/{r['file']}" download>{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
+</details>""")
+    out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="dl-h"><div class="wrap">
+<p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
+<article class="release-card">
+<div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date">{long_date(L['date'], lang)}</p></div><span class="badge">{e(t['latest'])}</span></div>
+<div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
+<a class="btn btn-primary btn-block" href="/{L['file']}" download>{icon('download')}{e(t['dl_apk'])}</a>
+<details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
+<div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a></div>
+</article>
+<div class="history"><h3>{e(t['history'])}</h3>{''.join(hist)}<p class="meta">{e(t['older_note'])}</p></div>
+</div></section>""")
+
+    cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
+    out.append(f"""<section id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
+<p class="eyebrow">{e(t['f_eyebrow'])}</p><h2 id="f-h">{e(t['f_h'])}</h2><p class="sub">{e(t['f_sub'])}</p>
+<div class="grid">{cards}</div></div></section>""")
+
+    pitems = "".join(f'<li><span class="ibox">{icon(i)}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, h, d in t["privacy"])
+    out.append(f"""<section class="dark" id="{ids['privacy']}" aria-labelledby="p-h"><div class="wrap">
+<p class="eyebrow">{e(t['p_eyebrow'])}</p><h2 id="p-h">{e(t['p_h'])}</h2><p class="sub">{e(t['p_sub'])}</p>
+<ul class="plist">{pitems}</ul>
+<div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
+</div></section>""")
+
+    gal = "".join(f'<li><figure class="fig"><div class="phone"><img src="/assets/img/shots/{k}.webp" alt="{e(c)}" width="540" height="1086" loading="lazy"></div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
+    out.append(f"""<section class="alt" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
+<p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
+<ul class="gallery" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul></div></section>""")
+
+    steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
+    out.append(f"""<section id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
+<p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
+<div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
+<div><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps(t['update'])}</ol>
+<p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
+</div></section>""")
+
+    faqs = "".join(f'<details class="acc"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for q, a in t["faq"])
+    out.append(f"""<section class="alt" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
+<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
+
+    out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
+<p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'])}
+</div></section>""")
+    out.append("</main>")
+    out.append(footer(lang))
+    return "\n".join(out)
+
+
+PRIVACY = {
+    "pl": [
+        ("Aplikacja Vitalio", [
+            "Aplikacja <strong>nie zbiera i nie wysyła żadnych danych</strong>. Nie ma uprawnienia do internetu, konta, analityki ani reklam.",
+            "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona.",
+            "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
+            "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
+            "Usunięcie aplikacji usuwa jej dane z telefonu. Kopie zapisane poza aplikacją zostają tam, gdzie je zapisałeś.",
+        ]),
+        ("Ta strona", [
+            "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów.",
+            "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
+            "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
+        ]),
+        ("Zmiany", ["Ewentualne zmiany tej polityki opublikujemy na tej stronie z nową datą."]),
+    ],
+    "en": [
+        ("The Vitalio app", [
+            "The app <strong>does not collect or send any data</strong>. It has no internet permission, no account, no analytics and no ads.",
+            "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled.",
+            "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
+            "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
+            "Uninstalling the app removes its data from the phone. Backups saved outside the app stay where you saved them.",
+        ]),
+        ("This website", [
+            "This website uses no cookies, analytics or tracking tools and loads no resources from other services.",
+            "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
+            "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
+        ]),
+        ("Changes", ["Any changes to this policy will be published on this page with a new date."]),
+    ],
+}
+
+
+def privacy(lang):
+    t = T[lang]
+    path = t["privacy_url"]
+    body = "".join(f"<h2>{e(h)}</h2><ul>{''.join(f'<li>{p}</li>' for p in ps)}</ul>" for h, ps in PRIVACY[lang])
+    upd = ("Ostatnia aktualizacja: " if lang == "pl" else "Last updated: ") + short_date(PRIVACY_DATE, lang)
+    return "\n".join([head(lang, t["pp_title"], t["desc"], path, "/prywatnosc/", "/en/privacy/"), "<body>", header(lang, "doc"),
+                      f'<main id="main" class="doc"><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
+
+
+PRIVACY_DATE = "2026-12-07"
+STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "assets").mkdir(parents=True)
+    shutil.copytree(SRC / "assets" / "fonts", DIST / "assets" / "fonts")
+    shutil.copy(ROOT / "LICENSES" / "inter-OFL-1.1.txt", DIST / "assets" / "fonts" / "OFL.txt")
+    shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img")
+    for f in ("style.css", "app.js", "theme-init.js"):
+        shutil.copy(SRC / f, DIST / "assets" / f)
+    shutil.copytree(ROOT / "apk", DIST / "apk")
+    shutil.copy(ROOT / "releases.json", DIST / "releases.json")
+    pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
+    for p, content in pages.items():
+        out = DIST / p
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(content, encoding="utf-8")
+    nf = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/404.html", "/", "/en/"), "<body>", header("pl", "doc"),
+                    '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
+                    '<a href="/">Wróć na stronę główną</a> albo <a href="/#wersje">pobierz najnowszą wersję</a>.</p>'
+                    '<p lang="en">Page not found. <a href="/en/">Go to the home page</a>.</p></main>', footer("pl")])
+    (DIST / "404.html").write_text(nf, encoding="utf-8")
+    (DIST / "site.webmanifest").write_text(json.dumps({
+        "name": "Vitalio", "short_name": "Vitalio", "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                                                         {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+        "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}), encoding="utf-8")
+    robots = "User-agent: *\nAllow: /\n" + (f"Sitemap: {SITE}/sitemap.xml\n" if SITE else "")
+    (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    if SITE:
+        today = dt.date.today().isoformat()
+        urls = [("/", "/en/"), ("/prywatnosc/", "/en/privacy/")]
+        items = []
+        for pl, en in urls:
+            for loc in (pl, en):
+                items.append(f"<url><loc>{SITE}{loc}</loc><lastmod>{today}</lastmod>"
+                             f'<xhtml:link rel="alternate" hreflang="pl" href="{SITE}{pl}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/></url>')
+        (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                          'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(items) + "</urlset>\n", encoding="utf-8")
+    print(f"Zbudowano dist/ (wersja {LATEST['version']}, wydań: {len(RELEASES)}, adres: {SITE or 'względny'})")
+
+
+if __name__ == "__main__":
+    main()
