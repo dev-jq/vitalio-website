@@ -263,3 +263,24 @@ nav.main a.active { color: var(--red); background: var(--rose); }
 [data-theme="dark"] .tip { background: #F5F6FA; color: #151C2C; } [data-theme="dark"] .tip::after { border-top-color: #F5F6FA; }
 .tool:hover .tip, .tool-btn:focus-visible + .tip, .tool-btn:focus + .tip, .tool.open .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (max-width: 520px) { .tool:first-child .tip { left: 0; transform: none; } .tool:first-child .tip::after { left: 32px; } }
+
+/* Sekcja Bezpieczeństwo: ciemna, odcięta od Prywatności */
+section.sec2 { border-top: 1px solid #262F44; }
+
+/* Wszystkie funkcje szczegółowo */
+.more-feat { margin-top: 20px; background: var(--surface); padding: 10px 20px; box-shadow: var(--shadow); }
+.more-feat > summary strong { font-size: 17px; }
+.fd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 32px; padding: 8px 0 14px; }
+.fd h3 { font-size: 16px; margin: 14px 0 6px; color: var(--red); }
+.fd ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.fd li { margin: 3px 0; }
+
+/* FAQ: wyróżniona odpowiedź (zielona) */
+section .faq details.acc.faq-hl { background: var(--green-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--green) 35%, transparent); }
+.faq details.faq-hl summary { color: var(--green); }
+.faq details.faq-hl .body { color: var(--ink); }
+.faq details.faq-hl .body p:first-child { color: var(--green); font-weight: 600; }
+
+/* Menu z 5 pozycjami: ciaśniej na średnich ekranach */
+@media (max-width: 1100px) and (min-width: 761px) { nav.main a, .icon-btn { padding: 8px 8px; font-size: 14px; } }
+@media (max-width: 900px) and (min-width: 761px) { .brand { font-size: 0; gap: 0; } }

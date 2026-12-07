@@ -76,7 +76,7 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#pobierz", "Pobierz"), ("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność")],
+        "skip": "Przejdź do treści", "nav": [("#pobierz", "Pobierz"), ("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Personal Health Manager · Android", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
@@ -91,6 +91,32 @@ T = {
         "older_note": "Zalecamy zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa.",
         "f_eyebrow": "Funkcjonalności", "f_h": "Całe Twoje zdrowie w jednym miejscu.",
         "f_sub": "Moduły włączasz według potrzeb. Każdy działa w całości na telefonie.",
+        "fd_h": "Wszystkie funkcje szczegółowo",
+        "fdetails": [
+            ("Start i personalizacja", ["Kreator pierwszego uruchomienia: profil, moduły, blokada", "Moduły włączane i wyłączane w ustawieniach",
+                                        "Kolejność i widoczność sekcji Przeglądu (przeciąganie)", "Motyw jasny, ciemny lub systemowy",
+                                        "Dolny pasek ze skrótami w wolnych miejscach", "9 filarów zdrowia: edukacyjna „instrukcja obsługi człowieka”"]),
+            ("Wyniki badań", ["Ok. 120 parametrów w 15 grupach, normy zależne od płci", "Zakres laboratoryjny i cel indywidualny (optimum)",
+                              "Własne zakresy z wydruku laboratorium i własne parametry",
+                              "Wskaźniki liczone automatycznie: HOMA-IR, TG/HDL, nie-HDL, TyG, AST/ALT, APRI, FIB-4, NLR i inne",
+                              "Przeliczanie jednostek (np. mmol/l) z zachowaniem oryginału", "„Na co patrzymy”: karty kluczowych parametrów z wykresami",
+                              "Wydruk dla lekarza: jedna kartka A4 w PDF z wykresem i historią", "Import i eksport CSV (Excel, Arkusze Google)"]),
+            ("AI jako pomoc przy wpisywaniu", ["Zdjęcie wydruku z laboratorium albo recepty okularowej wysyłasz sam do dowolnego czatu AI (np. ChatGPT, Claude, Gemini)",
+                                               "Aplikacja podaje gotowe polecenie, wklejasz odpowiedź i sprawdzasz podgląd przed zapisem",
+                                               "Vitalio nie łączy się z AI: zdjęcia i czat obsługujesz samodzielnie"]),
+            ("Terminy i sprawy", ["Kalendarz i lista terminów z wyszukiwarką", "Własne etykiety z kolorami, filtr po stuknięciu w legendę",
+                                  "Karta wizyty: pytania do lekarza, rozpoznania, wyniki z tematu wizyty, udostępnianie tekstem",
+                                  "Przypomnienia: dzień wcześniej, rano i 2 godziny przed", "Sprawy z terminami, wyszukiwaniem, sortowaniem i datą wykonania"]),
+            ("Leki i suplementy", ["Dawki i pory dnia, zmiana dawki z historią, odstawienia", "Zapas w domu i na recepcie z prognozą końca",
+                                   "Powiadomienie „czas na receptę” i „czas dokupić zapas”"]),
+            ("Stomatologia, wzrok, aktywność, płodność", ["Cykliczne wizyty stomatologiczne i wymiana końcówki szczoteczki",
+                                                          "Wzrok: oko prawe i lewe, rodzaj wady rozpoznany z liczb, wykresy w latach",
+                                                          "Treningi: tempo, tętno, cel tygodniowy, podsumowania miesięcy, VO₂max",
+                                                          "Płodność: parametry zależne od płci i badania opisowe"]),
+            ("Dane i kopie", ["Kopia zapasowa JSON, opcjonalnie zaszyfrowana hasłem", "Automatyczna kopia raz w miesiącu do wybranego folderu",
+                              "Punkty przywracania przed wczytaniem kopii", "Historia importów i eksportów, przypomnienie o kopii",
+                              "Zgodność z kopią z prototypu „Historia zdrowia”"]),
+        ],
         "features": [
             ("flask-conical", "Wyniki badań", "Historia, wykresy, trendy i normy."),
             ("calendar-days", "Terminy", "Kalendarz wizyt i przypomnienia."),
@@ -103,7 +129,7 @@ T = {
             ("eye", "Wzrok", "Recepty okularowe i wyniki badań."),
             ("book-open", "Filary zdrowia", "Holistyczne podejście do profilaktyki."),
         ],
-        "p_eyebrow": "Privacy first", "p_h": "Twoje dane należą do Ciebie.",
+        "p_eyebrow": "Bezpieczeństwo na pierwszym miejscu", "p_h": "Twoje dane należą do Ciebie.",
         "p_sub": "Vitalio nie ma serwera, konta ani reklam. Nie ma też uprawnienia do internetu, więc nie może niczego wysłać.",
         "privacy": [
             ("wifi-off", "Działa bez internetu", "Aplikacja nie ma uprawnienia do sieci: korzystasz z niej niezależnie od połączenia."),
@@ -112,6 +138,16 @@ T = {
             ("fingerprint", "Ochrona dostępu", "Opcjonalna blokada odciskiem palca lub PIN-em telefonu."),
             ("database-backup", "Kontrola nad danymi", "Samodzielnie tworzysz i przywracasz kopie zapasowe, także zaszyfrowane hasłem."),
             ("sliders-horizontal", "Personalizacja", "Dopasuj moduły i wygląd do swoich potrzeb."),
+        ],
+        "s_eyebrow": "Bezpieczeństwo", "s_h": "Zabezpieczenia, które da się sprawdzić.",
+        "s_sub": "Opisujemy tylko to, co faktycznie jest w opublikowanej wersji aplikacji.",
+        "security": [
+            ("wifi-off", "Brak uprawnienia do internetu", "Widać to na liście uprawnień przed instalacją. Aplikacja technicznie nie może niczego wysłać."),
+            ("fingerprint", "Silna blokada dostępu", "Odcisk palca, twarz albo PIN, wzór lub hasło telefonu. Bez blokady ekranu w telefonie Vitalio się nie otworzy."),
+            ("file-lock", "Szyfrowane kopie zapasowe", "Opcjonalnie hasłem: AES-256-GCM, klucz z hasła przez PBKDF2 (600 000 iteracji)."),
+            ("archive-restore", "Punkty przywracania", "Przed wczytaniem kopii aplikacja zapisuje bieżący stan i pozwala do niego wrócić."),
+            ("bell-off", "Dyskretne powiadomienia", "Na zablokowanym ekranie widać tylko „Masz przypomnienie”, bez treści."),
+            ("badge-check", "Jeden podpis od pierwszej wersji", "Każda wersja jest podpisana tym samym certyfikatem, a przy każdej podajemy sumę SHA-256 pliku."),
         ],
         "verify_h": "Sprawdź plik przed instalacją.",
         "verify_t": "Przy każdej wersji podajemy sumę SHA-256 pliku. Wszystkie wersje są podpisane tym samym certyfikatem (SHA-256): ",
@@ -131,13 +167,13 @@ T = {
         "update_h": "Aktualizacja",
         "update": [
             ("Zrób kopię zapasową", "Ustawienia, Dane, Eksport. Dobrze trzymać ją poza telefonem."),
-            ("Pobierz nowszą wersję", "Vitalio nie aktualizuje się sam: nowe wersje są zawsze na tej stronie."),
+            ("Pobierz nowszą wersję", "Vitalio nie aktualizuje się samo: nowe wersje są zawsze na tej stronie. Z tego powodu musisz samodzielnie pilnować i sprawdzać, czy jest nowsza wersja aplikacji."),
             ("Zainstaluj na obecną", "Wybierz „Aktualizuj”. Nie odinstalowuj starej wersji: dane zostają na miejscu."),
         ],
         "update_note": "Każda wersja jest podpisana tym samym kluczem, więc instaluje się na poprzednią bez utraty danych.",
         "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
         "faq": [
-            ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Aplikacja jest bezpłatna i niezależna. Dystrybucja przez tę stronę nie wymaga konta Google ani zgody na dodatkowe usługi."]),
+            ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Ze względów bezpieczeństwa. Brakowało nam aplikacji, która nie potrzebuje konta, serwerów Google ani w ogóle internetu.", "Vitalio jest bezpłatny i niezależny: pobranie z tej strony nie wymaga konta Google ani zgody na dodatkowe usługi."]),
             ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy."]),
             
             ("Czy aplikacja wysyła gdzieś moje dane?", ["Nie. Vitalio nie ma uprawnienia do internetu, więc technicznie nie może niczego wysłać. Dane opuszczają telefon tylko wtedy, gdy sam zapiszesz kopię albo udostępnisz plik."]),
@@ -168,7 +204,7 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#download", "Download"), ("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy")],
+        "skip": "Skip to content", "nav": [("#download", "Download"), ("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Personal Health Manager · Android", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
@@ -183,6 +219,32 @@ T = {
         "older_note": "We recommend always using the latest version: it includes all fixes, including security ones.",
         "f_eyebrow": "Features", "f_h": "All your health in one place.",
         "f_sub": "Turn on the modules you need. Everything runs entirely on your phone.",
+        "fd_h": "All features in detail",
+        "fdetails": [
+            ("Setup and personalisation", ["First-run wizard: profile, modules, lock", "Turn modules on and off in settings",
+                                           "Order and visibility of Overview sections (drag and drop)", "Light, dark or system theme",
+                                           "Bottom bar with shortcuts in free spots", "9 health pillars: an educational “human user manual”"]),
+            ("Lab results", ["About 120 parameters in 15 groups, sex-specific ranges", "Lab range and personal target (optimum)",
+                             "Custom ranges from your lab printout and custom parameters",
+                             "Automatically calculated indices: HOMA-IR, TG/HDL, non-HDL, TyG, AST/ALT, APRI, FIB-4, NLR and more",
+                             "Unit conversion (e.g. mmol/l) keeping the original value", "Key parameters: cards with charts",
+                             "For your doctor: a one-page A4 PDF with chart and history", "CSV import and export (Excel, Google Sheets)"]),
+            ("AI as a data-entry helper", ["You send a photo of a lab printout or glasses prescription to any AI chat yourself (e.g. ChatGPT, Claude, Gemini)",
+                                           "The app gives you a ready prompt; paste the answer and check the preview before saving",
+                                           "Vitalio never connects to AI: you handle the photos and the chat"]),
+            ("Appointments and to-dos", ["Calendar and appointment list with search", "Custom coloured labels, filter by tapping the legend",
+                                         "Visit card: questions for the doctor, diagnoses, related results, share as text",
+                                         "Reminders: the day before, in the morning and 2 hours before", "To-dos with due dates, search, sorting and completion date"]),
+            ("Medicines and supplements", ["Doses and times of day, dose changes with history, discontinuation", "Stock at home and on prescription with end forecast",
+                                           "“Time for a prescription” and “time to restock” notifications"]),
+            ("Dental, vision, activity, fertility", ["Recurring dental visits and toothbrush head replacement",
+                                                     "Vision: right and left eye, refractive error recognised from the numbers, charts over the years",
+                                                     "Workouts: pace, heart rate, weekly goal, monthly summaries, VO₂max",
+                                                     "Fertility: sex-specific parameters and descriptive tests"]),
+            ("Data and backups", ["JSON backup, optionally password-encrypted", "Automatic monthly backup to a folder you choose",
+                                  "Restore points before loading a backup", "Import and export history, backup reminder",
+                                  "Compatible with backups from the earlier prototype"]),
+        ],
         "features": [
             ("flask-conical", "Lab results", "History, charts, trends and ranges."),
             ("calendar-days", "Appointments", "Visit calendar and reminders."),
@@ -205,6 +267,16 @@ T = {
             ("database-backup", "You control your data", "Create and restore backups yourself, optionally password-encrypted."),
             ("sliders-horizontal", "Personalisation", "Choose the modules and look that suit you."),
         ],
+        "s_eyebrow": "Security", "s_h": "Safeguards you can verify.",
+        "s_sub": "We only describe what is actually in the published version of the app.",
+        "security": [
+            ("wifi-off", "No internet permission", "Visible in the permission list before you install. The app technically can't send anything."),
+            ("fingerprint", "Strong access lock", "Fingerprint, face, or your phone PIN, pattern or password. Without a screen lock on the phone Vitalio won't open."),
+            ("file-lock", "Encrypted backups", "Optionally with a password: AES-256-GCM, key derived with PBKDF2 (600,000 iterations)."),
+            ("archive-restore", "Restore points", "Before loading a backup the app saves the current state so you can go back."),
+            ("bell-off", "Discreet notifications", "The lock screen shows only “You have a reminder”, without details."),
+            ("badge-check", "One signature since the first version", "Every version is signed with the same certificate and lists its file's SHA-256 checksum."),
+        ],
         "verify_h": "Check the file before installing.",
         "verify_t": "Every version lists the SHA-256 checksum of its file. All versions are signed with the same certificate (SHA-256): ",
         "shot_prefix": "Vitalio app screenshot: ", "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
@@ -223,13 +295,13 @@ T = {
         "update_h": "Updating",
         "update": [
             ("Make a backup", "Settings, Data, Export. Keep it somewhere off the phone."),
-            ("Download the newer version", "Vitalio doesn't update itself: new versions are always on this page."),
+            ("Download the newer version", "Vitalio doesn't update itself: new versions are always on this page. That's why you need to check for a newer version yourself."),
             ("Install over the current one", "Choose “Update”. Don't uninstall the old version: your data stays in place."),
         ],
         "update_note": "Every version is signed with the same key, so it installs over the previous one without losing data.",
         "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
         "faq": [
-            ("Why isn't Vitalio on Google Play?", ["The app is free and independent. Distributing it here needs no Google account and no consent to extra services."]),
+            ("Why isn't Vitalio on Google Play?", ["For security. We were missing an app that needs no account, no Google servers and no internet at all.", "Vitalio is free and independent: downloading it here needs no Google account and no consent to extra services."]),
             ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher."]),
             
             ("Does the app send my data anywhere?", ["No. Vitalio has no internet permission, so it technically can't send anything. Data leaves your phone only when you save a backup or share a file yourself."]),
@@ -257,8 +329,8 @@ T = {
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
 }
-IDS = {"pl": {"features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
-       "en": {"features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
+IDS = {"pl": {"security": "bezpieczenstwo", "features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
+       "en": {"security": "security", "features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
 
 
 def minify_css(css):
@@ -533,12 +605,20 @@ def home(lang):
     cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
     out.append(f"""<section class="cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
 <p class="eyebrow">{e(t['f_eyebrow'])}</p><h2 id="f-h">{e(t['f_h'])}</h2><p class="sub">{e(t['f_sub'])}</p>
-<div class="grid">{cards}</div></div></section>""")
+<div class="grid">{cards}</div>
+<details class="acc more-feat"><summary><span class="ibox ibox-sm">{icon('list-checks')}</span><strong>{e(t['fd_h'])}</strong>{icon('chevron-down', 'ico chev')}</summary>
+<div class="fd-grid">{''.join(f'<div class="fd"><h3>{e(h)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for h, xs in t['fdetails'])}</div></details>
+</div></section>""")
 
     pitems = "".join(f'<li><span class="ibox">{icon(i)}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, h, d in t["privacy"])
     out.append(f"""<section class="dark" id="{ids['privacy']}" aria-labelledby="p-h"><div class="wrap">
 <p class="eyebrow">{e(t['p_eyebrow'])}</p><h2 id="p-h">{e(t['p_h'])}</h2><p class="sub">{e(t['p_sub'])}</p>
 <ul class="plist">{pitems}</ul>
+</div></section>""")
+    sitems = "".join(f'<li><span class="ibox">{icon(i)}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, h, d in t["security"])
+    out.append(f"""<section class="dark sec2" id="{ids['security']}" aria-labelledby="s-h"><div class="wrap">
+<p class="eyebrow">{e(t['s_eyebrow'])}</p><h2 id="s-h">{e(t['s_h'])}</h2><p class="sub">{e(t['s_sub'])}</p>
+<ul class="plist">{sitems}</ul>
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
 </div></section>""")
 
@@ -556,7 +636,7 @@ def home(lang):
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
 </div></section>""")
 
-    faqs = "".join(f'<details class="acc"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for q, a in t["faq"])
+    faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
