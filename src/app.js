@@ -49,6 +49,8 @@
     ticking = false;
     var line = 96, cur = null;
     secs.forEach(function (s) { if (s) { var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = s.id; } });
+    // Na starcie (góra strony) aktywne jest „Pobierz”.
+    if (!cur && secs[0] && secs[0].getBoundingClientRect().bottom > line) cur = secs[0].id;
     links.forEach(function (a) {
       var on = a.getAttribute("data-sec") === cur;
       a.classList.toggle("active", on);

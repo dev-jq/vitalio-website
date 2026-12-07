@@ -68,7 +68,7 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .btn-block { width: 100%; }
 
 /* Hero */
-.hero { padding: 48px 0 40px; overflow: hidden; position: relative; }
+.hero { padding: 48px 0 40px; overflow: hidden; position: relative; scroll-margin-top: 64px; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
 .pill { display: inline-block; background: var(--rose); color: var(--red); font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
 h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 18px 0 16px; font-weight: 800; }

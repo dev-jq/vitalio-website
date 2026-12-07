@@ -76,7 +76,7 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność")],
+        "skip": "Przejdź do treści", "nav": [("#pobierz", "Pobierz"), ("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Personal Health Manager · Android", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
@@ -168,7 +168,7 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy")],
+        "skip": "Skip to content", "nav": [("#download", "Download"), ("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Personal Health Manager · Android", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
@@ -492,7 +492,7 @@ def home(lang):
 
     shots = t["shots_alt"]
     perks = "".join(f"<li>{icon(i)}{e(l)}</li>" for i, l in t["perks"])
-    out.append(f"""<section class="hero"><div class="wrap">
+    out.append(f"""<section class="hero" id="{'pobierz' if lang == 'pl' else 'download'}" aria-label="{e(t['cta'].format(v=v))}"><div class="wrap">
 <div>
 <span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
