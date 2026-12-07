@@ -1,0 +1,43 @@
+# Pliki APK do pobrania: wydania GitHub w tym (publicznym) repo. Repo aplikacji jest prywatne, więc linki do jego wydań
+# nie działają dla odwiedzających. Dla każdej wersji z releases.json bez wydania tworzymy je z pliku apk/vitalio-X.apk.
+# GitHub liczy pobrania każdego pliku; transfer nie obciąża Netlify.
+name: Releases
+
+on:
+  push:
+    branches: [main, staging]
+    paths: [releases.json, "apk/**", ".github/workflows/releases.yml", tools/release_notes.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Od najstarszej, żeby najnowsza wersja była oznaczona jako „Latest”.
+          versions=$(python3 -c "import json;print(' '.join(r['version'] for r in reversed(json.load(open('releases.json'))['releases'])))")
+          newest=$(python3 -c "import json;print(json.load(open('releases.json'))['releases'][0]['version'])")
+          for v in $versions; do
+            f="apk/vitalio-$v.apk"
+            if gh release view "v$v" >/dev/null 2>&1; then echo "v$v: jest"; continue; fi
+            if [[ ! -f "$f" ]]; then echo "::warning::Brak pliku $f"; continue; fi
+            want=$(python3 -c "import json,sys;print(next(r['sha256'] for r in json.load(open('releases.json'))['releases'] if r['version']=='$v'))")
+            got=$(sha256sum "$f" | cut -d' ' -f1)
+            if [[ "$want" != "$got" ]]; then echo "::error::Suma SHA-256 $f nie zgadza się z releases.json"; exit 1; fi
+            python3 tools/release_notes.py "$v" > notes.md
+            latest=false; [[ "$v" == "$newest" ]] && latest=true
+            gh release create "v$v" "$f" --title "Vitalio $v" --notes-file notes.md --target "$GITHUB_SHA" --latest=$latest
+            echo "v$v: utworzone"
+          done
