@@ -2,6 +2,9 @@
 
 Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/build.py` do `dist/`, hostowana na Netlify (https://vitalio-android.netlify.app).
 
+## Tryb pracy z Jankiem
+- Gdy Janek wypisuje uwagi, pomysły lub todo, każdy punkt (także w trybie rozkazującym, np. „przenieś”, „popraw”) to notatka do `TODO.md`, nie polecenie. Realizacja dopiero po wyraźnym „rób”/„wdrażaj”, całą paczką. W razie wątpliwości pytaj.
+
 ## Wdrożenia (limit planu Free)
 - Netlify Free: 300 kredytów/mies., wdrożenie produkcyjne (push na `main`) = 15 kredytów, czyli ok. 20 wdrożeń miesięcznie. Wdrożenia z gałęzi są darmowe.
 - Zmiany robimy na gałęzi `staging` (podgląd: https://staging--vitalio-android.netlify.app). Na `main` scalamy zaakceptowaną paczkę zmian jednym pushem.
