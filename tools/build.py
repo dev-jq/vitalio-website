@@ -229,7 +229,7 @@ T = {
         "sup_h": "Wesprzyj autora", "sup_opt": "dobrowolne", "pay_l": "Metody płatności w buycoffee.to: BLIK, karta Visa lub Mastercard, Google Pay, Apple Pay, przelew online", "pay_card": "karta", "pay_tr": "przelew", "sup_t": "Vitalio jest bezpłatne, bez kont i bez wysyłania danych. Jeśli Ci pomaga, możesz dobrowolnie postawić autorowi kawę.", "sup_btn": "Postaw kawę", "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
-        "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
+        "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie"), ("/#wesprzyj", "Wesprzyj autora")],
         "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC. Claude, ChatGPT, GitHub, Netlify, BLIK, Visa, Mastercard, Google Pay i Apple Pay są znakami towarowymi ich właścicieli; strona nie jest z nimi powiązana ani przez nie wspierana.",
         "pp_title": "Polityka prywatności: Vitalio", "pp_h": "Polityka prywatności",
     },
@@ -367,7 +367,7 @@ T = {
         "sup_h": "Support the author", "sup_opt": "voluntary", "pay_l": "Payment methods on buycoffee.to: BLIK, Visa or Mastercard card, Google Pay, Apple Pay, online transfer", "pay_card": "card", "pay_tr": "transfer", "sup_t": "Vitalio is free, with no accounts and no data sent anywhere. If it helps you, you can buy the author a coffee.", "sup_btn": "Buy a coffee", "a_eyebrow": "About", "a_h": "Why Vitalio?",
         "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
-        "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
+        "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About"), ("/en/#support", "Support the author")],
         "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC. Claude, ChatGPT, GitHub, Netlify, BLIK, Visa, Mastercard, Google Pay and Apple Pay are trademarks of their respective owners; this site is not affiliated with or endorsed by them.",
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
@@ -747,7 +747,7 @@ def home(lang):
     out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
-<div class="support"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])} <span class="opt">({e(t['sup_opt'])})</span></h3><p>{e(t['sup_t'])}</p></div>
+<div class="support" id="{'wesprzyj' if lang == 'pl' else 'support'}"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])} <span class="opt">({e(t['sup_opt'])})</span></h3><p>{e(t['sup_t'])}</p></div>
 <a class="btn btn-ghost" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a>
 <p class="pay" role="img" aria-label="{e(t['pay_l'])}"><span class="blik">BLIK</span><span class="sep">·</span>{brand('visa')}{brand('mastercard')}<span class="sep">·</span>{brand('googlepay')}{brand('applepay')}<span class="sep">·</span><span>{e(t['pay_tr'])}</span></p></div>
 </div></section>""")
