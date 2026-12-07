@@ -8,3 +8,4 @@ Zlecone 07.12.2026, do jednej paczki na `staging`:
 
 Zgłoszone 07.12.2026 (po paczce 1):
 - [ ] Menu: pozycja „Wygląd” (EN „Screenshots”) między „Wersje” a „Funkcje”, kotwica do sekcji ze zrzutami (#galeria / #gallery), z podświetleniem przy przewijaniu.
+- [ ] Galeria: dodać zrzut ekranu Ustawień aplikacji (dane przykładowe) na końcu albo pod koniec obecnych zrzutów; zrzut z testu Roborazzi w repo aplikacji, warianty 240/360/540 webp.
