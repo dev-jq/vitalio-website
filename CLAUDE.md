@@ -1,0 +1,13 @@
+# Vitalio: strona (vitalio-website)
+
+Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/build.py` do `dist/`, hostowana na Netlify (https://vitalio-android.netlify.app).
+
+## Wdrożenia (limit planu Free)
+- Netlify Free: 300 kredytów/mies., wdrożenie produkcyjne (push na `main`) = 15 kredytów, czyli ok. 20 wdrożeń miesięcznie. Wdrożenia z gałęzi są darmowe.
+- Zmiany robimy na gałęzi `staging` (podgląd: https://staging--vitalio-android.netlify.app). Na `main` scalamy zaakceptowaną paczkę zmian jednym pushem.
+- Wyjątek: CI repozytorium aplikacji (dev-jq/vitalio-android) przy wydaniu wysyła APK i `releases.json` prosto na `main`.
+
+## Zasady treści
+- Bez obietnicy „bez reklam”. Opinie tylko prawdziwe (`reviews.json`), za zgodą autora; wypowiedź twórcy z plakietką „Twórca aplikacji”, bez danych strukturalnych Review.
+- Teksty po polsku i angielsku, bez długich myślników. Daty dd.MM.yyyy.
+- Commity: `KZ-<etap>: feat|fix|chore|docs: Text in English`.
