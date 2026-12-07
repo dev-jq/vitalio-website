@@ -44,6 +44,8 @@ def icon(name, cls="ico"):
 def sprite():
     syms = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[n]}</symbol>'
                    for n in sorted(USED_ICONS))
+    if "star" in USED_ICONS:
+        syms += f'<symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">{ICONS["star"]}</symbol>'
     syms += "".join(f'<symbol id="b-{n}" viewBox="0 0 24 24" fill="currentColor">{BRANDS[n]}</symbol>' for n in sorted(USED_BRANDS))
     return f'<svg width="0" height="0" class="sprite" aria-hidden="true">{syms}</svg>'
 
@@ -130,7 +132,7 @@ T = {
             ("book-open", "Filary zdrowia", "Holistyczne podejście do profilaktyki."),
         ],
         "p_eyebrow": "Bezpieczeństwo na pierwszym miejscu", "p_h": "Twoje dane należą do Ciebie.",
-        "p_sub": "Vitalio nie ma serwera, konta ani reklam. Nie ma też uprawnienia do internetu, więc nie może niczego wysłać.",
+        "p_sub": "Vitalio nie ma serwera ani konta. Nie ma też uprawnienia do internetu, więc nie może niczego wysłać.",
         "privacy": [
             ("wifi-off", "Działa bez internetu", "Aplikacja nie ma uprawnienia do sieci: korzystasz z niej niezależnie od połączenia."),
             ("shield-check", "Prywatność od podstaw", "Dane zdrowotne przechowywane lokalnie na urządzeniu, bez chmury Androida."),
@@ -196,8 +198,14 @@ T = {
         "r_eyebrow": "Opinie", "r_h": "Co mówią użytkownicy.",
         "r_empty_h": "Opinie pojawią się wkrótce",
         "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
+        "f_h": "Podziel się opinią", "f_rating": "Ocena", "f_stars": ["1 gwiazdka", "2 gwiazdki", "3 gwiazdki", "4 gwiazdki", "5 gwiazdek"],
+        "f_text": "Twoja opinia", "f_text_ph": "Co Ci się podoba, czego brakuje?", "f_name": "Podpis (imię lub pseudonim)", "f_name_ph": "np. Ania",
+        "f_consent": "Zgadzam się na opublikowanie opinii z podpisem na tej stronie.", "f_optional": "opcjonalnie",
+        "f_send": "Wyślij opinię", "f_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
+        "f_bot": "Nie wypełniaj tego pola",
+        "ty_title": "Dziękujemy za opinię: Vitalio", "ty_h": "Dziękujemy!", "ty_p": "Opinia dotarła. Przeczytamy ją przed publikacją.", "ty_back": "Wróć na stronę",
         "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
-        "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont, chmury i reklam. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
+        "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
         "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
         "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC. Claude, ChatGPT, GitHub i Netlify są znakami towarowymi ich właścicieli; strona nie jest z nimi powiązana ani przez nie wspierana.",
@@ -261,7 +269,7 @@ T = {
             ("book-open", "Health pillars", "A holistic approach to prevention."),
         ],
         "p_eyebrow": "Privacy first", "p_h": "Your data belongs to you.",
-        "p_sub": "Vitalio has no server, no account and no ads. It doesn't even have the internet permission, so it can't send anything.",
+        "p_sub": "Vitalio has no server and no account. It doesn't even have the internet permission, so it can't send anything.",
         "privacy": [
             ("wifi-off", "Works offline", "The app has no network permission: use it regardless of your connection."),
             ("shield-check", "Private by design", "Health data is stored locally on your device, without Android cloud backup."),
@@ -327,8 +335,14 @@ T = {
         "r_eyebrow": "Reviews", "r_h": "What users say.",
         "r_empty_h": "Reviews coming soon",
         "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
+        "f_h": "Share your review", "f_rating": "Rating", "f_stars": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
+        "f_text": "Your review", "f_text_ph": "What do you like, what's missing?", "f_name": "Signature (first name or nickname)", "f_name_ph": "e.g. Anna",
+        "f_consent": "I agree to my review being published with my signature on this site.", "f_optional": "optional",
+        "f_send": "Send review", "f_note": "We read reviews before publishing. Don't include health details or contact information.",
+        "f_bot": "Don't fill this in",
+        "ty_title": "Thank you for your review: Vitalio", "ty_h": "Thank you!", "ty_p": "Your review has arrived. We'll read it before publishing.", "ty_back": "Back to the site",
         "a_eyebrow": "About", "a_h": "Why Vitalio?",
-        "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts, cloud or ads. It grew into a full app that we share for free.",
+        "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
         "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
         "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC. Claude, ChatGPT, GitHub and Netlify are trademarks of their respective owners; this site is not affiliated with or endorsed by them.",
@@ -513,6 +527,37 @@ def install_visual(lang):
     return f"""<div class="install-visual"><h3 class="mb">{e(m['h'])}</h3><ol class="mocks">{items}</ol><p class="meta">{e(m['note'])}</p></div>"""
 
 
+def review_form(lang):
+    """Formularz Netlify Forms (bez JS i usług zewnętrznych). Netlify wykrywa go w HTML przy publikacji; honeypot przeciw botom."""
+    t = T[lang]
+    ty = "/dziekujemy/" if lang == "pl" else "/en/thank-you/"
+    stars = "".join(
+        f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}" required{" checked" if n == 5 else ""}>'
+        f'<label for="r{lang}{n}" title="{e(t["f_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}<span class="sr">{e(t["f_stars"][n - 1])}</span></label>'
+        for n in range(5, 0, -1))
+    return f"""<form class="review-form" name="opinie" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="opinie"><input type="hidden" name="jezyk" value="{lang}">
+<p class="hp"><label>{e(t['f_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h3>{e(t['f_h'])}</h3>
+<fieldset class="stars"><legend>{e(t['f_rating'])}</legend><div class="stars-row">{stars}</div></fieldset>
+<label class="fl-label" for="op-{lang}">{e(t['f_text'])}</label>
+<textarea id="op-{lang}" name="opinia" rows="4" maxlength="1000" required placeholder="{e(t['f_text_ph'])}"></textarea>
+<label class="fl-label" for="pod-{lang}">{e(t['f_name'])} <span class="opt">({e(t['f_optional'])})</span></label>
+<input id="pod-{lang}" name="podpis" type="text" maxlength="40" autocomplete="nickname" placeholder="{e(t['f_name_ph'])}">
+<label class="consent"><input type="checkbox" name="zgoda" value="tak" required> <span>{e(t['f_consent'])}</span></label>
+<button class="btn btn-primary" type="submit">{icon('send')}{e(t['f_send'])}</button>
+<p class="meta">{e(t['f_note'])}</p>
+</form>"""
+
+
+def thank_you(lang):
+    t = T[lang]
+    path = "/dziekujemy/" if lang == "pl" else "/en/thank-you/"
+    return "\n".join([head(lang, t["ty_title"], t["desc"], path, "/dziekujemy/", "/en/thank-you/", robots="noindex"), "<body>", "<!--SPRITE-->", header(lang, "doc"),
+                      f'<main id="main" class="doc"><h1>{e(t["ty_h"])}</h1><p>{e(t["ty_p"])}</p>'
+                      f'<p><a class="btn btn-primary" href="{t["prefix"]}/">{e(t["ty_back"])}</a></p></main>', footer(lang)])
+
+
 def made_block(lang):
     """„AI + automatyzacja + nadzór człowieka”: narzędzia z rolą w dymku (najechanie, stuknięcie, fokus klawiatury)."""
     t = T[lang]
@@ -649,6 +694,7 @@ def home(lang):
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
 <p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
 <div class="reviews-empty"><span class="ibox">{icon('message-square-quote')}</span><div><h3>{e(t['r_empty_h'])}</h3><p>{e(t['r_empty'])}</p></div></div>
+{review_form(lang)}
 </div></section>""")
     out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
@@ -663,7 +709,7 @@ def home(lang):
 PRIVACY = {
     "pl": [
         ("Aplikacja Vitalio", [
-            "Aplikacja <strong>nie zbiera i nie wysyła żadnych danych</strong>. Nie ma uprawnienia do internetu, konta, analityki ani reklam.",
+            "Aplikacja <strong>nie zbiera i nie wysyła żadnych danych</strong>. Nie ma uprawnienia do internetu, konta ani analityki.",
             "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona.",
             "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
             "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
@@ -672,13 +718,14 @@ PRIVACY = {
         ("Ta strona", [
             "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów.",
             "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
+            "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
         ]),
         ("Zmiany", ["Ewentualne zmiany tej polityki opublikujemy na tej stronie z nową datą."]),
     ],
     "en": [
         ("The Vitalio app", [
-            "The app <strong>does not collect or send any data</strong>. It has no internet permission, no account, no analytics and no ads.",
+            "The app <strong>does not collect or send any data</strong>. It has no internet permission, no account and no analytics.",
             "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled.",
             "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
             "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
@@ -687,6 +734,7 @@ PRIVACY = {
         ("This website", [
             "This website uses no cookies, analytics or tracking tools and loads no resources from other services.",
             "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
+            "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
         ]),
         ("Changes", ["Any changes to this policy will be published on this page with a new date."]),
@@ -710,7 +758,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-07"
+PRIVACY_DATE = "2026-12-07"  # zmienione: formularz opinii
 STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
 
 
@@ -731,6 +779,8 @@ def main():
     shutil.copytree(ROOT / "apk", DIST / "apk")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
+    pages["dziekujemy/index.html"] = thank_you("pl")
+    pages["en/thank-you/index.html"] = thank_you("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
                     '<a href="/">Wróć na stronę główną</a> albo <a href="/#wersje">pobierz najnowszą wersję</a>.</p>'
@@ -742,14 +792,14 @@ def main():
         out.write_text(minify_html(content.replace("<!--SPRITE-->", sp)), encoding="utf-8")
     # CSP z hashami jedynego inline CSS i skryptu motywu (bez 'unsafe-inline').
     csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) +
-           "; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
+           "; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
     (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": "Vitalio", "short_name": "Vitalio", "description": T["pl"]["desc"], "start_url": "/", "lang": "pl",
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE}
     items = []
     for pl, en in (("/", "/en/"), ("/prywatnosc/", "/en/privacy/")):

@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Twoje osobiste centrum zdrowia na Androida.</strong><br>
-  Wyniki badań, wizyty, leki i profilaktyka w jednym miejscu. Bez internetu, bez konta, bez reklam.
+  Wyniki badań, wizyty, leki i profilaktyka w jednym miejscu. Bez internetu, bez konta, dane tylko na telefonie.
 </p>
 
 <p align="center">
@@ -109,7 +109,7 @@ Plik notatek: pierwsza linia to tytuł wydania, kolejne linie zaczynające się 
 
 ## English
 
-Vitalio is a free, offline Android app for your health records: lab results, appointments, medicines, supplements, dental care, vision, activity and fertility. No account, no ads and **no internet permission**: your data stays on your phone. This repository hosts the official website and download center ([English version](https://vitalio-android.netlify.app/en/)); every release lists its SHA-256 checksum and all releases share one signing certificate (above). The app interface is currently in Polish.
+Vitalio is a free, offline Android app for your health records: lab results, appointments, medicines, supplements, dental care, vision, activity and fertility. No account and **no internet permission**: your data stays on your phone. This repository hosts the official website and download center ([English version](https://vitalio-android.netlify.app/en/)); every release lists its SHA-256 checksum and all releases share one signing certificate (above). The app interface is currently in Polish.
 
 ## Zastrzeżenia i licencje
 
