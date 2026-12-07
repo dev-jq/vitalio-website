@@ -102,7 +102,7 @@ T = {
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Personal Health Manager", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
-        "cta": "Pobierz Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
+        "cta": "Pobierz Vitalio {v}", "why": "Dlaczego warto?", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
         "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
         "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Wybierz najnowszą wersję lub sprawdź historię rozwoju aplikacji.",
@@ -240,7 +240,7 @@ T = {
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
-        "cta": "Download Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Free",
+        "cta": "Download Vitalio {v}", "why": "Why Vitalio?", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "cta_meta": "Android {a}+ · APK · {s} · Free",
         "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
         "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "Get the latest version or browse the release history.",
@@ -663,7 +663,8 @@ def home(lang):
 <span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p>
-<a class="btn btn-primary" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
+<div class="cta-row"><a class="btn btn-primary" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
+<a class="btn btn-ghost" href="#{ids['privacy']}">{e(t['why'])}{icon('chevron-down')}</a></div>
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <ul class="perks">{perks}</ul>
 </div>
@@ -720,6 +721,7 @@ def home(lang):
 <p class="eyebrow">{e(t['s_eyebrow'])}</p><h2 id="s-h">{e(t['s_h'])}</h2><p class="sub">{e(t['s_sub'])}</p>
 <ul class="plist">{sitems}</ul>
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
+<p class="next"><a href="#{ids['faq']}">{e(t['next_faq'])}{icon('chevron-down')}</a></p>
 </div></section>""")
 
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
@@ -733,7 +735,8 @@ def home(lang):
 
     faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
-<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
+<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div>
+<p class="cta-end"><a class="btn btn-primary" href="#{ids['versions']}">{icon('download')}{e(t['try'])}</a></p></div></section>""")
 
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
 <p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
@@ -745,7 +748,7 @@ def home(lang):
 {made_block(lang)}
 </div></section>""")
     out.append("</main>")
-    out.append(footer(lang))
+    out.append(f'<a class="fab-dl" href="#{ids["versions"]}" aria-hidden="true" tabindex="-1">{icon("download")}{e(t["fab"])}</a>' + footer(lang))
     return "\n".join(out)
 
 

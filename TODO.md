@@ -11,5 +11,5 @@ Zgłoszone 07.12.2026 (po paczce 1):
 - [x] Galeria: dodać zrzut ekranu Ustawień aplikacji (dane przykładowe) na końcu albo pod koniec obecnych zrzutów; zrzut z testu Roborazzi w repo aplikacji, warianty 240/360/540 webp.
 
 Zgłoszone 07.12.2026 (paczka 2):
-- [ ] Mobile: prowadzenie po stronie. Pod przyciskiem w hero drugi przycisk „Dlaczego warto?” (przewija do Funkcji/Prywatności), w kluczowych sekcjach link „Dalej: …” (np. do FAQ), na końcu „Chcę wypróbować Vitalio” przewijający do pobierania. Do rozważenia: pływający przycisk „Pobierz” na mobile po przewinięciu hero.
+- [x] Mobile: prowadzenie po stronie. Pod przyciskiem w hero drugi przycisk „Dlaczego warto?” (przewija do Funkcji/Prywatności), w kluczowych sekcjach link „Dalej: …” (np. do FAQ), na końcu „Chcę wypróbować Vitalio” przewijający do pobierania. Do rozważenia: pływający przycisk „Pobierz” na mobile po przewinięciu hero.
 - [ ] „Wesprzyj autora” (link do wpłat w stylu „postaw kawę”) w sekcji O projekcie, spójnie z aplikacją (decyzja co do serwisu: buycoffee.to lub Buy Me a Coffee).

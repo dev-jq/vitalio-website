@@ -326,3 +326,21 @@ html[lang=en] .review blockquote p::before { content: "\201C"; }
 .review-form .btn { justify-self: start; }
 
 section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1px solid var(--line); }
+
+/* Prowadzenie po stronie: drugi przycisk w banerze, „Dalej”, CTA po FAQ, pływający „Pobierz” (telefon) */
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta-row .btn-ghost .ico, .next .ico { width: 18px; height: 18px; }
+.next { margin: 28px 0 0; }
+.next a { display: inline-flex; align-items: center; gap: 6px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.cta-end { margin: 32px 0 0; }
+.fab-dl { display: none; }
+@media (max-width: 760px) {
+  .cta-row .btn { width: 100%; }
+  .fab-dl { display: inline-flex; position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+    align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--red); color: var(--on-red);
+    font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgb(21 28 44 / 0.25);
+    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .fab-dl .ico { width: 20px; height: 20px; }
+  .fab-dl.show { opacity: 1; transform: none; pointer-events: auto; }
+  .preview .fab-dl { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

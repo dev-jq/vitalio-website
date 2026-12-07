@@ -72,4 +72,22 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") document.querySelectorAll(".tool.open").forEach(function (t) { t.classList.remove("open"); });
   });
+
+  // Pływający „Pobierz” na telefonie: widoczny, gdy przycisk w banerze i centrum pobierania są poza ekranem.
+  // Na podglądach Netlify (adres z „--”) wyżej, żeby nie zasłaniał paska podglądu.
+  var fab = document.querySelector(".fab-dl");
+  var hero = document.querySelector(".hero .cta-row");
+  var dl = document.getElementById(fab ? fab.getAttribute("href").slice(1) : "");
+  if (location.hostname.indexOf("--") > 0) root.classList.add("preview");
+  if (fab && hero && dl) {
+    var fabTick = false;
+    var fabUpd = function () {
+      fabTick = false;
+      var h = window.innerHeight, a = hero.getBoundingClientRect(), b = dl.getBoundingClientRect();
+      var show = a.bottom < 0 && !(b.top < h && b.bottom > 0);
+      fab.classList.toggle("show", show);
+    };
+    window.addEventListener("scroll", function () { if (!fabTick) { fabTick = true; requestAnimationFrame(fabUpd); } }, { passive: true });
+    fabUpd();
+  }
 })();
