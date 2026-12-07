@@ -34,6 +34,7 @@ def _check_duplicate_keys():
                         raise SystemExit(f"Zduplikowany klucz tekstu: {k.value!r} (linia {k.lineno})")
                     seen.add(k.value)
 SUPPORT_URL = "https://buycoffee.to/dev-jq"
+SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -197,7 +198,7 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
         "faq": [
             ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Ze względów bezpieczeństwa. Brakowało nam aplikacji, która nie potrzebuje konta, serwerów Google ani w ogóle internetu.", "Vitalio jest bezpłatny i niezależny: pobranie z tej strony nie wymaga konta Google ani zgody na dodatkowe usługi."]),
-            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy."]),
+            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy.", "Przy instalacji Google Play Protect może zaproponować skanowanie, bo Vitalio nie pochodzi ze Sklepu Play. Wybierz „Skanuj aplikację”: po chwili pojawi się „Ta aplikacja wygląda bezpiecznie” i przycisk „Zainstaluj”. Część telefonów, np. Xiaomi, sprawdza aplikację także własnym skanerem."]),
             
             ("Czy aplikacja wysyła gdzieś moje dane?", ["Nie. Vitalio nie ma uprawnienia do internetu, więc technicznie nie może niczego wysłać. Dane opuszczają telefon tylko wtedy, gdy sam zapiszesz kopię albo udostępnisz plik."]),
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
@@ -226,7 +227,7 @@ T = {
         "rf_send": "Wyślij opinię", "rf_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
         "rf_bot": "Nie wypełniaj tego pola",
         "ty_title": "Dziękujemy za opinię: Vitalio", "ty_h": "Dziękujemy!", "ty_p": "Opinia dotarła. Przeczytamy ją przed publikacją.", "ty_back": "Wróć na stronę",
-        "sup_h": "Wesprzyj autora", "sup_opt": "dobrowolne", "pay_l": "Metody płatności w buycoffee.to: BLIK, karta Visa lub Mastercard, Google Pay, Apple Pay, przelew online", "pay_card": "karta", "pay_tr": "przelew", "sup_t": "Vitalio jest bezpłatne, bez kont i bez wysyłania danych. Jeśli Ci pomaga, możesz dobrowolnie postawić autorowi kawę.", "sup_btn": "Postaw kawę", "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
+        "scan_alts": ["Play Protect: zalecane skanowanie aplikacji", "Play Protect: ta aplikacja wygląda bezpiecznie", "Skaner producenta telefonu: bezpieczna"], "sup_h": "Wesprzyj autora", "sup_opt": "dobrowolne", "pay_l": "Metody płatności w buycoffee.to: BLIK, karta Visa lub Mastercard, Google Pay, Apple Pay, przelew online", "pay_card": "karta", "pay_tr": "przelew", "sup_t": "Vitalio jest bezpłatne, bez kont i bez wysyłania danych. Jeśli Ci pomaga, możesz dobrowolnie postawić autorowi kawę.", "sup_btn": "Postaw kawę", "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
         "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie"), ("/#wesprzyj", "Wesprzyj autora")],
@@ -335,7 +336,7 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
         "faq": [
             ("Why isn't Vitalio on Google Play?", ["For security. We were missing an app that needs no account, no Google servers and no internet at all.", "Vitalio is free and independent: downloading it here needs no Google account and no consent to extra services."]),
-            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher."]),
+            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher.", "During installation, Google Play Protect may suggest a scan, because Vitalio is not from Google Play. Choose “Scan app”: after a moment you will see “This app looks safe” and an “Install” button. Some phones, e.g. Xiaomi, also check apps with their own scanner."]),
             
             ("Does the app send my data anywhere?", ["No. Vitalio has no internet permission, so it technically can't send anything. Data leaves your phone only when you save a backup or share a file yourself."]),
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
@@ -364,7 +365,7 @@ T = {
         "rf_send": "Send review", "rf_note": "We read reviews before publishing. Don't include health details or contact information.",
         "rf_bot": "Don't fill this in",
         "ty_title": "Thank you for your review: Vitalio", "ty_h": "Thank you!", "ty_p": "Your review has arrived. We'll read it before publishing.", "ty_back": "Back to the site",
-        "sup_h": "Support the author", "sup_opt": "voluntary", "pay_l": "Payment methods on buycoffee.to: BLIK, Visa or Mastercard card, Google Pay, Apple Pay, online transfer", "pay_card": "card", "pay_tr": "transfer", "sup_t": "Vitalio is free, with no accounts and no data sent anywhere. If it helps you, you can buy the author a coffee.", "sup_btn": "Buy a coffee", "a_eyebrow": "About", "a_h": "Why Vitalio?",
+        "scan_alts": ["Play Protect: recommended app scan", "Play Protect: this app looks safe", "Phone maker's scanner: safe"], "sup_h": "Support the author", "sup_opt": "voluntary", "pay_l": "Payment methods on buycoffee.to: BLIK, Visa or Mastercard card, Google Pay, Apple Pay, online transfer", "pay_card": "card", "pay_tr": "transfer", "sup_t": "Vitalio is free, with no accounts and no data sent anywhere. If it helps you, you can buy the author a coffee.", "sup_btn": "Buy a coffee", "a_eyebrow": "About", "a_h": "Why Vitalio?",
         "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
         "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About"), ("/en/#support", "Support the author")],
@@ -734,7 +735,15 @@ def home(lang):
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
 </div></section>""")
 
-    faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
+    def faq_shots(q):
+        # Zrzuty z prawdziwej instalacji (przycięte okna) przy pytaniu o bezpieczeństwo APK.
+        if "APK" not in q: return ""
+        alts = t["scan_alts"]
+        return '<div class="scan-shots">' + "".join(
+            f'<figure><img src="/assets/img/install/{n}.webp" srcset="/assets/img/install/{n}.webp 320w, /assets/img/install/{n}@2x.webp 640w" sizes="160px" '
+            f'width="320" height="{hgt}" loading="lazy" decoding="async" alt="{e(al)}"><figcaption>{e(al)}</figcaption></figure>'
+            for (n, hgt), al in zip(SCAN_SHOTS, alts)) + '</div>'
+    faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}{faq_shots(q)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div>
 <p class="cta-end"><a class="btn btn-primary" href="#{ids['versions']}">{icon('download')}{e(t['try'])}</a></p></div></section>""")

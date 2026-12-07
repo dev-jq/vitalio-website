@@ -359,3 +359,9 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .support .pay .sep { opacity: .6; }
 .stars-line { display: flex; align-items: center; gap: 12px; }
 .stars-val { font-weight: 700; font-size: 18px; color: var(--ink); min-width: 3ch; }
+
+/* FAQ: zrzuty skanowania przy instalacji */
+.scan-shots { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.scan-shots figure { margin: 0; width: 160px; }
+.scan-shots img { width: 160px; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.scan-shots figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
