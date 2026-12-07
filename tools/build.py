@@ -203,7 +203,7 @@ T = {
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia, Dane, Eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia, O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
-            ("Czy jest wersja na iPhone'a?", ["Nie. Vitalio działa na Androidzie 8.0 lub nowszym."]),
+            ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje informacje i pomaga przygotować się do wizyty. Nie jest wyrobem medycznym i nie zastępuje porady lekarza."]),
         ],
         "made_h": "Jak powstaje Vitalio", "made_formula": ["AI", "automatyzacja", "nadzór człowieka"],
@@ -341,7 +341,7 @@ T = {
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings, Data, Export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings, About. Install them over the current version without losing data."]),
-            ("Is there an iPhone version?", ["No. Vitalio runs on Android 8.0 or newer."]),
+            ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises information and helps you prepare for appointments. It is not a medical device and does not replace medical advice."]),
         ],
         "made_h": "How Vitalio is made", "made_formula": ["AI", "automation", "human oversight"],
@@ -554,7 +554,7 @@ def review_cards(lang):
     """Karty prawdziwych opinii z reviews.json; najpierw w języku strony. Bez danych strukturalnych Review (Google nie uznaje opinii własnych)."""
     t = T[lang]
     # Na stronie tylko opinie w jej języku (lub z tłumaczeniem text_<lang>, np. wypowiedź twórcy), najnowsze pierwsze.
-    items = sorted((r for r in REVIEWS if r["lang"] == lang or r.get(f"text_{lang}")), key=lambda r: r["date"], reverse=True)
+    items = sorted((r for r in REVIEWS if r["lang"] == lang or r.get(f"text_{lang}")), key=lambda r: (not r.get("creator"), r["date"]))
     cards = []
     for r in items:
         n = int(r["rating"])
@@ -563,7 +563,7 @@ def review_cards(lang):
         badge = f'<span class="badge-creator">{e(t["r_creator"])}</span>' if r.get("creator") else ""
         who = f'<span class="who">{e(r["author"])}</span>' if r.get("author") else ""
         text = r["text"] if r["lang"] == lang else r[f"text_{lang}"]
-        cards.append(f'<li class="review"><p class="rstars" role="img" aria-label="{e(t["r_stars"].format(n=n))}">{stars}</p>'
+        cards.append(f'<li class="review"{" data-creator" if r.get("creator") else ""}><p class="rstars" role="img" aria-label="{e(t["r_stars"].format(n=n))}">{stars}</p>'
                      f'<blockquote><p>{e(text)}</p></blockquote>'
                      f'<p class="rmeta">{who}{badge}<time datetime="{r["date"]}">{d}</time></p></li>')
     return f'<ul class="reviews">{"".join(cards)}</ul><p class="meta">{e(t["r_genuine"])}</p>'
@@ -583,7 +583,7 @@ def review_form(lang):
 <input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="jezyk" value="{lang}">
 <p class="hp"><label>{e(t['rf_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <h3>{e(t['rf_h'])}</h3>
-<fieldset class="stars"><legend>{e(t['rf_rating'])}</legend><div class="stars-row">{stars}</div></fieldset>
+<fieldset class="stars"><legend>{e(t['rf_rating'])}</legend><div class="stars-line"><div class="stars-row">{stars}</div><output class="stars-val" aria-live="polite">5/5</output></div></fieldset>
 <label class="fl-label" for="op-{lang}">{e(t['rf_text'])}</label>
 <textarea id="op-{lang}" name="opinia" rows="4" maxlength="1000" required placeholder="{e(t['rf_text_ph'])}"></textarea>
 <label class="fl-label" for="pod-{lang}">{e(t['rf_name'])} <span class="opt">({e(t['rf_optional'])})</span></label>

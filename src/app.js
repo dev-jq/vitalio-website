@@ -90,4 +90,18 @@
     window.addEventListener("scroll", function () { if (!fabTick) { fabTick = true; requestAnimationFrame(fabUpd); } }, { passive: true });
     fabUpd();
   }
+
+  // Ocena w formularzu: „x/5” zależnie od zaznaczonych gwiazdek.
+  document.querySelectorAll(".review-form").forEach(function (f) {
+    var out = f.querySelector(".stars-val");
+    if (!out) return;
+    f.addEventListener("change", function (e) { if (e.target.name === "ocena") out.textContent = e.target.value + "/5"; });
+  });
+
+  // Opinie: wypowiedź twórcy zawsze pierwsza, pozostałe w losowej kolejności przy każdym wejściu.
+  document.querySelectorAll("ul.reviews").forEach(function (ul) {
+    var rest = Array.prototype.slice.call(ul.children).filter(function (li) { return !li.hasAttribute("data-creator"); });
+    for (var i = rest.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = rest[i]; rest[i] = rest[k]; rest[k] = t; }
+    rest.forEach(function (li) { ul.appendChild(li); });
+  });
 })();
