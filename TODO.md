@@ -13,3 +13,7 @@ Zgłoszone 07.12.2026 (po paczce 1):
 Zgłoszone 07.12.2026 (paczka 2):
 - [x] Mobile: prowadzenie po stronie. Pod przyciskiem w hero drugi przycisk „Dlaczego warto?” (przewija do Funkcji/Prywatności), w kluczowych sekcjach link „Dalej: …” (np. do FAQ), na końcu „Chcę wypróbować Vitalio” przewijający do pobierania. Do rozważenia: pływający przycisk „Pobierz” na mobile po przewinięciu hero.
 - [x] „Wesprzyj autora” (link do wpłat w stylu „postaw kawę”) w sekcji O projekcie, spójnie z aplikacją (decyzja co do serwisu: buycoffee.to lub Buy Me a Coffee).
+
+Zgłoszone 07.12.2026 (paczka 3, czeka na „rób”):
+- [ ] „Wesprzyj autora”: dopisać „(dobrowolne)” (strona i aplikacja).
+- [ ] Pod przyciskiem „Postaw kawę” mały rząd metod płatności z buycoffee.to: BLIK, karta (Visa, Mastercard), Google Pay, Apple Pay, przelew online. Monochromatyczne, małe znaki (Simple Icons, CC0) albo sam tekst; znaki towarowe dopisać do noty w stopce.
