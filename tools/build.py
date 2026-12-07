@@ -531,12 +531,14 @@ def review_form(lang):
     """Formularz Netlify Forms (bez JS i usług zewnętrznych). Netlify wykrywa go w HTML przy publikacji; honeypot przeciw botom."""
     t = T[lang]
     ty = "/dziekujemy/" if lang == "pl" else "/en/thank-you/"
+    # Osobna nazwa na język: Netlify przy wspólnej nazwie bierze stronę podziękowania z jednej wersji.
+    fname = "opinie" if lang == "pl" else "opinie-en"
     stars = "".join(
         f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}" required{" checked" if n == 5 else ""}>'
         f'<label for="r{lang}{n}" title="{e(t["f_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}<span class="sr">{e(t["f_stars"][n - 1])}</span></label>'
         for n in range(5, 0, -1))
-    return f"""<form class="review-form" name="opinie" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="opinie"><input type="hidden" name="jezyk" value="{lang}">
+    return f"""<form class="review-form" name="{fname}" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="jezyk" value="{lang}">
 <p class="hp"><label>{e(t['f_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <h3>{e(t['f_h'])}</h3>
 <fieldset class="stars"><legend>{e(t['f_rating'])}</legend><div class="stars-row">{stars}</div></fieldset>
