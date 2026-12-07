@@ -23,6 +23,7 @@ RELEASES = DB["releases"]
 LATEST = RELEASES[0]
 CERT = DB.get("certificateSha256", "")
 ICONS = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "icons").glob("*.svg")}
+BRANDS = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "brands").glob("*.svg")}  # Simple Icons (CC0)
 e = html.escape
 
 MONTHS = {
@@ -43,7 +44,16 @@ def icon(name, cls="ico"):
 def sprite():
     syms = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[n]}</symbol>'
                    for n in sorted(USED_ICONS))
+    syms += "".join(f'<symbol id="b-{n}" viewBox="0 0 24 24" fill="currentColor">{BRANDS[n]}</symbol>' for n in sorted(USED_BRANDS))
     return f'<svg width="0" height="0" class="sprite" aria-hidden="true">{syms}</svg>'
+
+
+USED_BRANDS = set()
+
+
+def brand(name):
+    USED_BRANDS.add(name)
+    return f'<svg class="ico" aria-hidden="true"><use href="#b-{name}"/></svg>'
 
 
 def long_date(iso, lang):
@@ -136,11 +146,21 @@ T = {
             ("Czy jest wersja na iPhone'a?", ["Nie. Vitalio działa na Androidzie 8.0 lub nowszym."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje informacje i pomaga przygotować się do wizyty. Nie jest wyrobem medycznym i nie zastępuje porady lekarza."]),
         ],
+        "made_h": "Jak powstaje Vitalio", "made_formula": ["AI", "automatyzacja", "nadzór człowieka"],
+        "made_sub": "Kod, projekt i wydania wspiera sztuczna inteligencja i automatyzacja. Każdą decyzję, test i wersję zatwierdza człowiek.",
+        "made": [
+            ("brand:claude", "Claude", "Kod aplikacji i strony, testy, audyt bezpieczeństwa", "claude"),
+            ("icon:palette", "ChatGPT", "Design, identyfikacja wizualna i UX", "gpt"),
+            ("brand:github", "GitHub", "Kod, wersje i automatyczne wydania (testy przy każdej zmianie)", "github"),
+            ("brand:netlify", "Netlify", "Hosting tej strony i plików do pobrania", "netlify"),
+            ("icon:user-check", "Człowiek", "Pomysł, decyzje, testy na telefonie i akceptacja każdej wersji", "human"),
+        ],
+        "tip_hint": "Stuknij lub najedź, aby zobaczyć rolę.",
         "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka całej rodziny miały być w jednym miejscu, bez kont, chmury i reklam. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
         "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
-        "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC.",
+        "f_disc": "Vitalio nie jest wyrobem medycznym. Informacje w aplikacji nie zastępują porady lekarza. Android jest znakiem towarowym Google LLC. Claude, ChatGPT, GitHub i Netlify są znakami towarowymi ich właścicieli; strona nie jest z nimi powiązana ani przez nie wspierana.",
         "pp_title": "Polityka prywatności: Vitalio", "pp_h": "Polityka prywatności",
     },
     "en": {
@@ -217,11 +237,21 @@ T = {
             ("Is there an iPhone version?", ["No. Vitalio runs on Android 8.0 or newer."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises information and helps you prepare for appointments. It is not a medical device and does not replace medical advice."]),
         ],
+        "made_h": "How Vitalio is made", "made_formula": ["AI", "automation", "human oversight"],
+        "made_sub": "Code, design and releases are supported by AI and automation. A human approves every decision, test and version.",
+        "made": [
+            ("brand:claude", "Claude", "App and website code, tests, security audit", "claude"),
+            ("icon:palette", "ChatGPT", "Design, visual identity and UX", "gpt"),
+            ("brand:github", "GitHub", "Code, versions and automated releases (tests on every change)", "github"),
+            ("brand:netlify", "Netlify", "Hosting for this site and the downloads", "netlify"),
+            ("icon:user-check", "Human", "Idea, decisions, on-device testing and approval of every version", "human"),
+        ],
+        "tip_hint": "Tap or hover to see the role.",
         "a_eyebrow": "About", "a_h": "Why Vitalio?",
         "about": ["Vitalio started as a private project: a family's lab results, appointments, medicines and prevention in one place, without accounts, cloud or ads. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
         "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
-        "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC.",
+        "f_disc": "Vitalio is not a medical device. Information in the app does not replace medical advice. Android is a trademark of Google LLC. Claude, ChatGPT, GitHub and Netlify are trademarks of their respective owners; this site is not affiliated with or endorsed by them.",
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
 }
@@ -303,7 +333,7 @@ def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="
 def header(lang, here):
     t = T[lang]
     p = t["prefix"]
-    links = "".join(f'<a href="{p}/{h}">{e(l)}</a>' for h, l in t["nav"]) if here == "home" else "".join(f'<a href="{p}/{h}">{e(l)}</a>' for h, l in t["nav"])
+    links = "".join(f'<a href="{p}/{h}" data-sec="{h[1:]}">{e(l)}</a>' for h, l in t["nav"])
     other = t["other"] if here == "home" else ("/prywatnosc/" if lang == "en" else "/en/privacy/")
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
@@ -401,6 +431,23 @@ def install_visual(lang):
         f'<li><div class="mock" role="img" aria-label="{e(m["alt"])}: {e(a)}">{scr}</div><h3><span class="num">{i}</span>{e(a)}</h3><p>{e(b)}</p></li>'
         for i, ((a, b), scr) in enumerate(zip(m["steps"], [s1, s2, s3, s4, s5]), 1))
     return f"""<div class="install-visual"><h3 class="mb">{e(m['h'])}</h3><ol class="mocks">{items}</ol><p class="meta">{e(m['note'])}</p></div>"""
+
+
+def made_block(lang):
+    """„AI + automatyzacja + nadzór człowieka”: narzędzia z rolą w dymku (najechanie, stuknięcie, fokus klawiatury)."""
+    t = T[lang]
+    f = t["made_formula"]
+    formula = f'<p class="formula"><span>{e(f[0])}</span><b>+</b><span>{e(f[1])}</span><b>+</b><span class="human">{e(f[2])}</span></p>'
+    tools = []
+    for i, (ic, name, role, cls) in enumerate(t["made"]):
+        kind, n = ic.split(":")
+        g = brand(n) if kind == "brand" else icon(n)
+        tid = f"tip-{lang}-{i}"
+        tools.append(f'<li class="tool {cls}"><button type="button" class="tool-btn" aria-describedby="{tid}">'
+                     f'<span class="tool-ico">{g}</span><span class="tool-name">{e(name)}</span></button>'
+                     f'<span class="tip" role="tooltip" id="{tid}">{e(role)}</span></li>')
+    return (f'<div class="made"><h3>{e(t["made_h"])}</h3>{formula}<p class="sub tight">{e(t["made_sub"])}</p>'
+            f'<ul class="tools">{"".join(tools)}</ul><p class="meta">{e(t["tip_hint"])}</p></div>')
 
 
 def shot_img(k, alt, sizes, priority=None, lazy=False):
@@ -513,6 +560,7 @@ def home(lang):
 
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
+{made_block(lang)}
 <p class="disclaimer" role="note">{icon('triangle-alert')}<strong>{e(t['about'][-1])}</strong></p>
 </div></section>""")
     out.append("</main>")

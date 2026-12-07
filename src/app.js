@@ -40,4 +40,34 @@
       if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
     });
   }
+
+  // Podświetlenie w menu sekcji, którą użytkownik ogląda: ta, która jest pod paskiem menu.
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.main a[data-sec]"));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var line = 96, cur = null;
+    secs.forEach(function (s) { if (s) { var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = s.id; } });
+    links.forEach(function (a) {
+      var on = a.getAttribute("data-sec") === cur;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  if (links.length) {
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    window.addEventListener("hashchange", spy);
+    spy();
+  }
+
+  // Dymki ról w „Jak powstaje Vitalio”: stuknięcie przełącza dymek (telefony nie mają najeżdżania).
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".tool-btn");
+    document.querySelectorAll(".tool.open").forEach(function (t) { if (!b || t !== b.parentNode) t.classList.remove("open"); });
+    if (b) b.parentNode.classList.toggle("open");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll(".tool.open").forEach(function (t) { t.classList.remove("open"); });
+  });
 })();
