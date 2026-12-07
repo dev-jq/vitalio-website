@@ -19,3 +19,8 @@ Zgłoszone 07.12.2026 (paczka 3, czeka na „rób”):
 - [x] Pod przyciskiem „Postaw kawę” mały rząd metod płatności z buycoffee.to: BLIK, karta (Visa, Mastercard), Google Pay, Apple Pay, przelew online. Monochromatyczne, małe znaki (Simple Icons, CC0) albo sam tekst; znaki towarowe dopisać do noty w stopce.
 - [x] FAQ „Czy instalacja z pliku APK jest bezpieczna?”: dopisać przebieg skanowania Play Protect („Zalecane skanowanie aplikacji” → „Skanuj aplikację” → „Ta aplikacja wygląda bezpiecznie” → „Zainstaluj”) i dodać przycięte zrzuty z prawdziwej instalacji (notes/instalacja/, bez paska stanu i listy plików); wspomnieć, że część telefonów (np. Xiaomi) ma też własny skaner.
 - [x] FAQ: „Z jakich uprawnień systemowych korzysta aplikacja?” Odpowiedź według manifestu (brak internetu; powiadomienia opcjonalne, do włączenia w ustawieniach) i zrzut ekranu uprawnień z telefonu (materiały gotowe: notes/uprawnienia/, przycięte: „Ma dostęp: Powiadomienia”, „Nie odmówiono żadnych uprawnień”; Xiaomi: skróty, ekran blokady, okna w tle wyłączone).
+
+Zgłoszone 07.12.2026 wieczorem (czeka na „rób”):
+- [ ] Staging: dociągnąć wydania 1.3.2, 1.4.0, 1.4.1, 1.4.2 i 1.5.0 (wydane jako [bez-strony], więc nie trafiły ani na main, ani na staging). APK z wydań repo aplikacji, notatki z docs/release-notes/public/, przez tools/add_release.py.
+- [ ] Na przyszłość (repo aplikacji, CI): wydanie z [bez-strony] wysyła APK i releases.json na `staging` zamiast nic nie robić, żeby staging zawsze miał najnowszą wersję, a publikacja na main była tylko scaleniem paczki.
+- [ ] Historia wydań (changelog) niżej: pod sekcję Opinie. Menu „Wersje” przesuwa się odpowiednio; przy przycisku pobierania zostaje mały link „Co nowego w X.Y.Z” do tej sekcji.
