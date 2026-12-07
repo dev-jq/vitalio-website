@@ -92,7 +92,7 @@ h1 em { font-style: normal; color: var(--red); display: block; }
 @media (max-width: 420px) { .phone { width: 150px; } .phone.side { width: 118px; margin: 0 -30px 10px; } }
 
 /* Sekcje */
-section { padding: 64px 0; }
+section { padding: 64px 0; background: var(--bg); }
 section.alt { background: var(--surface); }
 .eyebrow { color: var(--red); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 800; }
