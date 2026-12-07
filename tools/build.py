@@ -629,8 +629,8 @@ def home(lang):
 <div class="phone mid">{shot_img('przeglad', shots['przeglad'], '(max-width: 420px) 150px, (max-width: 900px) 168px, 230px', 'high')}</div>
 <div class="phone side right">{shot_img('aktywnosc', shots['aktywnosc'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
 </div>
-</div>
-<div class="wrap disc-wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
+</div></section>
+<section class="disc-sec" aria-label="{e(t['a_eyebrow'])}"><div class="wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
 
     # Centrum pobierania: najnowsza wersja + historia (najnowsza na górze, rozwinięta).
     hist = []
