@@ -33,6 +33,7 @@ def _check_duplicate_keys():
                     if k.value in seen:
                         raise SystemExit(f"Zduplikowany klucz tekstu: {k.value!r} (linia {k.lineno})")
                     seen.add(k.value)
+SUPPORT_URL = "https://buycoffee.to/dev-jq"
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -225,7 +226,7 @@ T = {
         "rf_send": "Wyślij opinię", "rf_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
         "rf_bot": "Nie wypełniaj tego pola",
         "ty_title": "Dziękujemy za opinię: Vitalio", "ty_h": "Dziękujemy!", "ty_p": "Opinia dotarła. Przeczytamy ją przed publikacją.", "ty_back": "Wróć na stronę",
-        "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
+        "sup_h": "Wesprzyj autora", "sup_t": "Vitalio jest bezpłatne, bez kont i bez wysyłania danych. Jeśli Ci pomaga, możesz dobrowolnie postawić autorowi kawę.", "sup_btn": "Postaw kawę", "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
         "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie")],
@@ -363,7 +364,7 @@ T = {
         "rf_send": "Send review", "rf_note": "We read reviews before publishing. Don't include health details or contact information.",
         "rf_bot": "Don't fill this in",
         "ty_title": "Thank you for your review: Vitalio", "ty_h": "Thank you!", "ty_p": "Your review has arrived. We'll read it before publishing.", "ty_back": "Back to the site",
-        "a_eyebrow": "About", "a_h": "Why Vitalio?",
+        "sup_h": "Support the author", "sup_t": "Vitalio is free, with no accounts and no data sent anywhere. If it helps you, you can buy the author a coffee.", "sup_btn": "Buy a coffee", "a_eyebrow": "About", "a_h": "Why Vitalio?",
         "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
         "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About")],
@@ -746,6 +747,8 @@ def home(lang):
     out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
+<div class="support"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])}</h3><p>{e(t['sup_t'])}</p></div>
+<a class="btn btn-ghost" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a></div>
 </div></section>""")
     out.append("</main>")
     out.append(f'<a class="fab-dl" href="#{ids["versions"]}" aria-hidden="true" tabindex="-1">{icon("download")}{e(t["fab"])}</a>' + footer(lang))
@@ -767,6 +770,7 @@ PRIVACY = {
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
             "Pliki APK pobierasz z wydań GitHub (GitHub, Inc.) publicznego repozytorium tej strony, oficjalnego miejsca plików aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
+            "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych.",
         ]),
         ("Zmiany", ["Ewentualne zmiany tej polityki opublikujemy na tej stronie z nową datą."]),
     ],
@@ -784,6 +788,7 @@ PRIVACY = {
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
             "APK files are downloaded from GitHub releases (GitHub, Inc.) of this site's public repository, the official location of the app files. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
+            "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it.",
         ]),
         ("Changes", ["Any changes to this policy will be published on this page with a new date."]),
     ],

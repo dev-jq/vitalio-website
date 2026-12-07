@@ -344,3 +344,10 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
   .fab-dl.show { opacity: 1; transform: none; pointer-events: auto; }
   .preview .fab-dl { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
+
+/* Wesprzyj autora (O projekcie) */
+.support { margin-top: 28px; max-width: 760px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 22px 24px; border-radius: var(--r-lg); background: var(--bg); }
+.support > div { flex: 1 1 260px; }
+.support h3 { margin: 0 0 4px; font-size: 18px; }
+.support p { margin: 0; color: var(--muted); }
+.support .btn .ico { width: 18px; height: 18px; }
