@@ -20,6 +20,7 @@ import base64
 import re
 DB = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
 RELEASES = DB["releases"]
+REVIEWS = json.loads((ROOT / "reviews.json").read_text(encoding="utf-8"))["reviews"] if (ROOT / "reviews.json").exists() else []
 LATEST = RELEASES[0]
 CERT = DB.get("certificateSha256", "")
 ICONS = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "icons").glob("*.svg")}
@@ -197,6 +198,7 @@ T = {
         "tip_hint": "Stuknij lub najedź, aby zobaczyć rolę.",
         "r_eyebrow": "Opinie", "r_h": "Co mówią użytkownicy.",
         "r_empty_h": "Opinie pojawią się wkrótce",
+        "r_genuine": "Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.", "r_creator": "Twórca aplikacji", "r_stars": "Ocena: {n} na 5",
         "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
         "f_h": "Podziel się opinią", "f_rating": "Ocena", "f_stars": ["1 gwiazdka", "2 gwiazdki", "3 gwiazdki", "4 gwiazdki", "5 gwiazdek"],
         "f_text": "Twoja opinia", "f_text_ph": "Co Ci się podoba, czego brakuje?", "f_name": "Podpis (imię lub pseudonim)", "f_name_ph": "np. Ania",
@@ -334,6 +336,7 @@ T = {
         "tip_hint": "Tap or hover to see the role.",
         "r_eyebrow": "Reviews", "r_h": "What users say.",
         "r_empty_h": "Reviews coming soon",
+        "r_genuine": "We publish only genuine reviews, with their authors' consent.", "r_creator": "App creator", "r_stars": "Rating: {n} out of 5",
         "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
         "f_h": "Share your review", "f_rating": "Rating", "f_stars": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
         "f_text": "Your review", "f_text_ph": "What do you like, what's missing?", "f_name": "Signature (first name or nickname)", "f_name_ph": "e.g. Anna",
@@ -527,6 +530,25 @@ def install_visual(lang):
     return f"""<div class="install-visual"><h3 class="mb">{e(m['h'])}</h3><ol class="mocks">{items}</ol><p class="meta">{e(m['note'])}</p></div>"""
 
 
+def review_cards(lang):
+    """Karty prawdziwych opinii z reviews.json; najpierw w języku strony. Bez danych strukturalnych Review (Google nie uznaje opinii własnych)."""
+    t = T[lang]
+    # Na stronie tylko opinie w jej języku (lub z tłumaczeniem text_<lang>, np. wypowiedź twórcy), najnowsze pierwsze.
+    items = sorted((r for r in REVIEWS if r["lang"] == lang or r.get(f"text_{lang}")), key=lambda r: r["date"], reverse=True)
+    cards = []
+    for r in items:
+        n = int(r["rating"])
+        stars = "".join(icon("star").replace("#i-star", "#i-star-f" if i < n else "#i-star") for i in range(5))
+        d = dt.date.fromisoformat(r["date"]).strftime("%d.%m.%Y")
+        badge = f'<span class="badge-creator">{e(t["r_creator"])}</span>' if r.get("creator") else ""
+        who = f'<span class="who">{e(r["author"])}</span>' if r.get("author") else ""
+        text = r["text"] if r["lang"] == lang else r[f"text_{lang}"]
+        cards.append(f'<li class="review"><p class="rstars" role="img" aria-label="{e(t["r_stars"].format(n=n))}">{stars}</p>'
+                     f'<blockquote><p>{e(text)}</p></blockquote>'
+                     f'<p class="rmeta">{who}{badge}<time datetime="{r["date"]}">{d}</time></p></li>')
+    return f'<ul class="reviews">{"".join(cards)}</ul><p class="meta">{e(t["r_genuine"])}</p>'
+
+
 def review_form(lang):
     """Formularz Netlify Forms (bez JS i usług zewnętrznych). Netlify wykrywa go w HTML przy publikacji; honeypot przeciw botom."""
     t = T[lang]
@@ -696,7 +718,7 @@ def home(lang):
 
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
 <p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
-<div class="reviews-empty"><span class="ibox">{icon('message-square-quote')}</span><div><h3>{e(t['r_empty_h'])}</h3><p>{e(t['r_empty'])}</p></div></div>
+{review_cards(lang) if any(r["lang"] == lang or r.get(f"text_{lang}") for r in REVIEWS) else f'<div class="reviews-empty"><span class="ibox">{icon("message-square-quote")}</span><div><h3>{e(t["r_empty_h"])}</h3><p>{e(t["r_empty"])}</p></div></div>'}
 {review_form(lang)}
 </div></section>""")
     out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">

@@ -290,6 +290,20 @@ section .faq details.acc.faq-hl { background: var(--green-bg); box-shadow: 0 0 0
   border: 1.5px dashed color-mix(in srgb, var(--red) 30%, var(--line)); background: var(--bg); }
 .reviews-empty p { margin: 0; color: var(--muted); }
 
+/* Opinie: karty */
+.reviews { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 1100px; }
+.review { margin: 0; padding: 22px 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.rstars { margin: 0; display: flex; gap: 2px; color: #F5A524; }
+.rstars svg { width: 18px; height: 18px; }
+.review blockquote { margin: 0; flex: 1; }
+.review blockquote p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.review blockquote p::before { content: "\201E"; } .review blockquote p::after { content: "\201D"; }
+html[lang=en] .review blockquote p::before { content: "\201C"; }
+.rmeta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; color: var(--muted); }
+.rmeta .who { font-weight: 600; color: var(--ink); }
+.rmeta time { margin-left: auto; }
+.badge-creator { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+
 /* Formularz opinii */
 .review-form { max-width: 760px; margin-top: 20px; padding: 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 10px; }
 .review-form h3 { margin: 0 0 4px; font-size: 20px; }
