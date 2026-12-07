@@ -20,6 +20,12 @@ import base64
 import re
 DB = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
 RELEASES = DB["releases"]
+GH_RELEASES = "https://github.com/dev-jq/vitalio-android/releases"
+
+
+def dl_url(r):
+    """Pobieranie z GitHub Releases: GitHub liczy pobrania, a transfer nie zużywa kredytów Netlify. Ten sam plik i ta sama suma SHA-256."""
+    return f"{GH_RELEASES}/download/v{r['version']}/vitalio-{r['version']}.apk"
 REVIEWS = json.loads((ROOT / "reviews.json").read_text(encoding="utf-8"))["reviews"] if (ROOT / "reviews.json").exists() else []
 LATEST = RELEASES[0]
 CERT = DB.get("certificateSha256", "")
@@ -191,8 +197,8 @@ T = {
         "made": [
             ("brand:claude", "Claude", "Kod aplikacji i strony, testy, audyt bezpieczeństwa", "claude"),
             ("icon:palette", "ChatGPT", "Design, identyfikacja wizualna i UX", "gpt"),
-            ("brand:github", "GitHub", "Kod, wersje i automatyczne wydania (testy przy każdej zmianie)", "github"),
-            ("brand:netlify", "Netlify", "Hosting tej strony i plików do pobrania", "netlify"),
+            ("brand:github", "GitHub", "Kod, wersje, pliki do pobrania i automatyczne wydania (testy przy każdej zmianie)", "github"),
+            ("brand:netlify", "Netlify", "Hosting tej strony", "netlify"),
             ("icon:user-check", "Człowiek", "Pomysł, decyzje, testy na telefonie i akceptacja każdej wersji", "human"),
         ],
         "tip_hint": "Stuknij lub najedź, aby zobaczyć rolę.",
@@ -329,8 +335,8 @@ T = {
         "made": [
             ("brand:claude", "Claude", "App and website code, tests, security audit", "claude"),
             ("icon:palette", "ChatGPT", "Design, visual identity and UX", "gpt"),
-            ("brand:github", "GitHub", "Code, versions and automated releases (tests on every change)", "github"),
-            ("brand:netlify", "Netlify", "Hosting for this site and the downloads", "netlify"),
+            ("brand:github", "GitHub", "Code, versions, downloads and automated releases (tests on every change)", "github"),
+            ("brand:netlify", "Netlify", "Hosting for this site", "netlify"),
             ("icon:user-check", "Human", "Idea, decisions, on-device testing and approval of every version", "human"),
         ],
         "tip_hint": "Tap or hover to see the role.",
@@ -624,7 +630,7 @@ def home(lang):
            "description": t["desc"], "url": url, "operatingSystem": f"Android {L['minAndroid']}+",
            "applicationCategory": "HealthApplication", "applicationSubCategory": "Personal Health Record",
            "softwareVersion": v, "datePublished": RELEASES[-1]["date"], "dateModified": L["date"],
-           "downloadUrl": f"{SITE}/{L['file']}", "installUrl": f"{SITE}/{L['file']}", "fileSize": mb(L["size"], "en"),
+           "downloadUrl": dl_url(L), "installUrl": dl_url(L), "fileSize": mb(L["size"], "en"),
            "releaseNotes": f"{url}#v{v.replace('.', '-')}", "inLanguage": "pl-PL", "isAccessibleForFree": True,
            "permissions": "none" if lang == "en" else "brak (aplikacja nie ma uprawnienia do internetu)",
            "featureList": [f[1] for f in t["features"]],
@@ -644,7 +650,7 @@ def home(lang):
 <span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p>
-<a class="btn btn-primary" href="/{L['file']}" download>{icon('download')}{e(t['cta'].format(v=v))}</a>
+<a class="btn btn-primary" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <ul class="perks">{perks}</ul>
 </div>
@@ -664,14 +670,14 @@ def home(lang):
         hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}"{' open' if i == 0 else ''}>
 <summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
 <div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
-<a class="btn btn-ghost btn-block" href="/{r['file']}" download>{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
+<a class="btn btn-ghost btn-block" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
 </details>""")
     out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="dl-h"><div class="wrap">
 <p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
 <article class="release-card">
 <div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
 <div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
-<a class="btn btn-primary btn-block" href="/{L['file']}" download>{icon('download')}{e(t['dl_apk'])}</a>
+<a class="btn btn-primary btn-block" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a></div>
 </article>
@@ -744,6 +750,7 @@ PRIVACY = {
             "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
+            "Pliki APK pobierasz z GitHub Releases (GitHub, Inc.), oficjalnego miejsca wydań aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
         ]),
         ("Zmiany", ["Ewentualne zmiany tej polityki opublikujemy na tej stronie z nową datą."]),
     ],
@@ -760,6 +767,7 @@ PRIVACY = {
             "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
+            "APK files are downloaded from GitHub Releases (GitHub, Inc.), the app's official release location. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
         ]),
         ("Changes", ["Any changes to this policy will be published on this page with a new date."]),
     ],
@@ -782,7 +790,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-07"  # zmienione: formularz opinii
+PRIVACY_DATE = "2026-12-07"  # zmienione: formularz opinii, pobieranie z GitHub Releases
 STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
 
 
@@ -800,7 +808,8 @@ def main():
     shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img", ignore=shutil.ignore_patterns("logo-256.png", "logo-dark-256.png"))
     (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copy(SRC / "favicon.ico", DIST / "favicon.ico")
-    shutil.copytree(ROOT / "apk", DIST / "apk")
+    # APK nie trafia na Netlify; stare linki /apk/... przekierowujemy do GitHub Releases.
+    (DIST / "_redirects").write_text("".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
     pages["dziekujemy/index.html"] = thank_you("pl")
