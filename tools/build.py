@@ -291,6 +291,65 @@ def facts_html(r, lang):
 <dt>{t['size']}</dt><dd>{mb(r['size'], lang)}</dd><dt>{t['sha']}</dt><dd><code>{r['sha256']}</code></dd></dl>"""
 
 
+MOCKS = {
+    "pl": {
+        "h": "Tak wygląda instalacja krok po kroku", "note": "Napisy i wygląd okien mogą się nieco różnić w zależności od producenta telefonu (np. Samsung, Xiaomi) i wersji Androida.",
+        "steps": [
+            ("Pobrany plik", "Stuknij powiadomienie o pobraniu i wybierz „Otwórz”."),
+            ("Zgoda na źródło", "Android pyta o zgodę dla przeglądarki. Stuknij „Ustawienia”."),
+            ("Zezwól i wróć", "Włącz „Zezwalaj z tego źródła” i wróć strzałką."),
+            ("Zainstaluj", "Potwierdź „Zainstaluj”. Gotowe."),
+            ("Play Protect", "Jeśli się pojawi: „Więcej szczegółów”, potem „Zainstaluj mimo to”."),
+        ],
+        "m1": ("Pobieranie zakończone", "vitalio-{v}.apk · {s}", "Otwórz"),
+        "m2": ("Ze względów bezpieczeństwa telefon nie może instalować nieznanych aplikacji z tego źródła.", "Anuluj", "Ustawienia"),
+        "m3": ("Instalowanie nieznanych aplikacji", "Przeglądarka", "Zezwalaj z tego źródła"),
+        "m4": ("Vitalio", "Chcesz zainstalować tę aplikację?", "Anuluj", "Zainstaluj"),
+        "m5": ("Google Play Protect", "Nieznany deweloper aplikacji. Aplikacja nie pochodzi ze Sklepu Play.", "Więcej szczegółów", "Zainstaluj mimo to"),
+        "alt": "Ilustracja ekranu Androida",
+    },
+    "en": {
+        "h": "What installation looks like, step by step", "note": "Wording and look of the dialogs may differ slightly depending on your phone maker (e.g. Samsung, Xiaomi) and Android version.",
+        "steps": [
+            ("Downloaded file", "Tap the download notification and choose “Open”."),
+            ("Allow the source", "Android asks permission for your browser. Tap “Settings”."),
+            ("Allow and go back", "Turn on “Allow from this source” and go back."),
+            ("Install", "Confirm “Install”. Done."),
+            ("Play Protect", "If it appears: “More details”, then “Install anyway”."),
+        ],
+        "m1": ("Download complete", "vitalio-{v}.apk · {s}", "Open"),
+        "m2": ("For your security, your phone currently isn't allowed to install unknown apps from this source.", "Cancel", "Settings"),
+        "m3": ("Install unknown apps", "Browser", "Allow from this source"),
+        "m4": ("Vitalio", "Do you want to install this app?", "Cancel", "Install"),
+        "m5": ("Google Play Protect", "Unknown app developer. This app doesn't come from Google Play.", "More details", "Install anyway"),
+        "alt": "Illustration of an Android screen",
+    },
+}
+
+
+def install_visual(lang):
+    """Makiety (HTML/CSS) kolejnych okien Androida przy instalacji z pliku APK: nic nie straszy, bo wiadomo, czego się spodziewać."""
+    m = MOCKS[lang]
+    v, size = LATEST["version"], mb(LATEST["size"], lang)
+    logo = '<img src="/assets/img/icon-192.png" alt="" width="40" height="40">'
+    n1 = m["m1"]
+    s1 = f"""<div class="scr"><div class="notif">{icon('download')}<div><b>{e(n1[0])}</b><span>{e(n1[1].format(v=v, s=size))}</span></div></div>
+<div class="notif-act"><span class="hl">{e(n1[2])}</span></div></div>"""
+    n2 = m["m2"]
+    s2 = f"""<div class="scr dim"><div class="dlg">{icon('globe', 'ico dlg-ico')}<p>{e(n2[0])}</p><div class="acts"><span>{e(n2[1])}</span><span class="hl">{e(n2[2])}</span></div></div></div>"""
+    n3 = m["m3"]
+    s3 = f"""<div class="scr"><div class="set-h">{e(n3[0])}</div><div class="set-app">{icon('globe')}<b>{e(n3[1])}</b></div>
+<div class="set-row hl-row"><span>{e(n3[2])}</span><span class="tgl" aria-hidden="true"></span></div></div>"""
+    n4 = m["m4"]
+    s4 = f"""<div class="scr dim"><div class="dlg">{logo}<b>{e(n4[0])}</b><p>{e(n4[1])}</p><div class="acts"><span>{e(n4[2])}</span><span class="hl">{e(n4[3])}</span></div></div></div>"""
+    n5 = m["m5"]
+    s5 = f"""<div class="scr dim"><div class="dlg">{icon('shield', 'ico dlg-ico pp')}<b>{e(n5[0])}</b><p>{e(n5[1])}</p><div class="acts col"><span>{e(n5[2])}</span><span class="hl">{e(n5[3])}</span></div></div></div>"""
+    items = "".join(
+        f'<li><div class="mock" role="img" aria-label="{e(m["alt"])}: {e(a)}">{scr}</div><h3><span class="num">{i}</span>{e(a)}</h3><p>{e(b)}</p></li>'
+        for i, ((a, b), scr) in enumerate(zip(m["steps"], [s1, s2, s3, s4, s5]), 1))
+    return f"""<div class="install-visual"><h3 class="mb">{e(m['h'])}</h3><ol class="mocks">{items}</ol><p class="meta">{e(m['note'])}</p></div>"""
+
+
 def home(lang):
     t, ids = T[lang], IDS[lang]
     L = LATEST
@@ -369,6 +428,7 @@ def home(lang):
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
     out.append(f"""<section id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
 <p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
+{install_visual(lang)}
 <div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
 <div><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps(t['update'])}</ol>
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
@@ -379,7 +439,8 @@ def home(lang):
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
-<p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'])}
+<p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
+<p class="disclaimer" role="note">{icon('triangle-alert')}<strong>{e(t['about'][-1])}</strong></p>
 </div></section>""")
     out.append("</main>")
     out.append(footer(lang))
