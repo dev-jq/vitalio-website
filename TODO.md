@@ -21,10 +21,16 @@ Zgłoszone 07.12.2026 (paczka 3, czeka na „rób”):
 - [x] FAQ: „Z jakich uprawnień systemowych korzysta aplikacja?” Odpowiedź według manifestu (brak internetu; powiadomienia opcjonalne, do włączenia w ustawieniach) i zrzut ekranu uprawnień z telefonu (materiały gotowe: notes/uprawnienia/, przycięte: „Ma dostęp: Powiadomienia”, „Nie odmówiono żadnych uprawnień”; Xiaomi: skróty, ekran blokady, okna w tle wyłączone).
 
 Zgłoszone 07.12.2026 wieczorem (czeka na „rób”):
-- [ ] Staging: dociągnąć wydania 1.3.2, 1.4.0, 1.4.1, 1.4.2 i 1.5.0 (wydane jako [bez-strony], więc nie trafiły ani na main, ani na staging). APK z wydań repo aplikacji, notatki z docs/release-notes/public/, przez tools/add_release.py.
-- [ ] Na przyszłość (repo aplikacji, CI): wydanie z [bez-strony] wysyła APK i releases.json na `staging` zamiast nic nie robić, żeby staging zawsze miał najnowszą wersję, a publikacja na main była tylko scaleniem paczki.
-- [ ] Historia wydań (changelog) niżej: pod sekcję Opinie. Menu „Wersje” przesuwa się odpowiednio; przy przycisku pobierania zostaje mały link „Co nowego w X.Y.Z” do tej sekcji.
-- [ ] Etykieta w hero, wersja PL: „Android · Twoje osobiste centrum zdrowia” (podtytuł PL z marki) zamiast angielskiego „Personal Health Manager”; EN bez zmian. Jeśli na wąskim telefonie łamie się na dwie linie: „Android · Osobiste centrum zdrowia”.
-- [ ] Nowa kolejność sekcji (zastępuje „Wygląd nad Pobierz” i „changelog pod Opinie”): Hero → Wygląd → Funkcje → Prywatność → Konkrety → Pobierz → Instalacja → FAQ → Opinie → Wersje; menu w tej samej kolejności. Gdy przybędzie opinii użytkowników: Opinie nad Pobierz.
-- [ ] Przyciski prowadzące po zmianie kolejności: usunąć linki „Dalej: …” między sekcjami (przewijanie jest już liniowe); „Dlaczego warto?” w hero zamienić na „Zobacz aplikację” (do sekcji Wygląd); zostają pływający „Pobierz” na mobile, link „Co nowego w X.Y.Z” przy pobieraniu i „Chcę wypróbować Vitalio” na końcu (wraca do Pobierz).
-- [ ] Funkcje: „9 filarów zdrowia” → „7 filarów zdrowia” (PL i EN), zgodnie z aplikacją 1.5.0.
+- [x] Staging: dociągnąć wydania 1.3.2, 1.4.0, 1.4.1, 1.4.2 i 1.5.0 (wydane jako [bez-strony], więc nie trafiły ani na main, ani na staging). APK z wydań repo aplikacji, notatki z docs/release-notes/public/, przez tools/add_release.py.
+- [x] Na przyszłość (repo aplikacji, CI): wydanie z [bez-strony] wysyła APK i releases.json na `staging` zamiast nic nie robić, żeby staging zawsze miał najnowszą wersję, a publikacja na main była tylko scaleniem paczki.
+- [x] Historia wydań (changelog) niżej: pod sekcję Opinie. Menu „Wersje” przesuwa się odpowiednio; przy przycisku pobierania zostaje mały link „Co nowego w X.Y.Z” do tej sekcji.
+- [x] Etykieta w hero, wersja PL: „Android · Twoje osobiste centrum zdrowia” (podtytuł PL z marki) zamiast angielskiego „Personal Health Manager”; EN bez zmian. Jeśli na wąskim telefonie łamie się na dwie linie: „Android · Osobiste centrum zdrowia”.
+- [x] Nowa kolejność sekcji (zastępuje „Wygląd nad Pobierz” i „changelog pod Opinie”): Hero → Wygląd → Funkcje → Prywatność → Konkrety → Pobierz → Instalacja → FAQ → Opinie → Wersje; menu w tej samej kolejności. Gdy przybędzie opinii użytkowników: Opinie nad Pobierz.
+- [x] Przyciski prowadzące po zmianie kolejności: usunąć linki „Dalej: …” między sekcjami (przewijanie jest już liniowe); „Dlaczego warto?” w hero zamienić na „Zobacz aplikację” (do sekcji Wygląd); zostają pływający „Pobierz” na mobile, link „Co nowego w X.Y.Z” przy pobieraniu i „Chcę wypróbować Vitalio” na końcu (wraca do Pobierz).
+- [x] Funkcje: „9 filarów zdrowia” → „7 filarów zdrowia” (PL i EN), zgodnie z aplikacją 1.5.0.
+
+Propozycje Claude 07.12.2026 (Janek: na razie nie, przypomnieć później):
+- Weryfikacja dewelopera Androida (od 01.03.2027): rejestracja pl.vitalio.app w Play Console w styczniu; potem pytanie w FAQ o działanie po zmianach w Androidzie.
+- Pierwsza opinia prawdziwej użytkowniczki (za zgodą); przy kilku opiniach sekcja Opinie nad Pobierz.
+- 29.12: przegląd paczki na stagingu i publikacja na main po odnowieniu kredytów.
+- Aplikacja: przegląd ciemnego motywu zakładki 7 filarów.

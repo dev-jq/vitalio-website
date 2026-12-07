@@ -101,14 +101,14 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#pobierz", "Pobierz"), ("#wersje", "Wersje"), ("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo")],
+        "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#wersje", "Wersje")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
-        "pill": "Android · Personal Health Manager", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
-        "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
-        "cta": "Pobierz Vitalio {v}", "why": "Dlaczego warto?", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
+        "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
+        "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
+        "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
         "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
-        "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Wybierz najnowszą wersję lub sprawdź historię rozwoju aplikacji.",
+        "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Najnowsza wersja, gotowa do instalacji. Bezpłatnie i bez zakładania konta.", "vh_eyebrow": "Wersje", "vh_sub": "Każda wersja z listą zmian i plikiem do pobrania.",
         "latest": "Najnowsza", "apk_release": "APK · Release", "dl_apk": "Pobierz APK", "whats_new": "Co nowego w tej wersji?",
         "size": "Rozmiar", "req": "Wymagania", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} lub nowszy",
         "history": "Historia wydań", "dl_ver": "Pobierz wersję {v}", "install_link": "Jak zainstalować aplikację z pliku APK?",
@@ -120,7 +120,7 @@ T = {
         "fdetails": [
             ("Start i personalizacja", ["Kreator pierwszego uruchomienia: profil, moduły, blokada", "Moduły włączane i wyłączane w ustawieniach",
                                         "Kolejność i widoczność sekcji Przeglądu (przeciąganie)", "Motyw jasny, ciemny lub systemowy",
-                                        "Dolny pasek ze skrótami w wolnych miejscach", "9 filarów zdrowia: edukacyjna „instrukcja obsługi człowieka”"]),
+                                        "Dolny pasek ze skrótami w wolnych miejscach", "7 filarów zdrowia: edukacyjna „instrukcja obsługi człowieka”"]),
             ("Wyniki badań", ["Ok. 120 parametrów w 15 grupach, normy zależne od płci", "Zakres laboratoryjny i cel indywidualny (optimum)",
                               "Własne zakresy z wydruku laboratorium i własne parametry",
                               "Wskaźniki liczone automatycznie: HOMA-IR, TG/HDL, nie-HDL, TyG, AST/ALT, APRI, FIB-4, NLR i inne",
@@ -242,14 +242,14 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#download", "Download"), ("#versions", "Versions"), ("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security")],
+        "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#versions", "Versions")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
-        "cta": "Download Vitalio {v}", "why": "Why Vitalio?", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "cta_meta": "Android {a}+ · APK · {s} · Free",
+        "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "cta_meta": "Android {a}+ · APK · {s} · Free",
         "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
-        "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "Get the latest version or browse the release history.",
+        "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "The latest version, ready to install. Free, no account needed.", "vh_eyebrow": "Versions", "vh_sub": "Every version with its changes and its file.",
         "latest": "Latest", "apk_release": "APK · Release", "dl_apk": "Download APK", "whats_new": "What's new in this version?",
         "size": "Size", "req": "Requires", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} or newer",
         "history": "Release history", "dl_ver": "Download version {v}", "install_link": "How to install an app from an APK file?",
@@ -261,7 +261,7 @@ T = {
         "fdetails": [
             ("Setup and personalisation", ["First-run wizard: profile, modules, lock", "Turn modules on and off in settings",
                                            "Order and visibility of Overview sections (drag and drop)", "Light, dark or system theme",
-                                           "Bottom bar with shortcuts in free spots", "9 health pillars: an educational “human user manual”"]),
+                                           "Bottom bar with shortcuts in free spots", "7 health pillars: an educational “human user manual”"]),
             ("Lab results", ["About 120 parameters in 15 groups, sex-specific ranges", "Lab range and personal target (optimum)",
                              "Custom ranges from your lab printout and custom parameters",
                              "Automatically calculated indices: HOMA-IR, TG/HDL, non-HDL, TyG, AST/ALT, APRI, FIB-4, NLR and more",
@@ -380,8 +380,8 @@ T = {
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
 }
-IDS = {"pl": {"reviews": "opinie", "security": "bezpieczenstwo", "features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
-       "en": {"reviews": "reviews", "security": "security", "features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
+IDS = {"pl": {"download": "pobierz", "reviews": "opinie", "security": "bezpieczenstwo", "features": "funkcje", "privacy": "prywatnosc", "versions": "wersje", "install": "instalacja", "verify": "weryfikacja", "about": "o-projekcie", "faq": "faq", "gallery": "galeria"},
+       "en": {"download": "download", "reviews": "reviews", "security": "security", "features": "features", "privacy": "privacy", "versions": "versions", "install": "install", "verify": "verify", "about": "about", "faq": "faq", "gallery": "gallery"}}
 
 
 def minify_css(css):
@@ -667,13 +667,13 @@ def home(lang):
 
     shots = t["shots_alt"]
     perks = "".join(f"<li>{icon(i)}{e(l)}</li>" for i, l in t["perks"])
-    out.append(f"""<section class="hero" id="{'pobierz' if lang == 'pl' else 'download'}" aria-label="{e(t['cta'].format(v=v))}"><div class="wrap">
+    out.append(f"""<section class="hero" aria-label="{e(t['cta'].format(v=v))}"><div class="wrap">
 <div>
 <span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p>
 <div class="cta-row"><a class="btn btn-primary" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
-<a class="btn btn-ghost" href="#{ids['privacy']}">{e(t['why'])}{icon('chevron-down')}</a></div>
+<a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <ul class="perks">{perks}</ul>
 </div>
@@ -684,28 +684,6 @@ def home(lang):
 </div>
 </div></section>
 <section class="disc-sec" aria-label="{e(t['a_eyebrow'])}"><div class="wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
-
-    # Centrum pobierania: najnowsza wersja + historia (najnowsza na górze, rozwinięta).
-    hist = []
-    for i, r in enumerate(RELEASES):
-        rv = r["version"]
-        badge = f'<span class="badge">{e(t["latest"])}</span>' if i == 0 else ""
-        hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}">
-<summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
-<div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
-<a class="btn btn-ghost btn-block" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
-</details>""")
-    out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="dl-h"><div class="wrap">
-<p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
-<article class="release-card">
-<div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
-<div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
-<a class="btn btn-primary btn-block" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
-<details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
-<div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a></div>
-</article>
-<div class="history"><h3>{e(t['history'])}</h3>{''.join(hist)}<p class="meta">{e(t['older_note'])}</p></div>
-</div></section>""")
 
     gal = "".join(f'<li><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
     out.append(f"""<section class="cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
@@ -730,7 +708,27 @@ def home(lang):
 <p class="eyebrow">{e(t['s_eyebrow'])}</p><h2 id="s-h">{e(t['s_h'])}</h2><p class="sub">{e(t['s_sub'])}</p>
 <ul class="plist">{sitems}</ul>
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
-<p class="next"><a href="#{ids['faq']}">{e(t['next_faq'])}{icon('chevron-down')}</a></p>
+</div></section>""")
+
+    # Centrum pobierania: najnowsza wersja (po Konkretach, przed instalacją); historia wydań na końcu strony.
+    hist = []
+    for i, r in enumerate(RELEASES):
+        rv = r["version"]
+        badge = f'<span class="badge">{e(t["latest"])}</span>' if i == 0 else ""
+        hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}">
+<summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
+<div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
+<a class="btn btn-ghost btn-block" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
+</details>""")
+    out.append(f"""<section class="alt" id="{ids['download']}" aria-labelledby="dl-h"><div class="wrap">
+<p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
+<article class="release-card">
+<div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
+<div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
+<a class="btn btn-primary btn-block" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
+<details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
+<div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
+</article>
 </div></section>""")
 
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
@@ -753,15 +751,19 @@ def home(lang):
             for (n, hgt), al in zip(shots, alts)) + '</div>'
     faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}{faq_shots(q)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
-<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div>
-<p class="cta-end"><a class="btn btn-primary" href="#{ids['versions']}">{icon('download')}{e(t['try'])}</a></p></div></section>""")
+<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
 <p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
 {review_cards(lang) if any(r["lang"] == lang or r.get(f"text_{lang}") for r in REVIEWS) else f'<div class="reviews-empty"><span class="ibox">{icon("message-square-quote")}</span><div><h3>{e(t["r_empty_h"])}</h3><p>{e(t["r_empty"])}</p></div></div>'}
 {review_form(lang)}
 </div></section>""")
-    out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
+    out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="vh-h"><div class="wrap">
+<p class="eyebrow">{e(t['vh_eyebrow'])}</p><h2 id="vh-h">{e(t['history'])}</h2><p class="sub">{e(t['vh_sub'])}</p>
+<div class="history">{''.join(hist)}<p class="meta">{e(t['older_note'])}</p></div>
+<p class="cta-end"><a class="btn btn-primary" href="#{ids['download']}">{icon('download')}{e(t['try'])}</a></p>
+</div></section>""")
+    out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
 <div class="support" id="{'wesprzyj' if lang == 'pl' else 'support'}"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])} <span class="opt">({e(t['sup_opt'])})</span></h3><p>{e(t['sup_t'])}</p></div>
@@ -769,7 +771,7 @@ def home(lang):
 <p class="pay" role="img" aria-label="{e(t['pay_l'])}"><span class="blik">BLIK</span><span class="sep">·</span>{brand('visa')}{brand('mastercard')}<span class="sep">·</span>{brand('googlepay')}{brand('applepay')}<span class="sep">·</span><span>{e(t['pay_tr'])}</span></p></div>
 </div></section>""")
     out.append("</main>")
-    out.append(f'<a class="fab-dl" href="#{ids["versions"]}" aria-hidden="true" tabindex="-1">{icon("download")}{e(t["fab"])}</a>' + footer(lang))
+    out.append(f'<a class="fab-dl" href="#{ids["download"]}" aria-hidden="true" tabindex="-1">{icon("download")}{e(t["fab"])}</a>' + footer(lang))
     return "\n".join(out)
 
 
@@ -856,7 +858,7 @@ def main():
     pages["en/thank-you/index.html"] = thank_you("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
-                    '<a href="/">Wróć na stronę główną</a> albo <a href="/#wersje">pobierz najnowszą wersję</a>.</p>'
+                    '<a href="/">Wróć na stronę główną</a> albo <a href="/#pobierz">pobierz najnowszą wersję</a>.</p>'
                     '<p lang="en">Page not found. <a href="/en/">Go to the home page</a>.</p></main>', footer("pl")])
     sp = sprite()
     for p, content in pages.items():
