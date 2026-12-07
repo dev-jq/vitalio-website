@@ -76,7 +76,7 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#wersje", "Wersje")],
+        "skip": "Przejdź do treści", "nav": [("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Personal Health Manager · Android", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
@@ -137,8 +137,9 @@ T = {
         "update_note": "Każda wersja jest podpisana tym samym kluczem, więc instaluje się na poprzednią bez utraty danych.",
         "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
         "faq": [
-            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy."]),
             ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Aplikacja jest bezpłatna i niezależna. Dystrybucja przez tę stronę nie wymaga konta Google ani zgody na dodatkowe usługi."]),
+            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy."]),
+            
             ("Czy aplikacja wysyła gdzieś moje dane?", ["Nie. Vitalio nie ma uprawnienia do internetu, więc technicznie nie może niczego wysłać. Dane opuszczają telefon tylko wtedy, gdy sam zapiszesz kopię albo udostępnisz plik."]),
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia, Dane, Eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
@@ -167,7 +168,7 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#features", "Features"), ("#privacy", "Privacy"), ("#versions", "Versions")],
+        "skip": "Skip to content", "nav": [("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Personal Health Manager · Android", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
@@ -228,8 +229,9 @@ T = {
         "update_note": "Every version is signed with the same key, so it installs over the previous one without losing data.",
         "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
         "faq": [
-            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher."]),
             ("Why isn't Vitalio on Google Play?", ["The app is free and independent. Distributing it here needs no Google account and no consent to extra services."]),
+            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher."]),
+            
             ("Does the app send my data anywhere?", ["No. Vitalio has no internet permission, so it technically can't send anything. Data leaves your phone only when you save a backup or share a file yourself."]),
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings, Data, Export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
@@ -561,7 +563,7 @@ def home(lang):
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
-<p class="disclaimer" role="note">{icon('triangle-alert')}<strong>{e(t['about'][-1])}</strong></p>
+<p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p>
 </div></section>""")
     out.append("</main>")
     out.append(footer(lang))
