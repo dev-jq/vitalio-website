@@ -100,7 +100,7 @@ T = {
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
         "skip": "Przejdź do treści", "nav": [("#pobierz", "Pobierz"), ("#wersje", "Wersje"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
-        "pill": "Personal Health Manager · Android", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
+        "pill": "Android · Personal Health Manager", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Twoje osobiste centrum zdrowia. Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu.",
         "cta": "Pobierz Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
         "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
@@ -161,7 +161,7 @@ T = {
             ("database-backup", "Kontrola nad danymi", "Samodzielnie tworzysz i przywracasz kopie zapasowe, także zaszyfrowane hasłem."),
             ("sliders-horizontal", "Personalizacja", "Dopasuj moduły i wygląd do swoich potrzeb."),
         ],
-        "s_eyebrow": "Bezpieczeństwo", "s_h": "Zabezpieczenia, które da się sprawdzić.",
+        "s_eyebrow": "Konkrety", "s_h": "Zabezpieczenia, które da się sprawdzić.",
         "s_sub": "Opisujemy tylko to, co faktycznie jest w opublikowanej wersji aplikacji.",
         "security": [
             ("wifi-off", "Brak uprawnienia do internetu", "Widać to na liście uprawnień przed instalacją. Aplikacja technicznie nie może niczego wysłać."),
@@ -238,7 +238,7 @@ T = {
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
         "skip": "Skip to content", "nav": [("#download", "Download"), ("#versions", "Versions"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
-        "pill": "Personal Health Manager · Android", "h1a": "Your health.", "h1b": "Your data.",
+        "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
         "cta": "Download Vitalio {v}", "cta_meta": "Android {a}+ · APK · {s} · Free",
         "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
@@ -299,7 +299,7 @@ T = {
             ("database-backup", "You control your data", "Create and restore backups yourself, optionally password-encrypted."),
             ("sliders-horizontal", "Personalisation", "Choose the modules and look that suit you."),
         ],
-        "s_eyebrow": "Security", "s_h": "Safeguards you can verify.",
+        "s_eyebrow": "Specifics", "s_h": "Safeguards you can verify.",
         "s_sub": "We only describe what is actually in the published version of the app.",
         "security": [
             ("wifi-off", "No internet permission", "Visible in the permission list before you install. The app technically can't send anything."),
@@ -680,7 +680,7 @@ def home(lang):
     for i, r in enumerate(RELEASES):
         rv = r["version"]
         badge = f'<span class="badge">{e(t["latest"])}</span>' if i == 0 else ""
-        hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}"{' open' if i == 0 else ''}>
+        hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}">
 <summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
 <div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
 <a class="btn btn-ghost btn-block" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>

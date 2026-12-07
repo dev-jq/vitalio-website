@@ -9,13 +9,14 @@
 @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.5%; line-gap-override: 0%; }
 :root {
   --red: #B12E48; --red-hover: #98243F; --rose: #F8E4E8; --navy: #151C2C; --bg: #F5F6FA; --muted: #5A6478;
+  --chip: #151C2C; /* kolor stopki: aktywne menu i etykieta w hero (czerwień kojarzy się z błędem) */
   --surface: #FFFFFF; --ink: #151C2C; --line: #E4E7EE; --green: #1E7A4E; --green-bg: #DDF2E6;
   --on-red: #FFFFFF; --icon-bg: var(--rose); --icon: var(--red); --shadow: 0 1px 2px rgba(21,28,44,.04), 0 8px 24px rgba(21,28,44,.06);
   --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --wrap: 1120px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --red: #FF7D8F; --red-hover: #FF97A6; --rose: #3A2230; --bg: #10151F; --surface: #1A2131; --ink: #F5F6FA; --muted: #A3ACBD;
+  --red: #FF7D8F; --red-hover: #FF97A6; --rose: #3A2230; --bg: #10151F; --surface: #1A2131; --chip: #2E3850; --ink: #F5F6FA; --muted: #A3ACBD;
   --line: #2A3346; --green: #7ED3A4; --green-bg: #1C3A2B; --on-red: #1A0D12; --icon-bg: #2E2030; --icon: #FF7D8F;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
   color-scheme: dark;
@@ -70,7 +71,7 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 /* Hero */
 .hero { padding: 48px 0 40px; overflow: hidden; position: relative; scroll-margin-top: 64px; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
-.pill { display: inline-block; background: var(--rose); color: var(--red); font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+.pill { display: inline-block; background: var(--chip); color: #FFFFFF; font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
 h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 18px 0 16px; font-weight: 800; }
 h1 em { font-style: normal; color: var(--red); display: block; }
 .lead { color: var(--muted); font-size: clamp(17px, 2vw, 20px); margin: 0 0 28px; max-width: 34em; }
@@ -238,7 +239,7 @@ footer small { display: block; max-width: 640px; margin: 14px auto 0; font-size:
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
 /* Menu: aktywna sekcja (jak wybrana zakładka w aplikacji) */
-nav.main a.active { color: var(--red); background: var(--rose); }
+nav.main a.active { color: #FFFFFF; background: var(--chip); }
 
 /* Jak powstaje Vitalio */
 .made { max-width: 860px; margin: 8px 0 24px; padding: 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
