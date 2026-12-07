@@ -20,6 +20,19 @@ import base64
 import re
 DB = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
 RELEASES = DB["releases"]
+
+
+def _check_duplicate_keys():
+    """Zduplikowany klucz w słowniku tekstów po cichu nadpisuje wcześniejszy (tak „Podziel się opinią” zastąpiło nagłówek funkcji)."""
+    import ast
+    for node in ast.walk(ast.parse(Path(__file__).read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Dict):
+            seen = set()
+            for k in node.keys:
+                if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                    if k.value in seen:
+                        raise SystemExit(f"Zduplikowany klucz tekstu: {k.value!r} (linia {k.lineno})")
+                    seen.add(k.value)
 GH_RELEASES = "https://github.com/dev-jq/vitalio-android/releases"
 
 
@@ -206,11 +219,11 @@ T = {
         "r_empty_h": "Opinie pojawią się wkrótce",
         "r_genuine": "Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.", "r_creator": "Twórca aplikacji", "r_stars": "Ocena: {n} na 5",
         "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
-        "f_h": "Podziel się opinią", "f_rating": "Ocena", "f_stars": ["1 gwiazdka", "2 gwiazdki", "3 gwiazdki", "4 gwiazdki", "5 gwiazdek"],
-        "f_text": "Twoja opinia", "f_text_ph": "Co Ci się podoba, czego brakuje?", "f_name": "Podpis (imię lub pseudonim)", "f_name_ph": "np. Ania",
-        "f_consent": "Zgadzam się na opublikowanie opinii z podpisem na tej stronie.", "f_optional": "opcjonalnie",
-        "f_send": "Wyślij opinię", "f_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
-        "f_bot": "Nie wypełniaj tego pola",
+        "rf_h": "Podziel się opinią", "rf_rating": "Ocena", "rf_stars": ["1 gwiazdka", "2 gwiazdki", "3 gwiazdki", "4 gwiazdki", "5 gwiazdek"],
+        "rf_text": "Twoja opinia", "rf_text_ph": "Co Ci się podoba, czego brakuje?", "rf_name": "Podpis (imię lub pseudonim)", "rf_name_ph": "np. Ania",
+        "rf_consent": "Zgadzam się na opublikowanie opinii z podpisem na tej stronie.", "rf_optional": "opcjonalnie",
+        "rf_send": "Wyślij opinię", "rf_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
+        "rf_bot": "Nie wypełniaj tego pola",
         "ty_title": "Dziękujemy za opinię: Vitalio", "ty_h": "Dziękujemy!", "ty_p": "Opinia dotarła. Przeczytamy ją przed publikacją.", "ty_back": "Wróć na stronę",
         "a_eyebrow": "O projekcie", "a_h": "Skąd Vitalio?",
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
@@ -344,11 +357,11 @@ T = {
         "r_empty_h": "Reviews coming soon",
         "r_genuine": "We publish only genuine reviews, with their authors' consent.", "r_creator": "App creator", "r_stars": "Rating: {n} out of 5",
         "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
-        "f_h": "Share your review", "f_rating": "Rating", "f_stars": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
-        "f_text": "Your review", "f_text_ph": "What do you like, what's missing?", "f_name": "Signature (first name or nickname)", "f_name_ph": "e.g. Anna",
-        "f_consent": "I agree to my review being published with my signature on this site.", "f_optional": "optional",
-        "f_send": "Send review", "f_note": "We read reviews before publishing. Don't include health details or contact information.",
-        "f_bot": "Don't fill this in",
+        "rf_h": "Share your review", "rf_rating": "Rating", "rf_stars": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
+        "rf_text": "Your review", "rf_text_ph": "What do you like, what's missing?", "rf_name": "Signature (first name or nickname)", "rf_name_ph": "e.g. Anna",
+        "rf_consent": "I agree to my review being published with my signature on this site.", "rf_optional": "optional",
+        "rf_send": "Send review", "rf_note": "We read reviews before publishing. Don't include health details or contact information.",
+        "rf_bot": "Don't fill this in",
         "ty_title": "Thank you for your review: Vitalio", "ty_h": "Thank you!", "ty_p": "Your review has arrived. We'll read it before publishing.", "ty_back": "Back to the site",
         "a_eyebrow": "About", "a_h": "Why Vitalio?",
         "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
@@ -563,20 +576,20 @@ def review_form(lang):
     fname = "opinie" if lang == "pl" else "opinie-en"
     stars = "".join(
         f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}" required{" checked" if n == 5 else ""}>'
-        f'<label for="r{lang}{n}" title="{e(t["f_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}<span class="sr">{e(t["f_stars"][n - 1])}</span></label>'
+        f'<label for="r{lang}{n}" title="{e(t["rf_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}<span class="sr">{e(t["rf_stars"][n - 1])}</span></label>'
         for n in range(5, 0, -1))
     return f"""<form class="review-form" name="{fname}" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="jezyk" value="{lang}">
-<p class="hp"><label>{e(t['f_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<h3>{e(t['f_h'])}</h3>
-<fieldset class="stars"><legend>{e(t['f_rating'])}</legend><div class="stars-row">{stars}</div></fieldset>
-<label class="fl-label" for="op-{lang}">{e(t['f_text'])}</label>
-<textarea id="op-{lang}" name="opinia" rows="4" maxlength="1000" required placeholder="{e(t['f_text_ph'])}"></textarea>
-<label class="fl-label" for="pod-{lang}">{e(t['f_name'])} <span class="opt">({e(t['f_optional'])})</span></label>
-<input id="pod-{lang}" name="podpis" type="text" maxlength="40" autocomplete="nickname" placeholder="{e(t['f_name_ph'])}">
-<label class="consent"><input type="checkbox" name="zgoda" value="tak" required> <span>{e(t['f_consent'])}</span></label>
-<button class="btn btn-primary" type="submit">{icon('send')}{e(t['f_send'])}</button>
-<p class="meta">{e(t['f_note'])}</p>
+<p class="hp"><label>{e(t['rf_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h3>{e(t['rf_h'])}</h3>
+<fieldset class="stars"><legend>{e(t['rf_rating'])}</legend><div class="stars-row">{stars}</div></fieldset>
+<label class="fl-label" for="op-{lang}">{e(t['rf_text'])}</label>
+<textarea id="op-{lang}" name="opinia" rows="4" maxlength="1000" required placeholder="{e(t['rf_text_ph'])}"></textarea>
+<label class="fl-label" for="pod-{lang}">{e(t['rf_name'])} <span class="opt">({e(t['rf_optional'])})</span></label>
+<input id="pod-{lang}" name="podpis" type="text" maxlength="40" autocomplete="nickname" placeholder="{e(t['rf_name_ph'])}">
+<label class="consent"><input type="checkbox" name="zgoda" value="tak" required> <span>{e(t['rf_consent'])}</span></label>
+<button class="btn btn-primary" type="submit">{icon('send')}{e(t['rf_send'])}</button>
+<p class="meta">{e(t['rf_note'])}</p>
 </form>"""
 
 
@@ -684,8 +697,13 @@ def home(lang):
 <div class="history"><h3>{e(t['history'])}</h3>{''.join(hist)}<p class="meta">{e(t['older_note'])}</p></div>
 </div></section>""")
 
+    gal = "".join(f'<li><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
+    out.append(f"""<section class="cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
+<p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
+<ul class="gallery" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul></div></section>""")
+
     cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
-    out.append(f"""<section class="cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
+    out.append(f"""<section class="alt cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
 <p class="eyebrow">{e(t['f_eyebrow'])}</p><h2 id="f-h">{e(t['f_h'])}</h2><p class="sub">{e(t['f_sub'])}</p>
 <div class="grid">{cards}</div>
 <details class="acc more-feat"><summary><span class="ibox ibox-sm">{icon('list-checks')}</span><strong>{e(t['fd_h'])}</strong>{icon('chevron-down', 'ico chev')}</summary>
@@ -703,11 +721,6 @@ def home(lang):
 <ul class="plist">{sitems}</ul>
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
 </div></section>""")
-
-    gal = "".join(f'<li><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
-    out.append(f"""<section class="alt cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
-<p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
-<ul class="gallery" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul></div></section>""")
 
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
     out.append(f"""<section class="cv" id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
@@ -800,6 +813,7 @@ def minify_html(h):
 
 
 def main():
+    _check_duplicate_keys()
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)

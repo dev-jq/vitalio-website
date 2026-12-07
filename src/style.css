@@ -142,6 +142,7 @@ section.alt .history details.acc { background: var(--bg); }
 section.alt .card { background: var(--bg); box-shadow: none; }
 .card .ibox { width: 48px; height: 48px; margin-bottom: 14px; } .card .ibox .ico { width: 24px; height: 24px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
+section.alt .card, section.alt .more-feat { background: var(--bg); box-shadow: none; }
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 12px; } .card { padding: 16px; } .card h3 { font-size: 16px; } .card p { font-size: 14px; } }
 
 /* Privacy First (zawsze ciemna) */
