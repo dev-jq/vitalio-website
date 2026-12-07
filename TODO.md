@@ -34,3 +34,6 @@ Propozycje Claude 07.12.2026 (Janek: na razie nie, przypomnieć później):
 - Pierwsza opinia prawdziwej użytkowniczki (za zgodą); przy kilku opiniach sekcja Opinie nad Pobierz.
 - 29.12: przegląd paczki na stagingu i publikacja na main po odnowieniu kredytów.
 - Aplikacja: przegląd ciemnego motywu zakładki 7 filarów.
+
+Zgłoszone 07.12.2026 (czeka na „rób”):
+- [ ] Pływający „Pobierz” (mobile): po dotknięciu tekst robi się czerwony na czerwonym tle. Przyczyna: ogólne `a:hover { color: var(--red-hover) }` wygrywa z `.fab-dl` (na telefonie stan hover zostaje po dotknięciu). Poprawka: `.fab-dl:hover, .fab-dl:active, .fab-dl:focus-visible` z kolorem tekstu `--on-red` i tłem `--red-hover`; sprawdzić też inne przyciski-linki (`.btn-*`) w jasnym i ciemnym motywie. Tekst przycisku zostaje „Pobierz”.
