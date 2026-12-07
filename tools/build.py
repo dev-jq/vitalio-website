@@ -629,7 +629,8 @@ def home(lang):
 <div class="phone mid">{shot_img('przeglad', shots['przeglad'], '(max-width: 420px) 150px, (max-width: 900px) 168px, 230px', 'high')}</div>
 <div class="phone side right">{shot_img('aktywnosc', shots['aktywnosc'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
 </div>
-</div></section>""")
+</div>
+<div class="wrap disc-wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
 
     # Centrum pobierania: najnowsza wersja + historia (najnowsza na górze, rozwinięta).
     hist = []
@@ -699,7 +700,6 @@ def home(lang):
     out.append(f"""<section class="alt" id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
-<p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p>
 </div></section>""")
     out.append("</main>")
     out.append(footer(lang))

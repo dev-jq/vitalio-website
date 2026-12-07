@@ -198,7 +198,7 @@ footer small { display: block; max-width: 640px; margin: 14px auto 0; font-size:
 .fig { margin: 0; } .mb { margin-bottom: 14px; } .sub.tight { margin-bottom: 12px; }
 
 /* Zastrzeżenie medyczne: wyraźna ramka */
-.disclaimer { display: flex; gap: 12px; align-items: flex-start; max-width: 760px; margin: 20px 0 0; padding: 16px 18px; border-radius: var(--r-md);
+.disclaimer { display: flex; gap: 12px; align-items: center; justify-content: center; text-align: center; max-width: 760px; margin: 36px auto 0; padding: 16px 18px; border-radius: var(--r-md);
   background: var(--rose); border: 1px solid var(--red); color: var(--red); font-size: 16px; line-height: 1.5; }
 .disclaimer .ico { width: 24px; height: 24px; margin-top: 1px; }
 .disclaimer strong { font-weight: 700; }
@@ -308,3 +308,5 @@ section .faq details.acc.faq-hl { background: var(--green-bg); box-shadow: 0 0 0
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--muted); margin: 4px 0; }
 .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--red); flex: none; }
 .review-form .btn { justify-self: start; }
+
+.hero .wrap.disc-wrap { display: block; text-align: center; }
