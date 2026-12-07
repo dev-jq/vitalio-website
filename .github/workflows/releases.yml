@@ -20,10 +20,13 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Repo używa obiektów SHA-256, z którymi actions/checkout nie radzi sobie przy pobieraniu po hashu: zwykły clone gałęzi.
+      - name: Clone
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
       - name: Create missing releases
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           # Od najstarszej, żeby najnowsza wersja była oznaczona jako „Latest”.
@@ -38,6 +41,6 @@ jobs:
             if [[ "$want" != "$got" ]]; then echo "::error::Suma SHA-256 $f nie zgadza się z releases.json"; exit 1; fi
             python3 tools/release_notes.py "$v" > notes.md
             latest=false; [[ "$v" == "$newest" ]] && latest=true
-            gh release create "v$v" "$f" --title "Vitalio $v" --notes-file notes.md --target "$GITHUB_SHA" --latest=$latest
+            gh release create "v$v" "$f" --title "Vitalio $v" --notes-file notes.md --target "$GITHUB_REF_NAME" --latest=$latest
             echo "v$v: utworzone"
           done
