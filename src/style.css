@@ -237,7 +237,7 @@ footer small { display: block; max-width: 640px; margin: 14px auto 0; font-size:
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
 /* Menu: aktywna sekcja (jak wybrana zakładka w aplikacji) */
-nav.main a.active { color: var(--red); background: var(--rose); font-weight: 600; }
+nav.main a.active { color: var(--red); background: var(--rose); }
 
 /* Jak powstaje Vitalio */
 .made { max-width: 860px; margin: 8px 0 24px; padding: 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
