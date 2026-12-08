@@ -37,3 +37,5 @@ Propozycje Claude 07.12.2026 (Janek: na razie nie, przypomnieć później):
 
 Zgłoszone 07.12.2026 (czeka na „rób”):
 - [ ] Pływający „Pobierz” (mobile): po dotknięciu tekst robi się czerwony na czerwonym tle. Przyczyna: ogólne `a:hover { color: var(--red-hover) }` wygrywa z `.fab-dl` (na telefonie stan hover zostaje po dotknięciu). Poprawka: `.fab-dl:hover, .fab-dl:active, .fab-dl:focus-visible` z kolorem tekstu `--on-red` i tłem `--red-hover`; sprawdzić też inne przyciski-linki (`.btn-*`) w jasnym i ciemnym motywie. Tekst przycisku zostaje „Pobierz”.
+
+Publikacja (08.12.2026): kredyty Netlify odnawiają się 24.12.2026. Plan: publikacja paczki ze `staging` na `main` 24.12 (na święta), po przeglądzie podglądu i akceptacji Janka; przed nią poprawka koloru pływającego „Pobierz” (czeka na „rób”).
