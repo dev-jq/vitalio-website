@@ -40,3 +40,6 @@ Zgłoszone 07.12.2026 (czeka na „rób”):
 
 Publikacja (08.12.2026): kredyty Netlify odnawiają się 24.12.2026. Plan: publikacja paczki ze `staging` na `main` 24.12 (na święta), po przeglądzie podglądu i akceptacji Janka; przed nią poprawka koloru pływającego „Pobierz” (czeka na „rób”).
 - [x] 08.12.2026: FAQ „Czy Vitalio jest darmowy?” i „Czy mogę przygotować PDF dla lekarza?” (PL/EN); Funkcje: Pomiary domowe, Dziennik objawów, PDF dla lekarza; Galeria: pomiary, ciśnienie i tętno, dziennik objawów, raport PDF (zrzuty z danymi przykładowymi).
+
+Zgłoszone 08.12.2026 (czeka na „rób”):
+- [ ] Mail z powiadomieniem o opinii (działa od 08.12.2026): czytelne pola. Ocena pokazuje się jako „5 gwiazdek: 5” (Netlify bierze etykietę pierwszego pasującego elementu), język jako „Jezyk: pl”. Poprawka: etykieta pola oceny „Ocena” (np. ukryta etykieta grupy) i wartość „5/5”, pole języka z etykietą „Język”; temat bez przedrostka [Netlify] przez ukryte pole subject z data-remove-prefix, np. „Vitalio: nowa opinia (5/5)”.
