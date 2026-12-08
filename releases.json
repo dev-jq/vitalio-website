@@ -2,6 +2,54 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.7.0",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.7.0.apk",
+      "size": 3615221,
+      "sha256": "ccc96483b602605a919c72ef53b7c40c757951f588dcfbe106b46c7f1a63020a",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Raport wyników do wizyty",
+          "items": [
+            "Wybierz okres i parametry ważne na wizytę, a Vitalio przygotuje PDF z zestawieniem, wykresami i historią",
+            "Wyszukiwarka wyników zostaje pod ręką przy przewijaniu długiej listy"
+          ]
+        },
+        "en": {
+          "title": "Results report for your visit",
+          "items": [
+            "Pick a period and the parameters that matter for the visit, and Vitalio prepares a PDF with a summary, charts and history",
+            "The results search stays at hand while scrolling a long list"
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.6.1.apk",
+      "size": 3596969,
+      "sha256": "73ac48a2e92f82482a60c01a9c849d107dc3bf5761d8d312702d22a74f88de38",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Poprawki",
+          "items": [
+            "Dolne menu zawsze wraca po przejściu między widokami",
+            "Czytelniejsze ustawianie celu ciśnienia"
+          ]
+        },
+        "en": {
+          "title": "Fixes",
+          "items": [
+            "The bottom menu always comes back when switching views",
+            "Clearer blood pressure goal setup"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.6.0.apk",
