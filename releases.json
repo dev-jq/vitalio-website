@@ -2,6 +2,32 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.10.0",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.10.0.apk",
+      "size": 3717522,
+      "sha256": "013a25a8e4994ba0ec28761a57c257794ff46aaacafa069cdf87d1a6c889860b",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Czytelniejsze wykresy i zakresy",
+          "items": [
+            "Stary wynik możesz ukryć na wykresie, a w historii zostaje",
+            "Nowy, czytelniejszy blok zakresów odniesienia z celem indywidualnym",
+            "Poleć Vitalio znajomym prosto z ustawień"
+          ]
+        },
+        "en": {
+          "title": "Clearer charts and ranges",
+          "items": [
+            "Hide an old result from the chart while keeping it in the history",
+            "A new, clearer reference ranges block with your personal goal",
+            "Recommend Vitalio to friends right from the settings"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.9.1",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.9.1.apk",
