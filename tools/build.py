@@ -607,7 +607,8 @@ def review_form(lang):
         f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}/5" aria-label="{e(t["rf_stars"][n - 1])}" required{" checked" if n == 5 else ""}>'
         f'<label for="r{lang}{n}" title="{e(t["rf_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}</label>'
         for n in range(5, 0, -1))
-    return f"""<form class="review-form" name="{fname}" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
+    fid = "napisz-opinie" if lang == "pl" else "write-review"  # kotwica z aplikacji (Ustawienia → Napisz opinię)
+    return f"""<form id="{fid}" class="review-form" name="{fname}" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="język" value="{lang}">
 <p class="hp"><label>{e(t['rf_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <h3>{e(t['rf_h'])}</h3>

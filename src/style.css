@@ -376,3 +376,5 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .history details.older > summary .ico { width: 18px; height: 18px; transition: transform .2s; }
 .history details.older[open] > summary { margin-bottom: 12px; }
 .history details.older[open] > summary .ico { transform: rotate(180deg); }
+
+.review-form[id] { scroll-margin-top: 80px; }
