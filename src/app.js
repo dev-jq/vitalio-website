@@ -94,7 +94,7 @@
   document.querySelectorAll(".review-form").forEach(function (f) {
     var out = f.querySelector(".stars-val");
     if (!out) return;
-    f.addEventListener("change", function (e) { if (e.target.name === "ocena") out.textContent = e.target.value + "/5"; });
+    f.addEventListener("change", function (e) { if (e.target.name === "ocena") out.textContent = e.target.value; });
   });
 
   // Opinie: wypowiedź twórcy zawsze pierwsza, pozostałe w losowej kolejności przy każdym wejściu.

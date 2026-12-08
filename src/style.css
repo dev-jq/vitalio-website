@@ -65,7 +65,7 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .btn-primary:hover { background: var(--red-hover); color: var(--on-red); }
 .btn-primary:active { transform: translateY(1px); }
 .btn-ghost { background: transparent; color: var(--red); border: 1.5px solid color-mix(in srgb, var(--red) 45%, var(--line)); }
-.btn-ghost:hover { background: var(--rose); }
+.btn-ghost:hover, .btn-ghost:active { background: var(--rose); color: var(--red); }
 .btn-block { width: 100%; }
 
 /* Hero */
@@ -343,6 +343,8 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
     opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
   .fab-dl .ico { width: 20px; height: 20px; }
   .fab-dl.show { opacity: 1; transform: none; pointer-events: auto; }
+  /* Po dotknięciu (na telefonie zostaje stan :hover) tekst biały, a nie czerwony na czerwonym. */
+  .fab-dl:hover, .fab-dl:active, .fab-dl:focus-visible { color: var(--on-red); background: var(--red-hover); }
   .preview .fab-dl { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 
@@ -365,3 +367,12 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .scan-shots figure { margin: 0; width: 160px; }
 .scan-shots img { width: 160px; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
 .scan-shots figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
+/* Starsze wersje pod przyciskiem. */
+.history details.older { margin-top: 12px; }
+.history details.older > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+  padding: 0 18px; border-radius: var(--r-md); border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; background: var(--card, transparent); }
+.history details.older > summary::-webkit-details-marker { display: none; }
+.history details.older > summary .ico { width: 18px; height: 18px; transition: transform .2s; }
+.history details.older[open] > summary { margin-bottom: 12px; }
+.history details.older[open] > summary .ico { transform: rotate(180deg); }

@@ -113,7 +113,7 @@ T = {
         "size": "Rozmiar", "req": "Wymagania", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} lub nowszy",
         "history": "Historia wydań", "dl_ver": "Pobierz wersję {v}", "install_link": "Jak zainstalować aplikację z pliku APK?",
         "verify_link": "Jak sprawdzić, że plik jest oryginalny?",
-        "older_note": "Zalecamy zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa.",
+        "older_more": "Pokaż starsze wersje ({n})", "older_note": "Zalecamy zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa.",
         "f_eyebrow": "Funkcjonalności", "f_h": "Całe Twoje zdrowie w jednym miejscu.",
         "f_sub": "Moduły włączasz według potrzeb. Każdy działa w całości na telefonie.",
         "fd_h": "Wszystkie funkcje szczegółowo",
@@ -231,7 +231,7 @@ T = {
         "r_genuine": "Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.", "r_creator": "Twórca aplikacji", "r_stars": "Ocena: {n} na 5",
         "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
         "rf_h": "Podziel się opinią", "rf_rating": "Ocena", "rf_stars": ["1 gwiazdka", "2 gwiazdki", "3 gwiazdki", "4 gwiazdki", "5 gwiazdek"],
-        "rf_text": "Twoja opinia", "rf_text_ph": "Co Ci się podoba, czego brakuje?", "rf_name": "Podpis (imię lub pseudonim)", "rf_name_ph": "np. Ania",
+        "rf_text": "Twoja opinia", "rf_text_ph": "Co Ci się podoba, czego brakuje?", "rf_name": "Autor", "rf_name_ph": "Imię lub pseudonim (opcjonalnie)",
         "rf_consent": "Zgadzam się na opublikowanie opinii z podpisem na tej stronie.", "rf_optional": "opcjonalnie",
         "rf_send": "Wyślij opinię", "rf_note": "Opinie czytamy przed publikacją. Nie podawaj danych o zdrowiu ani danych kontaktowych.",
         "rf_bot": "Nie wypełniaj tego pola",
@@ -259,7 +259,7 @@ T = {
         "size": "Size", "req": "Requires", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} or newer",
         "history": "Release history", "dl_ver": "Download version {v}", "install_link": "How to install an app from an APK file?",
         "verify_link": "How to check the file is genuine?",
-        "older_note": "We recommend always using the latest version: it includes all fixes, including security ones.",
+        "older_more": "Show older versions ({n})", "older_note": "We recommend always using the latest version: it includes all fixes, including security ones.",
         "f_eyebrow": "Features", "f_h": "All your health in one place.",
         "f_sub": "Turn on the modules you need. Everything runs entirely on your phone.",
         "fd_h": "All features in detail",
@@ -377,7 +377,7 @@ T = {
         "r_genuine": "We publish only genuine reviews, with their authors' consent.", "r_creator": "App creator", "r_stars": "Rating: {n} out of 5",
         "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
         "rf_h": "Share your review", "rf_rating": "Rating", "rf_stars": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
-        "rf_text": "Your review", "rf_text_ph": "What do you like, what's missing?", "rf_name": "Signature (first name or nickname)", "rf_name_ph": "e.g. Anna",
+        "rf_text": "Your review", "rf_text_ph": "What do you like, what's missing?", "rf_name": "Author", "rf_name_ph": "First name or nickname (optional)",
         "rf_consent": "I agree to my review being published with my signature on this site.", "rf_optional": "optional",
         "rf_send": "Send review", "rf_note": "We read reviews before publishing. Don't include health details or contact information.",
         "rf_bot": "Don't fill this in",
@@ -587,6 +587,15 @@ def review_cards(lang):
     return f'<ul class="reviews">{"".join(cards)}</ul><p class="meta">{e(t["r_genuine"])}</p>'
 
 
+def history_list(hist, t, show=5):
+    """5 najnowszych wersji widocznych, starsze pod rozwijanym przyciskiem (bez JS i bez przewijanej ramki)."""
+    if len(hist) <= show:
+        return "".join(hist)
+    rest = hist[show:]
+    return ("".join(hist[:show]) + f'<details class="older"><summary>{icon("chevron-down")}<span>{e(t["older_more"].format(n=len(rest)))}</span></summary>'
+            + "".join(rest) + "</details>")
+
+
 def review_form(lang):
     """Formularz Netlify Forms (bez JS i usług zewnętrznych). Netlify wykrywa go w HTML przy publikacji; honeypot przeciw botom."""
     t = T[lang]
@@ -594,17 +603,18 @@ def review_form(lang):
     # Osobna nazwa na język: Netlify przy wspólnej nazwie bierze stronę podziękowania z jednej wersji.
     fname = "opinie" if lang == "pl" else "opinie-en"
     stars = "".join(
-        f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}" required{" checked" if n == 5 else ""}>'
-        f'<label for="r{lang}{n}" title="{e(t["rf_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}<span class="sr">{e(t["rf_stars"][n - 1])}</span></label>'
+        # Nazwa dostępna na samym polu (aria-label), etykieta bez tekstu: w mailu Netlify pole ma nazwę „Ocena”, wartość „5/5”.
+        f'<input type="radio" id="r{lang}{n}" name="ocena" value="{n}/5" aria-label="{e(t["rf_stars"][n - 1])}" required{" checked" if n == 5 else ""}>'
+        f'<label for="r{lang}{n}" title="{e(t["rf_stars"][n - 1])}">{icon("star").replace("#i-star", "#i-star-f")}</label>'
         for n in range(5, 0, -1))
     return f"""<form class="review-form" name="{fname}" method="POST" action="{ty}" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="jezyk" value="{lang}">
+<input type="hidden" name="form-name" value="{fname}"><input type="hidden" name="język" value="{lang}">
 <p class="hp"><label>{e(t['rf_bot'])} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <h3>{e(t['rf_h'])}</h3>
 <fieldset class="stars"><legend>{e(t['rf_rating'])}</legend><div class="stars-line"><div class="stars-row">{stars}</div><output class="stars-val" aria-live="polite">5/5</output></div></fieldset>
 <label class="fl-label" for="op-{lang}">{e(t['rf_text'])}</label>
 <textarea id="op-{lang}" name="opinia" rows="4" maxlength="1000" required placeholder="{e(t['rf_text_ph'])}"></textarea>
-<label class="fl-label" for="pod-{lang}">{e(t['rf_name'])} <span class="opt">({e(t['rf_optional'])})</span></label>
+<label class="fl-label" for="pod-{lang}">{e(t['rf_name'])}</label>
 <input id="pod-{lang}" name="podpis" type="text" maxlength="40" autocomplete="nickname" placeholder="{e(t['rf_name_ph'])}">
 <label class="consent"><input type="checkbox" name="zgoda" value="tak" required> <span>{e(t['rf_consent'])}</span></label>
 <button class="btn btn-primary" type="submit">{icon('send')}{e(t['rf_send'])}</button>
@@ -770,7 +780,7 @@ def home(lang):
 </div></section>""")
     out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="vh-h"><div class="wrap">
 <p class="eyebrow">{e(t['vh_eyebrow'])}</p><h2 id="vh-h">{e(t['history'])}</h2><p class="sub">{e(t['vh_sub'])}</p>
-<div class="history">{''.join(hist)}<p class="meta">{e(t['older_note'])}</p></div>
+<div class="history">{history_list(hist, t)}<p class="meta">{e(t['older_note'])}</p></div>
 <p class="cta-end"><a class="btn btn-primary" href="#{ids['download']}">{icon('download')}{e(t['try'])}</a></p>
 </div></section>""")
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
