@@ -2,6 +2,32 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.6.0.apk",
+      "size": 3596969,
+      "sha256": "1ea668b26e8933149721b07091210b5cb57b6de64444ccef1186bb57735c5459",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Nowy dziennik objawów i raport PDF dla lekarza",
+          "items": [
+            "Pomiary: ciśnienie i tętno w jednym miejscu, czytelniejsze wykresy i średnie",
+            "Raport PDF z pomiarami za wybrany okres: zapisz albo wyślij lekarzowi",
+            "Nowy dziennik objawów: szybkie dodawanie, historia wpisów i statystyki"
+          ]
+        },
+        "en": {
+          "title": "New symptom diary and PDF report for your doctor",
+          "items": [
+            "Measurements: blood pressure and pulse in one place, clearer charts and averages",
+            "PDF report of your readings for a chosen period: save it or send it to your doctor",
+            "New symptom diary: quick entries, entry history and statistics"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-07",
       "file": "apk/vitalio-1.5.0.apk",
