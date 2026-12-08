@@ -2,6 +2,34 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.9.1",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.9.1.apk",
+      "size": 3701134,
+      "sha256": "5c1e049293344509f3f9c321bdcc7ae812e4e928a7e969af0b4910bcde90b682",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Jednostki z wydruku i prostsza kartoteka",
+          "items": [
+            "Wyniki pokazują się w jednostce z Twojego wydruku, np. testosteron w ng/ml",
+            "Jedna kartoteka do przeglądania i edycji, z kartą ratunkową na górze",
+            "Wskaźniki wyliczane (np. HOMA-IR, NLR) możesz wyłączyć w ustawieniach",
+            "Nowa pozycja w ustawieniach: napisz opinię o aplikacji"
+          ]
+        },
+        "en": {
+          "title": "Units from your printout and a simpler record",
+          "items": [
+            "Results are shown in the unit from your printout, e.g. testosterone in ng/ml",
+            "One health record screen for viewing and editing, with the emergency card at the top",
+            "Calculated indicators (e.g. HOMA-IR, NLR) can be turned off in settings",
+            "New in settings: write a review of the app"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.9.0",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.9.0.apk",
