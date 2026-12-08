@@ -2,6 +2,34 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.10.1",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.10.1.apk",
+      "size": 3717522,
+      "sha256": "a547bd7f6fbd0a67eef36ef03123c93d0db0907e38396c8d989c234395d14fa9",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Wygodniejsza nawigacja i terminarz",
+          "items": [
+            "Menu nie chowa się przy przewijaniu (można to włączyć w ustawieniach)",
+            "Kalendarz pamięta miesiąc, a miesiące zmienisz przesunięciem palca",
+            "Stuknięcie w dzień badań pokazuje wszystkie wyniki z tego dnia",
+            "Przycisk „wstecz” wraca do poprzedniego ekranu zamiast zamykać aplikację"
+          ]
+        },
+        "en": {
+          "title": "Easier navigation and calendar",
+          "items": [
+            "The menu no longer hides while scrolling (you can turn it on in settings)",
+            "The calendar remembers the month, and you can swipe between months",
+            "Tapping a test day shows all results from that day",
+            "The back button returns to the previous screen instead of closing the app"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.10.0",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.10.0.apk",
