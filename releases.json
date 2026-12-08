@@ -2,6 +2,36 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.8.0",
+      "date": "2026-12-08",
+      "file": "apk/vitalio-1.8.0.apk",
+      "size": 3680814,
+      "sha256": "8141171c3a7f72b3c7660df0627015b471eee597ec648e98d28d4b90d6d1098b",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Karta ratunkowa z kodem QR",
+          "items": [
+            "Sam wybierasz, co zobaczy ratownik: grupa krwi, alergie, leki stałe, telefon do bliskiej osoby i inne; domyślnie nic nie jest udostępnione",
+            "Kod działa bez internetu, a widget pokaże kartę nawet na zablokowanym ekranie",
+            "Kartę możesz też zapisać jako tapetę",
+            "Czytelniejsze karty w Przeglądzie i wyraźniejsze kolory etykiet w terminarzu",
+            "Wydruki PDF mają dyskretną stopkę z datą i nazwą aplikacji"
+          ]
+        },
+        "en": {
+          "title": "Emergency card with a QR code",
+          "items": [
+            "You choose what a paramedic sees: blood type, allergies, regular medication, an emergency contact and more; nothing is shared by default",
+            "The code works offline, and the widget shows the card even on the lock screen",
+            "You can also save the card as a wallpaper",
+            "Clearer Overview cards and more distinct label colours in the calendar",
+            "PDF printouts get a subtle footer with the date and the app name"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.7.0",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.7.0.apk",
