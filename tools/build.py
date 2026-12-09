@@ -826,6 +826,7 @@ PRIVACY = {
             "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona.",
             "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
             "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
+            "„Zgłoś problem lub pomysł” otwiera Twoją pocztę z gotową wiadomością: rodzaj zgłoszenia, Twój opis i, jeśli zostawisz zaznaczone, informacje techniczne (wersja aplikacji i Androida, model telefonu, motyw, język). Nic nie jest wysyłane bez Twojego kliknięcia „Wyślij” w poczcie, a aplikacja nie dołącza danych o zdrowiu.",
             "Usunięcie aplikacji usuwa jej dane z telefonu. Kopie zapisane poza aplikacją zostają tam, gdzie je zapisałeś.",
         ]),
         ("Ta strona", [
@@ -845,6 +846,7 @@ PRIVACY = {
             "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled.",
             "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
             "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
+            "“Report a problem or idea” opens your e-mail app with a ready message: the type of report, your description and, if you leave it ticked, technical details (app and Android version, phone model, theme, language). Nothing is sent until you tap “Send” in your e-mail app, and the app never attaches health data.",
             "Uninstalling the app removes its data from the phone. Backups saved outside the app stay where you saved them.",
         ]),
         ("This website", [
@@ -877,7 +879,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-09"  # zmienione: statystyki Umami (wcześniej: formularz opinii, pobieranie z GitHub Releases)
+PRIVACY_DATE = "2026-12-09"  # zmienione: statystyki Umami, zgłoszenia e-mailem z aplikacji; (wcześniej: formularz opinii, pobieranie z GitHub Releases)
 STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
 
 
