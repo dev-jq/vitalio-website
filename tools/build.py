@@ -829,7 +829,8 @@ PRIVACY = {
             "Usunięcie aplikacji usuwa jej dane z telefonu. Kopie zapisane poza aplikacją zostają tam, gdzie je zapisałeś.",
         ]),
         ("Ta strona", [
-            "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów.",
+            ("Strona nie używa ciasteczek ani narzędzi śledzących. Liczymy tylko anonimowe statystyki odwiedzin w Umami (Umami Software, Inc.): odsłony, źródło wejścia, kraj, rodzaj urządzenia i przeglądarki oraz kliknięcia „Pobierz”. Umami nie zapisuje adresu IP ani niczego, co pozwala Cię rozpoznać, i nie śledzi Cię na innych stronach. To jedyny zewnętrzny skrypt na stronie." if UMAMI_ID else
+             "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów."),
             "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
@@ -847,7 +848,8 @@ PRIVACY = {
             "Uninstalling the app removes its data from the phone. Backups saved outside the app stay where you saved them.",
         ]),
         ("This website", [
-            "This website uses no cookies, analytics or tracking tools and loads no resources from other services.",
+            ("This website uses no cookies or tracking tools. We only count anonymous visit statistics with Umami (Umami Software, Inc.): page views, referrer, country, device and browser type, and “Download” clicks. Umami stores no IP address or anything that could identify you and does not follow you across other sites. It is the only third-party script on the site." if UMAMI_ID else
+             "This website uses no cookies, analytics or tracking tools and loads no resources from other services."),
             "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
@@ -875,7 +877,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-07"  # zmienione: formularz opinii, pobieranie z GitHub Releases
+PRIVACY_DATE = "2026-12-09"  # zmienione: statystyki Umami (wcześniej: formularz opinii, pobieranie z GitHub Releases)
 STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
 
 
