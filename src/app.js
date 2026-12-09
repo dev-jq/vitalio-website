@@ -72,6 +72,27 @@
     if (e.key === "Escape") document.querySelectorAll(".tool.open").forEach(function (t) { t.classList.remove("open"); });
   });
 
+  // Przewinięcie do kotwicy (np. #napisz-opinie z aplikacji). Sekcje mają content-visibility:auto z szacowaną wysokością,
+  // więc po wyrenderowaniu treści nad celem pozycja się przesuwa i przeglądarka ląduje obok. Na czas skoku renderujemy
+  // wszystkie sekcje (rozmiary zostają zapamiętane), przewijamy i poprawiamy pozycję po doładowaniu, chyba że użytkownik sam przewinął.
+  var jumpTo = function (hash) {
+    var id = decodeURIComponent((hash || "").slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    root.classList.add("jump");
+    var moved = false, mark = function () { moved = true; };
+    window.addEventListener("wheel", mark, { passive: true, once: true });
+    window.addEventListener("touchmove", mark, { passive: true, once: true });
+    var go = function () { if (!moved) el.scrollIntoView({ block: "start" }); };
+    go();
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+    setTimeout(go, 300);
+    window.addEventListener("load", function () { go(); setTimeout(function () { go(); root.classList.remove("jump"); }, 400); }, { once: true });
+    if (document.readyState === "complete") setTimeout(function () { go(); root.classList.remove("jump"); }, 700);
+  };
+  if (location.hash) jumpTo(location.hash);
+  window.addEventListener("hashchange", function () { jumpTo(location.hash); });
+
   // Pływający „Pobierz” na telefonie: widoczny, gdy przycisk w banerze i centrum pobierania są poza ekranem.
   // Na podglądach Netlify (adres z „--”) wyżej, żeby nie zasłaniał paska podglądu.
   var fab = document.querySelector(".fab-dl");

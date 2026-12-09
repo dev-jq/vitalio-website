@@ -235,6 +235,7 @@ footer small { display: block; max-width: 640px; margin: 14px auto 0; font-size:
 
 /* Sekcje poniżej pierwszego ekranu renderowane dopiero przy przewijaniu. */
 .cv { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.jump .cv { content-visibility: visible; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
