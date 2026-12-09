@@ -34,6 +34,11 @@ def _check_duplicate_keys():
                         raise SystemExit(f"Zduplikowany klucz tekstu: {k.value!r} (linia {k.lineno})")
                     seen.add(k.value)
 SUPPORT_URL = "https://buycoffee.to/dev-jq"
+# Statystyki ruchu (decyzja Janka 09.12.2026): Umami Cloud, bez ciasteczek i danych osobowych.
+# Pusty identyfikator = brak skryptu. Liczymy tylko produkcję (data-domains), nie staging ani podgląd lokalny.
+UMAMI_ID = ""
+UMAMI_SRC = "https://cloud.umami.is/script.js"
+UMAMI_DOMAIN = "vitalio-android.netlify.app"
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
@@ -202,6 +207,7 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
         "faq": [
             ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Ze względów bezpieczeństwa. Brakowało nam aplikacji, która nie potrzebuje konta, serwerów Google ani w ogóle internetu.", "Vitalio jest bezpłatny i niezależny: pobranie z tej strony nie wymaga konta Google ani zgody na dodatkowe usługi."]),
+            ("Czy ta strona mnie śledzi?", ["Nie. Liczymy tylko anonimowe odwiedziny i kliknięcia „Pobierz” (narzędzie Umami), bez ciasteczek i bez danych, które pozwalają Cię rozpoznać. Sama aplikacja nie wysyła żadnych statystyk."]),
             ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy.", "Przy instalacji Google Play Protect może zaproponować skanowanie, bo Vitalio nie pochodzi ze Sklepu Play. Wybierz „Skanuj aplikację”: po chwili pojawi się „Ta aplikacja wygląda bezpiecznie” i przycisk „Zainstaluj”. Część telefonów, np. Xiaomi, sprawdza aplikację także własnym skanerem."]),
             
             ("Z jakich uprawnień systemowych korzysta aplikacja?", [
@@ -348,6 +354,7 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
         "faq": [
             ("Why isn't Vitalio on Google Play?", ["For security. We were missing an app that needs no account, no Google servers and no internet at all.", "Vitalio is free and independent: downloading it here needs no Google account and no consent to extra services."]),
+            ("Does this website track me?", ["No. We only count anonymous visits and “Download” clicks (with Umami), without cookies and without any data that could identify you. The app itself sends no statistics."]),
             ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher.", "During installation, Google Play Protect may suggest a scan, because Vitalio is not from Google Play. Choose “Scan app”: after a moment you will see “This app looks safe” and an “Install” button. Some phones, e.g. Xiaomi, also check apps with their own scanner."]),
             
             ("Which system permissions does the app use?", [
@@ -413,6 +420,21 @@ def csp_hash(text):
     return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode() + "'"
 
 
+ANALYTICS_FAQ = ("Czy ta strona mnie śledzi?", "Does this website track me?")
+
+
+def faq_items(t):
+    """FAQ; pytanie o statystyki tylko wtedy, gdy statystyki są włączone (UMAMI_ID)."""
+    return [(q, a) for q, a in t["faq"] if UMAMI_ID or q not in ANALYTICS_FAQ]
+
+
+def umami_tag() -> str:
+    """Skrypt Umami (tylko gdy ustawiony UMAMI_ID); bez ciasteczek, ruch liczony wyłącznie na domenie produkcyjnej."""
+    if not UMAMI_ID:
+        return ""
+    return f'<script defer src="{UMAMI_SRC}" data-website-id="{UMAMI_ID}" data-domains="{UMAMI_DOMAIN}"></script>'
+
+
 def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
     """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
     og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}"
@@ -461,6 +483,7 @@ def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
+{umami_tag()}
 {extra}
 </head>"""
 
@@ -681,7 +704,7 @@ def home(lang):
            "image": f"{SITE}/assets/img/icon-512.png", "publisher": {"@id": f"{SITE}/#org"},
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN", "availability": "https://schema.org/InStock"}}
     faq = {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": page["inLanguage"],
-           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(a)}} for q, a in t["faq"]]}
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(a)}} for q, a in faq_items(t)]}
     ld = {"@context": "https://schema.org", "@graph": [org, site, page, app, faq]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     out = [head(lang, t["title"], t["desc"], path, "/", "/en/", extra, preload_lcp=True), "<body>", "<!--SPRITE-->", header(lang, "home"), '<main id="main">']
@@ -693,7 +716,7 @@ def home(lang):
 <span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p>
-<div class="cta-row"><a class="btn btn-primary" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
+<div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <ul class="perks">{perks}</ul>
@@ -739,14 +762,14 @@ def home(lang):
         hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}">
 <summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
 <div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
-<a class="btn btn-ghost btn-block" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
+<a class="btn btn-ghost btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="starsza-wersja" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
 </details>""")
     out.append(f"""<section class="alt" id="{ids['download']}" aria-labelledby="dl-h"><div class="wrap">
 <p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
 <article class="release-card">
 <div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
 <div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
-<a class="btn btn-primary btn-block" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
+<a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
 </article>
@@ -770,7 +793,7 @@ def home(lang):
             f'<figure><img src="/assets/img/install/{n}.webp" srcset="/assets/img/install/{n}.webp 320w, /assets/img/install/{n}@2x.webp 640w" sizes="160px" '
             f'width="320" height="{hgt}" loading="lazy" decoding="async" alt="{e(al)}"><figcaption>{e(al)}</figcaption></figure>'
             for (n, hgt), al in zip(shots, alts)) + '</div>'
-    faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}{faq_shots(q)}</div></details>' for i, (q, a) in enumerate(t["faq"]))
+    faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}{faq_shots(q)}</div></details>' for i, (q, a) in enumerate(faq_items(t)))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
@@ -887,8 +910,9 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(minify_html(content.replace("<!--SPRITE-->", sp)), encoding="utf-8")
     # CSP z hashami jedynego inline CSS i skryptu motywu (bez 'unsafe-inline').
-    csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) +
-           "; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
+    ua_src, ua_conn = (" https://cloud.umami.is", " https://cloud.umami.is https://api-gateway.umami.dev") if UMAMI_ID else ("", "")
+    csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) + ua_src +
+           "; font-src 'self'; connect-src 'self'" + ua_conn + "; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
     (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": "Vitalio", "short_name": "Vitalio", "description": T["pl"]["desc"], "start_url": "/", "lang": "pl",
