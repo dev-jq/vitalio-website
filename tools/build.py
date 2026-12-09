@@ -36,7 +36,7 @@ def _check_duplicate_keys():
 SUPPORT_URL = "https://buycoffee.to/dev-jq"
 # Statystyki ruchu (decyzja Janka 09.12.2026): Umami Cloud, bez ciasteczek i danych osobowych.
 # Pusty identyfikator = brak skryptu. Liczymy tylko produkcję (data-domains), nie staging ani podgląd lokalny.
-UMAMI_ID = ""
+UMAMI_ID = "db26b16c-61c5-4e83-9eec-8dece2e8034e"
 UMAMI_SRC = "https://cloud.umami.is/script.js"
 UMAMI_DOMAIN = "vitalio-android.netlify.app"
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
