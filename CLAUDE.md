@@ -3,6 +3,7 @@
 Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/build.py` do `dist/`, hostowana na Netlify (https://vitalio-android.netlify.app).
 
 ## Tryb pracy z Jankiem
+- Proaktywność (prośba Janka 09.12.2026): Claude sam proponuje możliwości, które mogą się przydać (narzędzia, usługi, usprawnienia, ryzyka, kwestie prawne i prywatności), także poza bieżącym zadaniem; kompleksowo, z kosztem i priorytetem. Przy każdej zmianie sprawdza skutki uboczne (np. polityka prywatności, FAQ, budżety, limity).
 - Gdy Janek wypisuje uwagi, pomysły lub todo, każdy punkt (także w trybie rozkazującym, np. „przenieś”, „popraw”) to notatka do `TODO.md`, nie polecenie. Realizacja dopiero po wyraźnym „rób”/„wdrażaj”, całą paczką. W razie wątpliwości pytaj.
 
 ## Wdrożenia (limit planu Free)
