@@ -44,3 +44,11 @@ Publikacja (08.12.2026): kredyty Netlify odnawiają się 24.12.2026. Plan: publi
 Zgłoszone 08.12.2026 (czeka na „rób”):
 - [x] Mail z powiadomieniem o opinii (działa od 08.12.2026): czytelne pola. Ocena pokazuje się jako „5 gwiazdek: 5” (Netlify bierze etykietę pierwszego pasującego elementu), język jako „Jezyk: pl”. Poprawka: etykieta pola oceny „Ocena” (np. ukryta etykieta grupy) i wartość „5/5”, pole języka z etykietą „Język”. Pole podpisu: etykieta „Autor” (tak też w mailu), a „imię lub pseudonim, opcjonalnie” jako podpowiedź pod polem lub w placeholderze (PL i EN: „Author”). Temat ustawił Janek w panelu Netlify („Vitalio: pojawiła się nowa opinia!”, z przedrostkiem [Netlify]); zostaje. Usunięcie przedrostka wymagałoby tematu w HTML formularza (ukryte pole subject z data-remove-prefix), który zastępuje temat z panelu: tylko na prośbę Janka.
 - [x] Historia wydań: widoczne 5 najnowszych wersji, pod nimi rozwijany przycisk „Pokaż starsze wersje (N)” / „Show older versions (N)” (details/summary, bez JS, bez przewijanej ramki). Decyzja Janka 08.12.2026.
+
+## Statystyki ruchu (09.12.2026, pomysł Janka; czeka na decyzję i „rób”)
+- Cel: liczba odwiedzin LP, skąd przychodzą, kliknięcia „Pobierz”. Bez ciasteczek i bez banera zgód (spójne z „Twoje zdrowie. Twoje dane.”).
+- Netlify Web Analytics na planie Free: tylko 1 dzień historii (Personal 7 dni za 9 USD/mies.), więc do trendów się nie nadaje.
+- Kandydaci bez opłat: Umami Cloud (plan Hobby: 100 tys. zdarzeń/mies., 3 strony, 6 mies. historii, zdarzenia np. klik „Pobierz”), GoatCounter (darmowy do użytku niekomercyjnego, bardzo lekki), Cloudflare Web Analytics (darmowy, bez limitu, prosty).
+- Pobrania APK: liczniki pobrań wydań GitHub tego repo (już są, za darmo), raport przez gh api.
+- Po wyborze: konto zakłada Janek, skrypt dodaję do szablonu (PL i EN), zdarzenie kliknięcia „Pobierz”, wzmianka w polityce prywatności / FAQ, publikacja razem z paczką 24.12.
+
