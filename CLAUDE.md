@@ -4,6 +4,7 @@ Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/b
 
 ## Tryb pracy z Jankiem
 - Proaktywność (prośba Janka 09.12.2026): Claude sam proponuje możliwości, które mogą się przydać (narzędzia, usługi, usprawnienia, ryzyka, kwestie prawne i prywatności), także poza bieżącym zadaniem; kompleksowo, z kosztem i priorytetem. Przy każdej zmianie sprawdza skutki uboczne (np. polityka prywatności, FAQ, budżety, limity).
+- Rytm wydań (decyzja Janka 09.12.2026): rzadziej, większymi paczkami. Termin publikacji strony (staging → main) i wydania aplikacji wskazuje Janek; Claude może zasugerować, ale nie wydaje sam.
 - Gdy Janek wypisuje uwagi, pomysły lub todo, każdy punkt (także w trybie rozkazującym, np. „przenieś”, „popraw”) to notatka do `TODO.md`, nie polecenie. Realizacja dopiero po wyraźnym „rób”/„wdrażaj”, całą paczką. W razie wątpliwości pytaj.
 
 ## Wdrożenia (limit planu Free)
