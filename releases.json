@@ -2,6 +2,32 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.11.0",
+      "date": "2026-12-09",
+      "file": "apk/vitalio-1.11.0.apk",
+      "size": 3717678,
+      "sha256": "4e356360a4361f0876fc3e8987483986163712ea0da207f50c57e54e27047133",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Zgłoszenia i inspiracje",
+          "items": [
+            "Zgłoś błąd, pomysł albo pytanie prosto z aplikacji",
+            "Po kilku dniach przerwy Vitalio podsunie jedną radę z 7 filarów zdrowia (można wyłączyć)",
+            "Kreator prosi o imię lub pseudonim, który zostaje tylko w telefonie"
+          ]
+        },
+        "en": {
+          "title": "Reports and inspiration",
+          "items": [
+            "Report a bug, an idea or a question right from the app",
+            "After a few days away, Vitalio suggests one tip from the 7 pillars of health (can be turned off)",
+            "The setup asks for a name or nickname, which stays only on your phone"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.10.1",
       "date": "2026-12-08",
       "file": "apk/vitalio-1.10.1.apk",
