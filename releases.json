@@ -2,6 +2,42 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.12.0",
+      "date": "2026-12-10",
+      "file": "apk/vitalio-1.12.0.apk",
+      "size": 3799602,
+      "sha256": "f3f054ed52f2d40b6ac83a675499f51bbe7f472d7510196308ab2216fd60f237",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Wygodniejsze wyniki i raporty",
+          "items": [
+            "Nowy podgląd raportu PDF: wszystkie strony, powiększanie, zapis i udostępnianie w jednym miejscu",
+            "Prostszy wybór parametrów do raportu: zwijane grupy i szybkie zaznaczenia",
+            "Szybsze dodawanie wyników: przycisk Dalej na klawiaturze, czytelne nazwy z jednostką, jeden przycisk zapisu",
+            "Czytelniejsza historia wyników z legendą i podpowiedziami",
+            "Filtry w jednym przewijanym rzędzie, więcej miejsca na treść",
+            "Dolne menu chowa się spokojniej i wraca, gdy jest potrzebne",
+            "Aplikacja pamięta zwinięte sekcje i miejsce na liście po powrocie",
+            "Drobne poprawki i potwierdzenie przed usuwaniem w kolejnych miejscach"
+          ]
+        },
+        "en": {
+          "title": "Easier results and reports",
+          "items": [
+            "New PDF report preview: all pages, zoom, save and share in one place",
+            "Simpler parameter selection for reports: collapsible groups and quick picks",
+            "Faster result entry: Next on the keyboard, clear names with units, a single save button",
+            "Clearer result history with a legend and hints",
+            "Filters in a single scrollable row, more room for content",
+            "The bottom menu hides more calmly and comes back when needed",
+            "The app remembers collapsed sections and your place in lists",
+            "Small fixes and a confirmation before deleting in more places"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.11.0",
       "date": "2026-12-09",
       "file": "apk/vitalio-1.11.0.apk",
