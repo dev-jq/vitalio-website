@@ -18,3 +18,6 @@ Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/b
 - Bez obietnicy „bez reklam”. Opinie tylko prawdziwe (`reviews.json`), za zgodą autora; wypowiedź twórcy z plakietką „Twórca aplikacji”, bez danych strukturalnych Review.
 - Teksty po polsku i angielsku, bez długich myślników. Daty dd.MM.yyyy.
 - Commity: `KZ-<etap>: feat|fix|chore|docs: Text in English`.
+
+## Pamięć projektu
+- Decyzje dotyczące strony zapisuj w `docs/DECISIONS.md` repo aplikacji (sekcja „UX i treści” lub „Wydania i infrastruktura”); wejście dla innych agentów: `AGENTS.md`.
