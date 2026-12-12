@@ -64,3 +64,6 @@ Filmy i prezentacja (rozmowa Janka z Kropką 12.12.2026; kierunek do ustalenia, 
 - [ ] Pionowy film 30–45 s na post FB 01.01: nagrania ekranu Janka (3–4 klipy) na danych przykładowych, montaż Claude (ramka telefonu, napisy PL/EN). Claude przygotuje listę ujęć i plik kopii z fikcyjnym profilem.
 - [ ] 2–3 pętle 5–10 s w sekcji Funkcje (dodanie wyniku, raport PDF, przypomnienie): własny hosting (bez YouTube, obietnica „bez zasobów z innych serwisów”), ok. 1–2 MB, ładowanie leniwe, bez dźwięku, prefers-reduced-motion. Transfer zużywa kredyty Netlify. Paczka 24.12 tylko jeśli nagrania będą wcześniej, inaczej styczeń.
 - [ ] Później: przewodnik „krok po kroku” albo deck prezentacji.
+
+Zlecone 12.12.2026 (do paczki, po „rób”):
+- [ ] FAQ PL/EN: „Dlaczego przypomnienia nie przychodzą?” Kroki dla Xiaomi/Redmi/POCO (Autostart dla Vitalio, oszczędzanie baterii: Bez ograniczeń) i ogólnie dla innych producentów (wyłączenie optymalizacji baterii dla aplikacji); wzmianka o porach przypomnień i ciszy nocnej z 1.13.0.
