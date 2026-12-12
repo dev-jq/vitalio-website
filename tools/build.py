@@ -41,6 +41,7 @@ UMAMI_SRC = "https://cloud.umami.is/script.js"
 UMAMI_DOMAIN = "vitalio-android.netlify.app"
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
+GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -106,11 +107,11 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#wersje", "Wersje")],
+        "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#faq", "FAQ", "m"), ("#opinie", "Opinie", "m"), ("#wersje", "Wersje")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
-        "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK · {s} · Bezpłatnie",
+        "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "APK z oficjalnych wydań na GitHubie · Android {a}+ · {s} · Bezpłatnie", "how_install": "Jak zainstalować?",
         "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
         "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Najnowsza wersja, gotowa do instalacji. Bezpłatnie i bez zakładania konta.", "vh_eyebrow": "Wersje", "vh_sub": "Każda wersja z listą zmian i plikiem do pobrania.",
@@ -185,9 +186,11 @@ T = {
         "verify_h": "Sprawdź plik przed instalacją.",
         "verify_t": "Przy każdej wersji podajemy sumę SHA-256 pliku. Wszystkie wersje są podpisane tym samym certyfikatem (SHA-256): ",
         "shot_prefix": "Zrzut ekranu aplikacji Vitalio: ", "g_eyebrow": "Galeria", "g_h": "Zobacz, jak wygląda.", "g_sub": "Zrzuty ekranu z aplikacji na danych przykładowych.",
-        "gallery": [("blokada", "Odblokowanie dostępu"), ("przeglad", "Przegląd"), ("na-co-patrzymy", "Na co patrzymy: wykresy"), ("wyniki", "Wyniki badań"), ("parametr", "Wykres parametru"), ("pomiary", "Pomiary domowe"), ("cisnienie", "Ciśnienie i tętno"), ("objawy", "Dziennik objawów"), ("raport-pdf", "Raport PDF dla lekarza"), ("terminy", "Kalendarz"),
+        "g_all": "Pokaż wszystkie zrzuty ({n})", "g_less": "Pokaż mniej",
+        "gallery": [("przeglad", "Przegląd"), ("wyniki", "Wyniki badań"), ("pomiary", "Pomiary domowe"), ("raport-pdf", "Raport PDF dla lekarza"),
+                    ("parametr", "Wykres parametru"), ("na-co-patrzymy", "Na co patrzymy: wykresy"), ("terminy", "Kalendarz"), ("cisnienie", "Ciśnienie i tętno"), ("objawy", "Dziennik objawów"),
                     ("terminy-lista", "Terminy, motyw ciemny"), ("sprawy", "Sprawy"), ("leki", "Leki i zapasy"), ("wzrok", "Wzrok"),
-                    ("aktywnosc", "Aktywność"), ("kopie", "Kopie i historia"), ("przeglad-ciemny", "Przegląd, motyw ciemny"), ("ustawienia", "Ustawienia")],
+                    ("aktywnosc", "Aktywność"), ("kopie", "Kopie i historia"), ("przeglad-ciemny", "Przegląd, motyw ciemny"), ("ustawienia", "Ustawienia"), ("blokada", "Odblokowanie dostępu")],
         "i_eyebrow": "Instalacja", "i_h": "Instalacja i aktualizacja.",
         "i_sub": "Vitalio nie pochodzi ze Sklepu Play, dlatego instalujesz go z pliku APK. To zajmuje minutę.",
         "install_h": "Pierwsza instalacja",
@@ -195,7 +198,7 @@ T = {
             ("Pobierz plik APK", "Stuknij „Pobierz APK” na telefonie z Androidem 8.0 lub nowszym."),
             ("Otwórz pobrany plik", "Z powiadomienia o pobraniu albo z folderu Pobrane."),
             ("Zezwól na instalację", "Android zapyta o zgodę dla przeglądarki lub menedżera plików. Zgoda dotyczy tylko tej aplikacji, możesz ją potem wyłączyć."),
-            ("Zainstaluj", "Jeśli pojawi się Google Play Protect, wybierz „Zainstaluj mimo to” albo skanowanie. Aplikacji nie ma w Sklepie Play, więc Android jej nie zna."),
+            ("Zainstaluj", "Jeśli Google Play Protect zaproponuje skanowanie, wybierz „Skanuj aplikację”, a potem „Zainstaluj”. Gdyby Play Protect ostrzegł, że aplikacja jest szkodliwa, przerwij instalację i napisz do nas."),
         ],
         "update_h": "Aktualizacja",
         "update": [
@@ -207,8 +210,8 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Częste pytania.",
         "faq": [
             ("Dlaczego Vitalio nie ma w Sklepie Play?", ["Ze względów bezpieczeństwa. Brakowało nam aplikacji, która nie potrzebuje konta, serwerów Google ani w ogóle internetu.", "Vitalio jest bezpłatny i niezależny: pobranie z tej strony nie wymaga konta Google ani zgody na dodatkowe usługi."]),
-            ("Czy ta strona mnie śledzi?", ["Nie. Liczymy tylko anonimowe odwiedziny i kliknięcia „Pobierz” (narzędzie Umami), bez ciasteczek i bez danych, które pozwalają Cię rozpoznać. Sama aplikacja nie wysyła żadnych statystyk."]),
-            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy.", "Przy instalacji Google Play Protect może zaproponować skanowanie, bo Vitalio nie pochodzi ze Sklepu Play. Wybierz „Skanuj aplikację”: po chwili pojawi się „Ta aplikacja wygląda bezpiecznie” i przycisk „Zainstaluj”. Część telefonów, np. Xiaomi, sprawdza aplikację także własnym skanerem."]),
+            ("Czy ta strona mnie śledzi?", ["Strona: nie śledzi. Liczymy tylko anonimowe odwiedziny i kliknięcia „Pobierz” (narzędzie Umami), bez ciasteczek i bez danych, które pozwalają Cię rozpoznać.", "Aplikacja to osobna sprawa: działa w pełni offline, nie ma uprawnienia do internetu i nie wysyła żadnych statystyk ani danych."]),
+            ("Czy instalacja z pliku APK jest bezpieczna?", ["Tak, jeśli pobierasz plik z tej strony i sprawdzisz, że jest oryginalny. Przy każdej wersji podajemy sumę SHA-256, a wszystkie wersje są podpisane jednym certyfikatem. Android sam pilnuje, żeby aktualizacja pochodziła od tego samego wydawcy.", "Przy instalacji Google Play Protect może zaproponować skanowanie, bo Vitalio nie pochodzi ze Sklepu Play. Wybierz „Skanuj aplikację”: po chwili pojawi się „Ta aplikacja wygląda bezpiecznie” i przycisk „Zainstaluj”. Część telefonów, np. Xiaomi, sprawdza aplikację także własnym skanerem.", "Jeśli Play Protect albo skaner telefonu ostrzeże, że aplikacja jest szkodliwa, nie instaluj jej i napisz do nas: oryginalny plik z tej strony takiego ostrzeżenia nie powinien wywołać."]),
             
             ("Z jakich uprawnień systemowych korzysta aplikacja?", [
                 "Jedyne uprawnienie, o które Vitalio prosi, to powiadomienia: do przypomnień o wizytach, lekach i kopii zapasowej. Zgoda jest opcjonalna i możesz ją zmienić w ustawieniach telefonu (Aplikacje, Vitalio, Uprawnienia).",
@@ -219,6 +222,7 @@ T = {
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia, Dane, Eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia, O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
+            ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia, Dane, Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu, Aplikacje, Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii."]),
             ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje informacje i pomaga przygotować się do wizyty. Nie jest wyrobem medycznym i nie zastępuje porady lekarza."]),
         ],
@@ -232,7 +236,7 @@ T = {
             ("icon:user-check", "Człowiek", "Pomysł, decyzje, testy na telefonie i akceptacja każdej wersji", "human"),
         ],
         "tip_hint": "Stuknij lub najedź, aby zobaczyć rolę.",
-        "r_eyebrow": "Opinie", "r_h": "Co mówią użytkownicy.",
+        "r_eyebrow": "Opinie", "r_h": "Co mówią użytkownicy.", "r_h_creator": "Od twórcy.",
         "r_empty_h": "Opinie pojawią się wkrótce",
         "r_genuine": "Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.", "r_creator": "Twórca aplikacji", "r_stars": "Ocena: {n} na 5",
         "r_empty": "Vitalio dopiero trafia do pierwszych osób. Publikujemy wyłącznie prawdziwe opinie, za zgodą ich autorów.",
@@ -253,11 +257,11 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#versions", "Versions")],
+        "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#faq", "FAQ", "m"), ("#reviews", "Reviews", "m"), ("#versions", "Versions")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
-        "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "cta_meta": "Android {a}+ · APK · {s} · Free",
+        "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "APK from official GitHub releases · Android {a}+ · {s} · Free",
         "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
         "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "The latest version, ready to install. Free, no account needed.", "vh_eyebrow": "Versions", "vh_sub": "Every version with its changes and its file.",
@@ -332,9 +336,8 @@ T = {
         "verify_h": "Check the file before installing.",
         "verify_t": "Every version lists the SHA-256 checksum of its file. All versions are signed with the same certificate (SHA-256): ",
         "shot_prefix": "Vitalio app screenshot: ", "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
-        "gallery": [("blokada", "Unlocking access"), ("przeglad", "Overview"), ("na-co-patrzymy", "Key parameters: charts"), ("wyniki", "Lab results"), ("parametr", "Parameter chart"), ("pomiary", "Home readings"), ("cisnienie", "Blood pressure and pulse"), ("objawy", "Symptom diary"), ("raport-pdf", "PDF report for your doctor"), ("terminy", "Calendar"),
-                    ("terminy-lista", "Appointments, dark theme"), ("sprawy", "To-dos"), ("leki", "Medicines and stock"), ("wzrok", "Vision"),
-                    ("aktywnosc", "Activity"), ("kopie", "Backups and history"), ("przeglad-ciemny", "Overview, dark theme"), ("ustawienia", "Settings")],
+        "g_all": "Show all screenshots ({n})", "g_less": "Show less",
+        "gallery": [("przeglad", "Overview"), ("wyniki", "Lab results"), ("pomiary", "Home readings"), ("raport-pdf", "PDF report for your doctor"), ("parametr", "Parameter chart"), ("na-co-patrzymy", "Key parameters: charts"), ("terminy", "Calendar"), ("cisnienie", "Blood pressure and pulse"), ("objawy", "Symptom diary"), ("terminy-lista", "Appointments, dark theme"), ("sprawy", "To-dos"), ("leki", "Medicines and stock"), ("wzrok", "Vision"), ("aktywnosc", "Activity"), ("kopie", "Backups and history"), ("przeglad-ciemny", "Overview, dark theme"), ("ustawienia", "Settings"), ("blokada", "Unlocking access")],
         "i_eyebrow": "Installation", "i_h": "Install and update.",
         "i_sub": "Vitalio is not on Google Play, so you install it from an APK file. It takes a minute.",
         "install_h": "First install",
@@ -342,7 +345,7 @@ T = {
             ("Download the APK", "Tap “Download APK” on a phone with Android 8.0 or newer."),
             ("Open the downloaded file", "From the download notification or your Downloads folder."),
             ("Allow the installation", "Android asks for permission for your browser or file manager. It applies only to that app and you can turn it off later."),
-            ("Install", "If Google Play Protect appears, choose “Install anyway” or scan the app. It's not on Google Play, so Android doesn't know it yet."),
+            ("Install", "If Google Play Protect suggests a scan, choose “Scan app”, then “Install”. If Play Protect ever warns that the app is harmful, stop the installation and contact us."),
         ],
         "update_h": "Updating",
         "update": [
@@ -354,8 +357,8 @@ T = {
         "faq_eyebrow": "FAQ", "faq_h": "Frequently asked questions.",
         "faq": [
             ("Why isn't Vitalio on Google Play?", ["For security. We were missing an app that needs no account, no Google servers and no internet at all.", "Vitalio is free and independent: downloading it here needs no Google account and no consent to extra services."]),
-            ("Does this website track me?", ["No. We only count anonymous visits and “Download” clicks (with Umami), without cookies and without any data that could identify you. The app itself sends no statistics."]),
-            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher.", "During installation, Google Play Protect may suggest a scan, because Vitalio is not from Google Play. Choose “Scan app”: after a moment you will see “This app looks safe” and an “Install” button. Some phones, e.g. Xiaomi, also check apps with their own scanner."]),
+            ("Does this website track me?", ["The website: no tracking. We only count anonymous visits and “Download” clicks (with Umami), without cookies and without any data that could identify you.", "The app is separate: it works fully offline, has no internet permission and sends no statistics or data."]),
+            ("Is installing from an APK file safe?", ["Yes, if you download it from this page and check it's genuine. Every version lists its SHA-256 checksum and all versions are signed with one certificate. Android itself makes sure updates come from the same publisher.", "During installation, Google Play Protect may suggest a scan, because Vitalio is not from Google Play. Choose “Scan app”: after a moment you will see “This app looks safe” and an “Install” button. Some phones, e.g. Xiaomi, also check apps with their own scanner.", "If Play Protect or your phone's scanner warns that the app is harmful, don't install it and contact us: the original file from this page shouldn't trigger such a warning."]),
             
             ("Which system permissions does the app use?", [
                 "The only permission Vitalio asks for is notifications, for reminders about visits, medicines and backups. It is optional and you can change it in your phone settings (Apps, Vitalio, Permissions).",
@@ -366,6 +369,7 @@ T = {
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings, Data, Export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings, About. Install them over the current version without losing data."]),
+            ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings, Data, Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings, Apps, Vitalio). On other phones turn off battery optimisation for Vitalio."]),
             ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises information and helps you prepare for appointments. It is not a medical device and does not replace medical advice."]),
         ],
@@ -379,7 +383,7 @@ T = {
             ("icon:user-check", "Human", "Idea, decisions, on-device testing and approval of every version", "human"),
         ],
         "tip_hint": "Tap or hover to see the role.",
-        "r_eyebrow": "Reviews", "r_h": "What users say.",
+        "r_eyebrow": "Reviews", "r_h": "What users say.", "r_h_creator": "From the creator.",
         "r_empty_h": "Reviews coming soon",
         "r_genuine": "We publish only genuine reviews, with their authors' consent.", "r_creator": "App creator", "r_stars": "Rating: {n} out of 5",
         "r_empty": "Vitalio is just reaching its first users. We publish only genuine reviews, with their authors' consent.",
@@ -491,18 +495,20 @@ def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="
 def header(lang, here):
     t = T[lang]
     p = t["prefix"]
-    links = "".join(f'<a href="{p}/{h}" data-sec="{h[1:]}">{e(l)}</a>' for h, l in t["nav"])
+    # Pozycje z "m" tylko w mobilnym pasku sekcji (desktop bez zmian).
+    links = "".join(f'<a href="{p}/{n[0]}" data-sec="{n[0][1:]}"{" class=\"m-only\"" if len(n) > 2 else ""}>{e(n[1])}</a>' for n in t["nav"])
     other = t["other"] if here == "home" else ("/prywatnosc/" if lang == "en" else "/en/privacy/")
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
     return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{p}/" aria-label="Vitalio"><img class="logo-light" src="/assets/img/logo-72.webp" alt="" width="36" height="36"><img class="logo-dark" src="/assets/img/logo-dark-72.webp" alt="" width="36" height="36">Vitalio</a>
-<button class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">{icon('menu')}<span class="sr">{e(t['menu'])}</span></button>
-<nav class="main" id="main-nav" aria-label="{e(t['menu'])}">{links}
+<nav class="main" id="main-nav" aria-label="{e(t['menu'])}">{links}</nav>
+<div class="hdr-tools">
 <a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" title="{e(t['lang_label'])}"><span{cur_pl}>PL</span> / <span{cur_en}>EN</span><span class="sr">: {e(t['lang_label'])}</span></a>
 <button class="icon-btn" id="theme-btn" type="button" aria-label="{e(t['theme'])}" aria-pressed="false"><span class="t-moon">{icon('moon')}</span><span class="t-sun" hidden>{icon('sun')}</span></button>
-</nav></div></header>"""
+<a class="hdr-dl" href="{p}/#{IDS[lang]['download']}" data-umami-event="naglowek-pobierz">{icon('download')}{e(t['fab'])}</a>
+</div></div></header>"""
 
 
 def footer(lang):
@@ -540,13 +546,13 @@ MOCKS = {
             ("Zgoda na źródło", "Android pyta o zgodę dla przeglądarki. Stuknij „Ustawienia”."),
             ("Zezwól i wróć", "Włącz „Zezwalaj z tego źródła” i wróć strzałką."),
             ("Zainstaluj", "Potwierdź „Zainstaluj”. Gotowe."),
-            ("Play Protect", "Jeśli się pojawi: „Więcej szczegółów”, potem „Zainstaluj mimo to”."),
+            ("Play Protect", "Jeśli zaproponuje skanowanie: „Skanuj aplikację”, potem „Zainstaluj”. Ostrzeżenie o szkodliwej aplikacji: przerwij."),
         ],
         "m1": ("Pobieranie zakończone", "vitalio-{v}.apk · {s}", "Otwórz"),
         "m2": ("Ze względów bezpieczeństwa telefon nie może instalować nieznanych aplikacji z tego źródła.", "Anuluj", "Ustawienia"),
         "m3": ("Instalowanie nieznanych aplikacji", "Przeglądarka", "Zezwalaj z tego źródła"),
         "m4": ("Vitalio", "Chcesz zainstalować tę aplikację?", "Anuluj", "Zainstaluj"),
-        "m5": ("Google Play Protect", "Nieznany deweloper aplikacji. Aplikacja nie pochodzi ze Sklepu Play.", "Więcej szczegółów", "Zainstaluj mimo to"),
+        "m5": ("Zalecane skanowanie aplikacji", "Play Protect nie zna tej aplikacji. Aby chronić urządzenie i dane, wyślij tę aplikację do Google na potrzeby skanowania pod kątem bezpieczeństwa.", "Nie instaluj aplikacji", "Skanuj aplikację"),
         "alt": "Ilustracja ekranu Androida",
     },
     "en": {
@@ -556,13 +562,13 @@ MOCKS = {
             ("Allow the source", "Android asks permission for your browser. Tap “Settings”."),
             ("Allow and go back", "Turn on “Allow from this source” and go back."),
             ("Install", "Confirm “Install”. Done."),
-            ("Play Protect", "If it appears: “More details”, then “Install anyway”."),
+            ("Play Protect", "If it suggests a scan: “Scan app”, then “Install”. A warning about a harmful app: stop."),
         ],
         "m1": ("Download complete", "vitalio-{v}.apk · {s}", "Open"),
         "m2": ("For your security, your phone currently isn't allowed to install unknown apps from this source.", "Cancel", "Settings"),
         "m3": ("Install unknown apps", "Browser", "Allow from this source"),
         "m4": ("Vitalio", "Do you want to install this app?", "Cancel", "Install"),
-        "m5": ("Google Play Protect", "Unknown app developer. This app doesn't come from Google Play.", "More details", "Install anyway"),
+        "m5": ("App scan recommended", "Play Protect doesn't recognise this app. To protect your device and data, send this app to Google for a security scan.", "Don't install app", "Scan app"),
         "alt": "Illustration of an Android screen",
     },
 }
@@ -584,7 +590,7 @@ def install_visual(lang):
     n4 = m["m4"]
     s4 = f"""<div class="scr dim"><div class="dlg">{logo}<b>{e(n4[0])}</b><p>{e(n4[1])}</p><div class="acts"><span>{e(n4[2])}</span><span class="hl">{e(n4[3])}</span></div></div></div>"""
     n5 = m["m5"]
-    s5 = f"""<div class="scr dim"><div class="dlg">{icon('shield', 'ico dlg-ico pp')}<b>{e(n5[0])}</b><p>{e(n5[1])}</p><div class="acts col"><span>{e(n5[2])}</span><span class="hl">{e(n5[3])}</span></div></div></div>"""
+    s5 = f"""<div class="scr dim"><div class="dlg">{icon('shield', 'ico dlg-ico pp')}<b>{e(n5[0])}</b><p>{e(n5[1])}</p><div class="acts col"><span class="hl">{e(n5[3])}</span><span>{e(n5[2])}</span></div></div></div>"""
     items = "".join(
         f'<li><div class="mock" role="img" aria-label="{e(m["alt"])}: {e(a)}">{scr}</div><h3><span class="num">{i}</span>{e(a)}</h3><p>{e(b)}</p></li>'
         for i, ((a, b), scr) in enumerate(zip(m["steps"], [s1, s2, s3, s4, s5]), 1))
@@ -718,7 +724,7 @@ def home(lang):
 <p class="lead">{e(t['lead'])}</p>
 <div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
-<p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
+<p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))} · <a href="#{ids['install']}">{e(t['how_install'])}</a></p>
 <ul class="perks">{perks}</ul>
 </div>
 <div class="phones">
@@ -729,10 +735,12 @@ def home(lang):
 </div></section>
 <section class="disc-sec" aria-label="{e(t['a_eyebrow'])}"><div class="wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
 
-    gal = "".join(f'<li><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["gallery"])
+    # Najpierw to, po co ktoś instaluje Vitalio (uwaga Kropki 12.12.2026); reszta pod „Pokaż wszystkie”.
+    gal = "".join(f'<li{" class=\"g-more\"" if i >= GALLERY_FIRST else ""}><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for i, (k, c) in enumerate(t["gallery"]))
     out.append(f"""<section class="cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
 <p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
-<ul class="gallery" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul></div></section>""")
+<ul class="gallery" id="gal" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul>
+<p class="g-all-row"><button class="btn btn-ghost g-all" type="button" aria-controls="gal" aria-expanded="false" data-less="{e(t['g_less'])}">{e(t['g_all'].format(n=len(t["gallery"])))}</button></p></div></section>""")
 
     cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
     out.append(f"""<section class="alt cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
@@ -798,7 +806,7 @@ def home(lang):
 <p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
 
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
-<p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'])}</h2>
+<p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'] if any(not r.get("creator") for r in REVIEWS) else t['r_h_creator'])}</h2>
 {review_cards(lang) if any(r["lang"] == lang or r.get(f"text_{lang}") for r in REVIEWS) else f'<div class="reviews-empty"><span class="ibox">{icon("message-square-quote")}</span><div><h3>{e(t["r_empty_h"])}</h3><p>{e(t["r_empty"])}</p></div></div>'}
 {review_form(lang)}
 </div></section>""")
@@ -815,7 +823,8 @@ def home(lang):
 <p class="pay" role="img" aria-label="{e(t['pay_l'])}"><span class="blik">BLIK</span><span class="sep">·</span>{brand('visa')}{brand('mastercard')}<span class="sep">·</span>{brand('googlepay')}{brand('applepay')}<span class="sep">·</span><span>{e(t['pay_tr'])}</span></p></div>
 </div></section>""")
     out.append("</main>")
-    out.append(f'<a class="fab-dl" href="#{ids["download"]}" aria-hidden="true" tabindex="-1">{icon("download")}{e(t["fab"])}</a>' + footer(lang))
+    # Pływający „Pobierz” zastąpiony przyciskiem w nagłówku (nawigacja mobilna 12.12.2026).
+    out.append(footer(lang))
     return "\n".join(out)
 
 

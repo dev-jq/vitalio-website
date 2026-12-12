@@ -54,11 +54,11 @@ Zgłoszone 08.12.2026 (czeka na „rób”):
 
 
 Opinia z zewnątrz (przekazana przez Janka 12.12.2026), do paczki 24.12 po „rób” (staging bez kosztu):
-- [ ] Play Protect: zamiast samego „Zainstaluj mimo to” dwa przypadki. „Nieznany deweloper / nie ze Sklepu Play” (to zwykłe ostrzeżenie przy APK): najpierw „Skanuj aplikację”, potem „Zainstaluj”; „Zainstaluj mimo to” tylko jako alternatywa. „Aplikacja szkodliwa”: przerwij instalację i napisz do nas. Dotyczy kroków instalacji (PL/EN), animacji instalacji (m5) i FAQ; spójnie z FAQ o skanowaniu. Po weryfikacji dewelopera w Play Console (w toku) sprawdzić, czy treść okna się zmienia.
-- [ ] Przy „Pobierz” w hero: link „Jak zainstalować?” (kotwica do instalacji) i dopisek „APK z oficjalnych wydań na GitHubie · Android 8+” (zamiast/obok obecnego „Android 8+ · APK · rozmiar · Bezpłatnie”).
-- [ ] Galeria: zaczyna się od wartości: Przegląd → Wyniki → Pomiary → PDF dla lekarza (+ ew. Wykres parametru, Terminarz); reszta z 18 zrzutów pod „Pokaż wszystkie”. Blokada nie jako pierwszy zrzut.
-- [ ] „Co mówią użytkownicy” → „Od twórcy” (EN „From the creator”) dopóki w reviews.json jest tylko wpis twórcy; automatycznie wraca do „Co mówią użytkownicy”, gdy dojdzie prawdziwa opinia.
-- [ ] FAQ: rozdzielić wprost „Strona: anonimowe statystyki Umami” od „Aplikacja: działa offline, nie ma uprawnienia do internetu, nic nie wysyła” (dziś w jednej odpowiedzi; sprawdzić też sekcję Prywatność i politykę).
+- [x] Play Protect: zamiast samego „Zainstaluj mimo to” dwa przypadki. „Nieznany deweloper / nie ze Sklepu Play” (to zwykłe ostrzeżenie przy APK): najpierw „Skanuj aplikację”, potem „Zainstaluj”; „Zainstaluj mimo to” tylko jako alternatywa. „Aplikacja szkodliwa”: przerwij instalację i napisz do nas. Dotyczy kroków instalacji (PL/EN), animacji instalacji (m5) i FAQ; spójnie z FAQ o skanowaniu. Po weryfikacji dewelopera w Play Console (w toku) sprawdzić, czy treść okna się zmienia.
+- [x] Przy „Pobierz” w hero: link „Jak zainstalować?” (kotwica do instalacji) i dopisek „APK z oficjalnych wydań na GitHubie · Android 8+” (zamiast/obok obecnego „Android 8+ · APK · rozmiar · Bezpłatnie”).
+- [x] Galeria: zaczyna się od wartości: Przegląd → Wyniki → Pomiary → PDF dla lekarza (+ ew. Wykres parametru, Terminarz); reszta z 18 zrzutów pod „Pokaż wszystkie”. Blokada nie jako pierwszy zrzut.
+- [x] „Co mówią użytkownicy” → „Od twórcy” (EN „From the creator”) dopóki w reviews.json jest tylko wpis twórcy; automatycznie wraca do „Co mówią użytkownicy”, gdy dojdzie prawdziwa opinia.
+- [x] FAQ: rozdzielić wprost „Strona: anonimowe statystyki Umami” od „Aplikacja: działa offline, nie ma uprawnienia do internetu, nic nie wysyła” (dziś w jednej odpowiedzi; sprawdzić też sekcję Prywatność i politykę).
 
 Filmy i prezentacja (rozmowa Janka z Kropką 12.12.2026; kierunek do ustalenia, potem „rób”):
 - [ ] Pionowy film 30–45 s na post FB 01.01: nagrania ekranu Janka (3–4 klipy) na danych przykładowych, montaż Claude (ramka telefonu, napisy PL/EN). Claude przygotuje listę ujęć i plik kopii z fikcyjnym profilem.
@@ -66,10 +66,13 @@ Filmy i prezentacja (rozmowa Janka z Kropką 12.12.2026; kierunek do ustalenia, 
 - [ ] Później: przewodnik „krok po kroku” albo deck prezentacji.
 
 Zlecone 12.12.2026 (do paczki, po „rób”):
-- [ ] FAQ PL/EN: „Dlaczego przypomnienia nie przychodzą?” Kroki dla Xiaomi/Redmi/POCO (Autostart dla Vitalio, oszczędzanie baterii: Bez ograniczeń) i ogólnie dla innych producentów (wyłączenie optymalizacji baterii dla aplikacji); wzmianka o porach przypomnień i ciszy nocnej z 1.13.0.
+- [x] FAQ PL/EN: „Dlaczego przypomnienia nie przychodzą?” Kroki dla Xiaomi/Redmi/POCO (Autostart dla Vitalio, oszczędzanie baterii: Bez ograniczeń) i ogólnie dla innych producentów (wyłączenie optymalizacji baterii dla aplikacji); wzmianka o porach przypomnień i ciszy nocnej z 1.13.0.
 
 Nawigacja mobilna „Minimal Line + ScrollSpy” (propozycja Kropki 12.12.2026, koncepcja zatwierdzona przez Janka 12.12.2026; do paczki 24.12 po „rób”):
-- [ ] Mobile (≤760 px): bez hamburgera. Wiersz 1: logo (bez zmian), PL/EN, motyw, kompaktowy „Pobierz” (Primary). Wiersz 2: poziomo przewijane linki rzeczywistych sekcji (Wygląd, Funkcje, Prywatność, Konkrety, Pobierz, FAQ, Opinie, Wersje), aktywna podkreślona linią Pulse Red z zaokrąglonymi końcami, animacja 200–250 ms, zanikanie przy krawędzi, aktywny link przewijany do widoku; scrollspy już jest (data-sec), płynne przewijanie z prefers-reduced-motion.
-- [ ] Przyklejony nagłówek: przy przewijaniu w dół chowa się wiersz 1, wiersz linków zostaje (jak dolny pasek w aplikacji), przy przewijaniu w górę wiersz 1 wraca; scroll-margin-top sekcji pod nową wysokość. Wysokość wiersza linków 44–48 px, cele dotyku min. 44 px.
-- [ ] „Pobierz” w nagłówku zastępuje pływający przycisk „Pobierz” na mobile (bez dwóch tych samych przycisków naraz).
-- [ ] Desktop bez zmian. Sprawdzić 320, 360, 390 px, jasny i ciemny motyw, kontrast, nawigację klawiaturą i czytnik ekranu (aria-current na aktywnym linku).
+- [x] Mobile (≤760 px): bez hamburgera. Wiersz 1: logo (bez zmian), PL/EN, motyw, kompaktowy „Pobierz” (Primary). Wiersz 2: poziomo przewijane linki rzeczywistych sekcji (Wygląd, Funkcje, Prywatność, Konkrety, Pobierz, FAQ, Opinie, Wersje), aktywna podkreślona linią Pulse Red z zaokrąglonymi końcami, animacja 200–250 ms, zanikanie przy krawędzi, aktywny link przewijany do widoku; scrollspy już jest (data-sec), płynne przewijanie z prefers-reduced-motion.
+- [x] Przyklejony nagłówek: przy przewijaniu w dół chowa się wiersz 1, wiersz linków zostaje (jak dolny pasek w aplikacji), przy przewijaniu w górę wiersz 1 wraca; scroll-margin-top sekcji pod nową wysokość. Wysokość wiersza linków 44–48 px, cele dotyku min. 44 px.
+- [x] „Pobierz” w nagłówku zastępuje pływający przycisk „Pobierz” na mobile (bez dwóch tych samych przycisków naraz).
+- [x] Desktop bez zmian. Sprawdzić 320, 360, 390 px, jasny i ciemny motyw, kontrast, nawigację klawiaturą i czytnik ekranu (aria-current na aktywnym linku).
+
+Po wydaniu 1.13.0 (zauważone 12.12.2026):
+- [ ] Odświeżyć zrzuty aplikacji na stronie (hero i galeria): obecne są z wcześniejszych wersji (karta VO₂max w Aktywności, „9 filarów” w menu); zrzuty z testów Roborazzi 1.13.0, warianty 240/360/540 webp.

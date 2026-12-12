@@ -27,6 +27,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adju
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; font: 400 16px/1.6 Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg);
   font-feature-settings: "kern", "calt"; -webkit-font-smoothing: antialiased; }
+/* Bez poziomego przewijania strony na wąskich telefonach (dymki i telefony w hero wystawały poza 360 px); clip nie psuje sticky. */
+html, body { overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--red-hover); }
@@ -49,14 +51,36 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .icon-btn { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; min-height: 44px; min-width: 44px; justify-content: center; }
 .lang { font-weight: 600 !important; }
 .lang span[aria-current] { color: var(--ink); }
-#menu-btn { display: none; }
+.hdr-tools { display: flex; align-items: center; gap: 4px; }
+.hdr-dl { display: none; }
+/* Telefon: Minimal Line + ScrollSpy (12.12.2026). Wiersz 1: logo, PL/EN, motyw, „Pobierz”; wiersz 2: przewijane sekcje.
+   Przy przewijaniu w dół chowa się wiersz 1 (nagłówek przesuwa się o jego wysokość), pasek sekcji zostaje. Desktop bez zmian. */
 @media (max-width: 760px) {
-  #menu-btn { display: inline-flex; margin-left: auto; }
-  nav.main { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px 16px 16px;
-    background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
-  nav.main.open { display: flex; }
-  nav.main a, nav.main .icon-btn { padding: 12px; justify-content: flex-start; }
+  html { scroll-padding-top: 58px; }
+  header.top { transition: transform .22s ease; }
+  header.top.compact { transform: translateY(calc(-1 * var(--row1, 56px))); }
+  .top .wrap { height: auto; flex-wrap: wrap; align-content: flex-start; gap: 0 2px; padding: 0 10px; }
+  .brand { height: 56px; font-size: 19px; gap: 8px; flex: none; }
+  .brand img { width: 32px; height: 32px; }
+  .hdr-tools { margin-left: auto; height: 56px; gap: 0; }
+  .hdr-tools .icon-btn { padding: 4px; min-width: 40px; }
+  .hdr-tools .lang { padding: 8px 6px; }
+  .hdr-dl { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 10px; margin-left: 2px; border-radius: 999px;
+    background: var(--red); color: var(--on-red); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .hdr-dl .ico { width: 18px; height: 18px; }
+  .hdr-dl:hover, .hdr-dl:active, .hdr-dl:focus-visible { color: var(--on-red); background: var(--red-hover); }
+  nav.main { order: 3; flex: 0 0 calc(100% + 20px); margin: 0 -10px; padding: 0 8px; height: 46px; gap: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main a { flex: none; position: relative; display: flex; align-items: center; height: 46px; padding: 0 12px; border-radius: 0; font-size: 15px; white-space: nowrap; }
+  nav.main a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 3px; background: var(--red);
+    transform: scaleX(0); transition: transform .22s ease; }
+  header.top nav.main a:hover { background: none; }
+  header.top nav.main a.active { color: var(--red); background: none; font-weight: 600; }
+  nav.main a.active::after { transform: scaleX(1); }
 }
+@media (max-width: 340px) { .brand { font-size: 0; gap: 0; } .hdr-dl { padding: 0 12px; } }
 
 /* Przyciski */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: var(--r-md);
@@ -335,18 +359,8 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .next { margin: 28px 0 0; }
 .next a { display: inline-flex; align-items: center; gap: 6px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
 .cta-end { margin: 32px 0 0; }
-.fab-dl { display: none; }
 @media (max-width: 760px) {
   .cta-row .btn { width: 100%; }
-  .fab-dl { display: inline-flex; position: fixed; z-index: 40; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
-    align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--red); color: var(--on-red);
-    font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgb(21 28 44 / 0.25);
-    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
-  .fab-dl .ico { width: 20px; height: 20px; }
-  .fab-dl.show { opacity: 1; transform: none; pointer-events: auto; }
-  /* Po dotknięciu (na telefonie zostaje stan :hover) tekst biały, a nie czerwony na czerwonym. */
-  .fab-dl:hover, .fab-dl:active, .fab-dl:focus-visible { color: var(--on-red); background: var(--red-hover); }
-  .preview .fab-dl { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 
 /* Wesprzyj autora (O projekcie) */
@@ -379,3 +393,11 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 .history details.older[open] > summary .ico { transform: rotate(180deg); }
 
 .review-form[id] { scroll-margin-top: 80px; }
+
+/* Galeria: najpierw 4 zrzuty, reszta po „Pokaż wszystkie” (bez JS widać wszystkie). */
+.js .gallery .g-more { display: none; }
+.js .gallery.all .g-more { display: block; }
+.g-all-row { margin: 4px 0 0; }
+html:not(.js) .g-all-row { display: none; }
+nav.main a.m-only { display: none; }
+@media (max-width: 760px) { nav.main a.m-only { display: flex; } }

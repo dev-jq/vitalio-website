@@ -1,4 +1,4 @@
-// Vitalio: motyw jasny/ciemny (domyślnie systemowy, wybór zapamiętany lokalnie) i menu mobilne. Bez śledzenia i ciasteczek.
+// Vitalio: motyw jasny/ciemny (domyślnie systemowy, wybór zapamiętany lokalnie) i nawigacja mobilna. Bez śledzenia i ciasteczek.
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById("theme-btn");
@@ -26,20 +26,21 @@
   });
   label();
 
-  var menuBtn = document.getElementById("menu-btn");
-  var nav = document.getElementById("main-nav");
-  if (menuBtn && nav) {
-    menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
-    });
+  // Telefon: przy przewijaniu w dół chowamy górny wiersz nagłówka (logo i przyciski), pasek sekcji zostaje; w górę wraca.
+  var header = document.querySelector("header.top");
+  var mobile = window.matchMedia ? window.matchMedia("(max-width: 760px)") : null;
+  var lastY = window.scrollY, hTick = false;
+  function hdr() {
+    hTick = false;
+    var y = window.scrollY, d = y - lastY;
+    var navEl = document.getElementById("main-nav");
+    if (navEl) header.style.setProperty("--row1", navEl.offsetTop + "px");
+    if (!mobile || !mobile.matches || y < 120) header.classList.remove("compact");
+    else if (d > 6) header.classList.add("compact");
+    else if (d < -6) header.classList.remove("compact");
+    lastY = y;
   }
+  if (header) window.addEventListener("scroll", function () { if (!hTick) { hTick = true; requestAnimationFrame(hdr); } }, { passive: true });
 
   // Podświetlenie w menu sekcji, którą użytkownik ogląda: ta, która jest pod paskiem menu.
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.main a[data-sec]"));
@@ -47,14 +48,20 @@
   var ticking = false;
   function spy() {
     ticking = false;
-    var line = 96, cur = null;
+    var line = mobile && mobile.matches ? 112 : 96, cur = null;
     secs.forEach(function (s) { if (s) { var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = s.id; } });
     // Na górze strony (hero) i w sekcjach spoza menu nic nie jest podświetlone.
     links.forEach(function (a) {
       var on = a.getAttribute("data-sec") === cur;
       a.classList.toggle("active", on);
       if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      // Na telefonie aktywna sekcja przewija się do widoku w pasku.
+      if (on && mobile && mobile.matches && a.parentNode.scrollWidth > a.parentNode.clientWidth && a.dataset.sec !== spy.last) {
+        var nav = a.parentNode;
+        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+      }
     });
+    spy.last = cur;
   }
   if (links.length) {
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
@@ -93,23 +100,19 @@
   if (location.hash) jumpTo(location.hash);
   window.addEventListener("hashchange", function () { jumpTo(location.hash); });
 
-  // Pływający „Pobierz” na telefonie: widoczny, gdy przycisk w banerze i centrum pobierania są poza ekranem.
-  // Na podglądach Netlify (adres z „--”) wyżej, żeby nie zasłaniał paska podglądu.
-  var fab = document.querySelector(".fab-dl");
-  var hero = document.querySelector(".hero .cta-row");
-  var dl = document.getElementById(fab ? fab.getAttribute("href").slice(1) : "");
   if (location.hostname.indexOf("--") > 0) root.classList.add("preview");
-  if (fab && hero && dl) {
-    var fabTick = false;
-    var fabUpd = function () {
-      fabTick = false;
-      var h = window.innerHeight, a = hero.getBoundingClientRect(), b = dl.getBoundingClientRect();
-      var show = a.bottom < 0 && !(b.top < h && b.bottom > 0);
-      fab.classList.toggle("show", show);
-    };
-    window.addEventListener("scroll", function () { if (!fabTick) { fabTick = true; requestAnimationFrame(fabUpd); } }, { passive: true });
-    fabUpd();
-  }
+
+  // Galeria: „Pokaż wszystkie” / „Pokaż mniej”.
+  document.querySelectorAll(".g-all").forEach(function (b) {
+    var ul = document.getElementById(b.getAttribute("aria-controls"));
+    var more = b.textContent, less = b.getAttribute("data-less");
+    b.addEventListener("click", function () {
+      var open = ul.classList.toggle("all");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.textContent = open ? less : more;
+      if (!open) ul.scrollLeft = 0;
+    });
+  });
 
   // Ocena w formularzu: „x/5” zależnie od zaznaczonych gwiazdek.
   document.querySelectorAll(".review-form").forEach(function (f) {
