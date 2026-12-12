@@ -889,7 +889,9 @@ def privacy(lang):
 
 
 PRIVACY_DATE = "2026-12-09"  # zmienione: statystyki Umami, zgłoszenia e-mailem z aplikacji; (wcześniej: formularz opinii, pobieranie z GitHub Releases)
-STAMP = LATEST["version"] + "-" + dt.date.today().strftime("%Y%m%d")
+# Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
+# że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
+STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
 
 
 def minify_html(h):

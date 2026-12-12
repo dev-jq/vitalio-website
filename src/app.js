@@ -57,8 +57,11 @@
       if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
       // Na telefonie aktywna sekcja przewija się do widoku w pasku.
       if (on && mobile && mobile.matches && a.parentNode.scrollWidth > a.parentNode.clientWidth && a.dataset.sec !== spy.last) {
-        var nav = a.parentNode;
-        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+        // Pozycja z getBoundingClientRect (niezależnie od offsetParent) i zwykłe scrollLeft: na Androidzie scrollTo z „smooth”
+        // bywa przerywane, gdy strona jeszcze się przewija po geście; płynność daje CSS (scroll-behavior na pasku).
+        var nav = a.parentNode, nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect();
+        var target = nav.scrollLeft + (ar.left - nr.left) - (nav.clientWidth - ar.width) / 2;
+        nav.scrollLeft = Math.max(0, Math.min(target, nav.scrollWidth - nav.clientWidth));
       }
     });
     spy.last = cur;

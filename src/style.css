@@ -49,8 +49,9 @@ nav.main { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 nav.main a, .icon-btn { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 10px; }
 nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .icon-btn { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; min-height: 44px; min-width: 44px; justify-content: center; }
-.lang { font-weight: 600 !important; }
-.lang span[aria-current] { color: var(--ink); }
+/* Przełącznik języka: aktywny czerwony i podkreślony, drugi neutralny (uwaga Janka 12.12.2026). */
+.lang { font-weight: 600 !important; color: var(--muted); text-decoration: none; }
+.lang span[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .hdr-tools { display: flex; align-items: center; gap: 4px; }
 .hdr-dl { display: none; }
 /* Telefon: Minimal Line + ScrollSpy (12.12.2026). Wiersz 1: logo, PL/EN, motyw, „Pobierz”; wiersz 2: przewijane sekcje.
@@ -69,7 +70,7 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
     background: var(--red); color: var(--on-red); font-weight: 600; font-size: 15px; text-decoration: none; }
   .hdr-dl .ico { width: 18px; height: 18px; }
   .hdr-dl:hover, .hdr-dl:active, .hdr-dl:focus-visible { color: var(--on-red); background: var(--red-hover); }
-  nav.main { order: 3; flex: 0 0 calc(100% + 20px); margin: 0 -10px; padding: 0 8px; height: 46px; gap: 0; overflow-x: auto; overscroll-behavior-x: contain;
+  nav.main { order: 3; flex: 0 0 calc(100% + 20px); margin: 0 -10px; padding: 0 8px; height: 46px; gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth;
     scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent);
     mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); }
   nav.main::-webkit-scrollbar { display: none; }
