@@ -107,7 +107,7 @@ T = {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
         "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
         "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
-        "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#faq", "FAQ", "m"), ("#opinie", "Opinie", "m"), ("#wersje", "Wersje"), ("#wesprzyj", "Wesprzyj autora", "m")],
+        "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#instalacja", "Instalacja", "m"), ("#aktualizacja", "Aktualizacja", "m"), ("#faq", "FAQ", "m"), ("#opinie", "Opinie", "m"), ("#wersje", "Wersje"), ("#o-projekcie", "O projekcie", "m"), ("#wesprzyj", "Wesprzyj autora", "m")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
@@ -257,7 +257,7 @@ T = {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
         "title": "Vitalio: offline health record app for Android, no account needed",
         "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
-        "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#faq", "FAQ", "m"), ("#reviews", "Reviews", "m"), ("#versions", "Versions"), ("#support", "Support the author", "m")],
+        "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#install", "Installation", "m"), ("#updating", "Updating", "m"), ("#faq", "FAQ", "m"), ("#reviews", "Reviews", "m"), ("#versions", "Versions"), ("#about", "About", "m"), ("#support", "Support the author", "m")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
@@ -788,7 +788,7 @@ def home(lang):
 <p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
 {install_visual(lang)}
 <div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
-<div><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps(t['update'])}</ol>
+<div id="{'aktualizacja' if lang == 'pl' else 'updating'}"><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps(t['update'])}</ol>
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
 </div></section>""")
 
