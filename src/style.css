@@ -116,6 +116,13 @@ h1 em { font-style: normal; color: var(--red); display: block; }
   .phones { min-height: 0; } .phone { width: 168px; } .phone.side { width: 140px; margin: 0 -26px 12px; }
 }
 @media (max-width: 420px) { .phone { width: 150px; } .phone.side { width: 118px; margin: 0 -30px 10px; } }
+/* Telefon i tablet (jedna kolumna): najpierw tytuł i opis, potem telefony z aplikacją, potem pobieranie z zaletami (Janek 12.12.2026).
+   „Pobierz” jest i tak zawsze w nagłówku. Desktop bez zmian. */
+@media (max-width: 900px) {
+  .hero-text { display: contents; }
+  .hero-intro { order: 1; } .phones { order: 2; } .hero-act { order: 3; }
+  .hero-intro .lead { margin-bottom: 0; }
+}
 
 /* Sekcje */
 section { padding: 64px 0; background: var(--bg); }

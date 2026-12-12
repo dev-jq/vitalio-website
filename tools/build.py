@@ -718,14 +718,14 @@ def home(lang):
     shots = t["shots_alt"]
     perks = "".join(f"<li>{icon(i)}{e(l)}</li>" for i, l in t["perks"])
     out.append(f"""<section class="hero" aria-label="{e(t['cta'].format(v=v))}"><div class="wrap">
-<div>
-<span class="pill">{e(t['pill'])}</span>
+<div class="hero-text">
+<div class="hero-intro"><span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
-<p class="lead">{e(t['lead'])}</p>
-<div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
+<p class="lead">{e(t['lead'])}</p></div>
+<div class="hero-act"><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))} · <a href="#{ids['install']}">{e(t['how_install'])}</a></p>
-<ul class="perks">{perks}</ul>
+<ul class="perks">{perks}</ul></div>
 </div>
 <div class="phones">
 <div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
