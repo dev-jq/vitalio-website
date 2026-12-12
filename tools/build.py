@@ -200,7 +200,7 @@ T = {
             ("Zezwól na instalację", "Android zapyta o zgodę dla przeglądarki lub menedżera plików. Zgoda dotyczy tylko tej aplikacji, możesz ją potem wyłączyć."),
             ("Zainstaluj", "Jeśli Google Play Protect zaproponuje skanowanie, wybierz „Skanuj aplikację”, a potem „Zainstaluj”. Gdyby Play Protect ostrzegł, że aplikacja jest szkodliwa, przerwij instalację i napisz do nas."),
         ],
-        "update_h": "Aktualizacja",
+        "update_h": "Aktualizacja", "upd_whatsnew": "Zobacz, co nowego w wersjach",
         "update": [
             ("Zrób kopię zapasową", "Ustawienia, Dane, Eksport. Dobrze trzymać ją poza telefonem."),
             ("Pobierz nowszą wersję", "Vitalio nie aktualizuje się samo: nowe wersje są zawsze na tej stronie. Z tego powodu musisz samodzielnie pilnować i sprawdzać, czy jest nowsza wersja aplikacji."),
@@ -347,7 +347,7 @@ T = {
             ("Allow the installation", "Android asks for permission for your browser or file manager. It applies only to that app and you can turn it off later."),
             ("Install", "If Google Play Protect suggests a scan, choose “Scan app”, then “Install”. If Play Protect ever warns that the app is harmful, stop the installation and contact us."),
         ],
-        "update_h": "Updating",
+        "update_h": "Updating", "upd_whatsnew": "See what's new in each version",
         "update": [
             ("Make a backup", "Settings, Data, Export. Keep it somewhere off the phone."),
             ("Download the newer version", "Vitalio doesn't update itself: new versions are always on this page. That's why you need to check for a newer version yourself."),
@@ -784,11 +784,15 @@ def home(lang):
 </div></section>""")
 
     steps = lambda xs: "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>" for a, b in xs)
+    # Krok „Pobierz nowszą wersję” z linkiem do listy zmian (Wersje zostają na dole strony, 12.12.2026).
+    steps_upd = "".join(f"<li><div><h3>{e(a)}</h3><p>{e(b)}</p>"
+                        + (f'<p class="step-link"><a href="#{ids["versions"]}">{e(t["upd_whatsnew"])}{icon("chevron-down")}</a></p>' if i == 1 else "")
+                        + "</div></li>" for i, (a, b) in enumerate(t["update"]))
     out.append(f"""<section class="cv" id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
 <p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
 {install_visual(lang)}
 <div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
-<div id="{'aktualizacja' if lang == 'pl' else 'updating'}"><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps(t['update'])}</ol>
+<div id="{'aktualizacja' if lang == 'pl' else 'updating'}"><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps_upd}</ol>
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
 </div></section>""")
 

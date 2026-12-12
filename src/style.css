@@ -409,3 +409,4 @@ section.disc-sec { background: var(--surface); padding: 48px 0; border-bottom: 1
 html:not(.js) .g-all-row { display: none; }
 nav.main a.m-only { display: none; }
 @media (max-width: 760px) { nav.main a.m-only { display: flex; } }
+.step-link { margin: 6px 0 0; } .step-link a { font-weight: 600; } .step-link .ico { width: 1em; height: 1em; margin-left: 4px; vertical-align: -0.15em; }
