@@ -78,3 +78,6 @@ Po wydaniu 1.13.0 (zauważone 12.12.2026):
 - [ ] Odświeżyć zrzuty aplikacji na stronie (hero i galeria): obecne są z wcześniejszych wersji (karta VO₂max w Aktywności, „9 filarów” w menu); zrzuty z testów Roborazzi 1.13.0, warianty 240/360/540 webp.
 - [x] Pasek sekcji, punkt w „Wszystkie funkcje szczegółowo” (Start i personalizacja, PL/EN), 12.12.2026.
 - [ ] Pasek sekcji: zrzut Przeglądu z paskiem w hero/galerii po wydaniu 1.13.0 (zrzuty z CI: 45_pasek_sekcji_*, 10_overview); changelog 1.13.0 przychodzi z wydania.
+
+Zgłoszone 12.12.2026 (czeka na „rób”):
+- [ ] Zdanie Janka: „Twoje dane nie opuszczają telefonu, chyba że sam zrobisz kopię.” (EN: „Your data never leaves your phone, unless you make a backup yourself.”). Propozycja Claude: w sekcji Prywatność jako pierwsze zdanie podtytułu (`p_sub`), przed „Vitalio nie ma serwera ani konta…”; ewentualnie też w karcie „Prywatność od podstaw”. Do decyzji: dane wychodzą też, gdy użytkownik sam udostępni PDF lub kartę wizyty, więc dokładniej: „…chyba że sam zrobisz kopię albo coś udostępnisz.” Zamiast hasła „Wyciek danych? Niemożliwy!” (odrzucone: obietnica bezwzględna, ryzyko zarzutu wprowadzania w błąd).
