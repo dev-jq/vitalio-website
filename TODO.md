@@ -67,3 +67,9 @@ Filmy i prezentacja (rozmowa Janka z Kropką 12.12.2026; kierunek do ustalenia, 
 
 Zlecone 12.12.2026 (do paczki, po „rób”):
 - [ ] FAQ PL/EN: „Dlaczego przypomnienia nie przychodzą?” Kroki dla Xiaomi/Redmi/POCO (Autostart dla Vitalio, oszczędzanie baterii: Bez ograniczeń) i ogólnie dla innych producentów (wyłączenie optymalizacji baterii dla aplikacji); wzmianka o porach przypomnień i ciszy nocnej z 1.13.0.
+
+Nawigacja mobilna „Minimal Line + ScrollSpy” (propozycja Kropki 12.12.2026; do paczki 24.12 po „rób”):
+- [ ] Mobile (≤760 px): bez hamburgera. Wiersz 1: logo (bez zmian), PL/EN, motyw, kompaktowy „Pobierz” (Primary). Wiersz 2: poziomo przewijane linki rzeczywistych sekcji (Wygląd, Funkcje, Prywatność, Konkrety, Pobierz, FAQ, Opinie, Wersje), aktywna podkreślona linią Pulse Red z zaokrąglonymi końcami, animacja 200–250 ms, zanikanie przy krawędzi, aktywny link przewijany do widoku; scrollspy już jest (data-sec), płynne przewijanie z prefers-reduced-motion.
+- [ ] Przyklejony nagłówek: przy przewijaniu w dół chowa się wiersz 1, wiersz linków zostaje (jak dolny pasek w aplikacji), przy przewijaniu w górę wiersz 1 wraca; scroll-margin-top sekcji pod nową wysokość. Wysokość wiersza linków 44–48 px, cele dotyku min. 44 px.
+- [ ] „Pobierz” w nagłówku zastępuje pływający przycisk „Pobierz” na mobile (bez dwóch tych samych przycisków naraz).
+- [ ] Desktop bez zmian. Sprawdzić 320, 360, 390 px, jasny i ciemny motyw, kontrast, nawigację klawiaturą i czytnik ekranu (aria-current na aktywnym linku).
