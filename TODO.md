@@ -59,3 +59,8 @@ Opinia z zewnątrz (przekazana przez Janka 12.12.2026), do paczki 24.12 po „r�
 - [ ] Galeria: zaczyna się od wartości: Przegląd → Wyniki → Pomiary → PDF dla lekarza (+ ew. Wykres parametru, Terminarz); reszta z 18 zrzutów pod „Pokaż wszystkie”. Blokada nie jako pierwszy zrzut.
 - [ ] „Co mówią użytkownicy” → „Od twórcy” (EN „From the creator”) dopóki w reviews.json jest tylko wpis twórcy; automatycznie wraca do „Co mówią użytkownicy”, gdy dojdzie prawdziwa opinia.
 - [ ] FAQ: rozdzielić wprost „Strona: anonimowe statystyki Umami” od „Aplikacja: działa offline, nie ma uprawnienia do internetu, nic nie wysyła” (dziś w jednej odpowiedzi; sprawdzić też sekcję Prywatność i politykę).
+
+Filmy i prezentacja (rozmowa Janka z Kropką 12.12.2026; kierunek do ustalenia, potem „rób”):
+- [ ] Pionowy film 30–45 s na post FB 01.01: nagrania ekranu Janka (3–4 klipy) na danych przykładowych, montaż Claude (ramka telefonu, napisy PL/EN). Claude przygotuje listę ujęć i plik kopii z fikcyjnym profilem.
+- [ ] 2–3 pętle 5–10 s w sekcji Funkcje (dodanie wyniku, raport PDF, przypomnienie): własny hosting (bez YouTube, obietnica „bez zasobów z innych serwisów”), ok. 1–2 MB, ładowanie leniwe, bez dźwięku, prefers-reduced-motion. Transfer zużywa kredyty Netlify. Paczka 24.12 tylko jeśli nagrania będą wcześniej, inaczej styczeń.
+- [ ] Później: przewodnik „krok po kroku” albo deck prezentacji.
