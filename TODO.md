@@ -52,3 +52,10 @@ Zgłoszone 08.12.2026 (czeka na „rób”):
 - Pobrania APK: liczniki pobrań wydań GitHub tego repo (już są, za darmo), raport przez gh api.
 - Po wyborze: konto zakłada Janek, skrypt dodaję do szablonu (PL i EN), zdarzenie kliknięcia „Pobierz”, wzmianka w polityce prywatności / FAQ, publikacja razem z paczką 24.12.
 
+
+Opinia z zewnątrz (przekazana przez Janka 12.12.2026), do paczki 24.12 po „rób” (staging bez kosztu):
+- [ ] Play Protect: zamiast samego „Zainstaluj mimo to” dwa przypadki. „Nieznany deweloper / nie ze Sklepu Play” (to zwykłe ostrzeżenie przy APK): najpierw „Skanuj aplikację”, potem „Zainstaluj”; „Zainstaluj mimo to” tylko jako alternatywa. „Aplikacja szkodliwa”: przerwij instalację i napisz do nas. Dotyczy kroków instalacji (PL/EN), animacji instalacji (m5) i FAQ; spójnie z FAQ o skanowaniu. Po weryfikacji dewelopera w Play Console (w toku) sprawdzić, czy treść okna się zmienia.
+- [ ] Przy „Pobierz” w hero: link „Jak zainstalować?” (kotwica do instalacji) i dopisek „APK z oficjalnych wydań na GitHubie · Android 8+” (zamiast/obok obecnego „Android 8+ · APK · rozmiar · Bezpłatnie”).
+- [ ] Galeria: zaczyna się od wartości: Przegląd → Wyniki → Pomiary → PDF dla lekarza (+ ew. Wykres parametru, Terminarz); reszta z 18 zrzutów pod „Pokaż wszystkie”. Blokada nie jako pierwszy zrzut.
+- [ ] „Co mówią użytkownicy” → „Od twórcy” (EN „From the creator”) dopóki w reviews.json jest tylko wpis twórcy; automatycznie wraca do „Co mówią użytkownicy”, gdy dojdzie prawdziwa opinia.
+- [ ] FAQ: rozdzielić wprost „Strona: anonimowe statystyki Umami” od „Aplikacja: działa offline, nie ma uprawnienia do internetu, nic nie wysyła” (dziś w jednej odpowiedzi; sprawdzić też sekcję Prywatność i politykę).
