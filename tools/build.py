@@ -126,7 +126,7 @@ T = {
         "fdetails": [
             ("Start i personalizacja", ["Kreator pierwszego uruchomienia: profil, moduły, blokada", "Moduły włączane i wyłączane w ustawieniach",
                                         "Kolejność i widoczność sekcji Przeglądu (przeciąganie)", "Motyw jasny, ciemny lub systemowy",
-                                        "Dolny pasek ze skrótami w wolnych miejscach", "7 filarów zdrowia: edukacyjna „instrukcja obsługi człowieka”"]),
+                                        "Dolny pasek ze skrótami w wolnych miejscach", "Pasek sekcji na długich ekranach: jedno stuknięcie do wybranej części Przeglądu, filarów, Stomatologii czy karty wyniku", "7 filarów zdrowia: edukacyjna „instrukcja obsługi człowieka”"]),
             ("Wyniki badań", ["Ok. 120 parametrów w 15 grupach, normy zależne od płci", "Zakres laboratoryjny i cel indywidualny (optimum)",
                               "Własne zakresy z wydruku laboratorium i własne parametry",
                               "Wskaźniki liczone automatycznie: HOMA-IR, TG/HDL, nie-HDL, TyG, AST/ALT, APRI, FIB-4, NLR i inne",
@@ -276,7 +276,7 @@ T = {
         "fdetails": [
             ("Setup and personalisation", ["First-run wizard: profile, modules, lock", "Turn modules on and off in settings",
                                            "Order and visibility of Overview sections (drag and drop)", "Light, dark or system theme",
-                                           "Bottom bar with shortcuts in free spots", "7 health pillars: an educational “human user manual”"]),
+                                           "Bottom bar with shortcuts in free spots", "Section bar on long screens: one tap to the part of the Overview, pillars, Dental care or result details you need", "7 health pillars: an educational “human user manual”"]),
             ("Lab results", ["About 120 parameters in 15 groups, sex-specific ranges", "Lab range and personal target (optimum)",
                              "Custom ranges from your lab printout and custom parameters",
                              "Automatically calculated indices: HOMA-IR, TG/HDL, non-HDL, TyG, AST/ALT, APRI, FIB-4, NLR and more",

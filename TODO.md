@@ -76,4 +76,5 @@ Nawigacja mobilna „Minimal Line + ScrollSpy” (propozycja Kropki 12.12.2026, 
 
 Po wydaniu 1.13.0 (zauważone 12.12.2026):
 - [ ] Odświeżyć zrzuty aplikacji na stronie (hero i galeria): obecne są z wcześniejszych wersji (karta VO₂max w Aktywności, „9 filarów” w menu); zrzuty z testów Roborazzi 1.13.0, warianty 240/360/540 webp.
-- [ ] Pasek sekcji w aplikacji (decyzja Janka 12.12.2026: na premierę w aplikacji i na stronie): w galerii zrzut Przeglądu z paskiem sekcji (najlepiej też 7 filarów), w Funkcjach PL/EN krótki punkt o szybkim przechodzeniu do sekcji długich ekranów; changelog 1.13.0 przychodzi z wydania (publiczne notatki PL/EN w repo aplikacji).
+- [x] Pasek sekcji, punkt w „Wszystkie funkcje szczegółowo” (Start i personalizacja, PL/EN), 12.12.2026.
+- [ ] Pasek sekcji: zrzut Przeglądu z paskiem w hero/galerii po wydaniu 1.13.0 (zrzuty z CI: 45_pasek_sekcji_*, 10_overview); changelog 1.13.0 przychodzi z wydania.
