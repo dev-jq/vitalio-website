@@ -75,9 +75,9 @@ Nawigacja mobilna „Minimal Line + ScrollSpy” (propozycja Kropki 12.12.2026, 
 - [x] Desktop bez zmian. Sprawdzić 320, 360, 390 px, jasny i ciemny motyw, kontrast, nawigację klawiaturą i czytnik ekranu (aria-current na aktywnym linku).
 
 Po wydaniu 1.13.0 (zauważone 12.12.2026):
-- [ ] Odświeżyć zrzuty aplikacji na stronie (hero i galeria): obecne są z wcześniejszych wersji (karta VO₂max w Aktywności, „9 filarów” w menu); zrzuty z testów Roborazzi 1.13.0, warianty 240/360/540 webp.
+- [x] Odświeżyć zrzuty aplikacji na stronie (hero i galeria): obecne są z wcześniejszych wersji (karta VO₂max w Aktywności, „9 filarów” w menu); zrzuty z testów Roborazzi 1.13.0, warianty 240/360/540 webp. Zrobione 13.12.2026 (1.13.0): przeglad, przeglad-ciemny, wyniki, parametr, aktywnosc, raport-pdf, ustawienia z CI 1.13.0; pozostałe zrzuty były już zgodne. Lista funkcji: VO₂max w Wynikach, Kartoteka w kartach, przypomnienia o stałych porach, status wizyt stomatologicznych (PL/EN).
 - [x] Pasek sekcji, punkt w „Wszystkie funkcje szczegółowo” (Start i personalizacja, PL/EN), 12.12.2026.
-- [ ] Pasek sekcji: zrzut Przeglądu z paskiem w hero/galerii po wydaniu 1.13.0 (zrzuty z CI: 45_pasek_sekcji_*, 10_overview); changelog 1.13.0 przychodzi z wydania.
+- [x] Pasek sekcji: zrzut Przeglądu z paskiem w hero/galerii po wydaniu 1.13.0 (zrzuty z CI: 45_pasek_sekcji_*, 10_overview); changelog 1.13.0 przychodzi z wydania. Zrobione 13.12.2026 (1.13.0): przeglad, przeglad-ciemny, wyniki, parametr, aktywnosc, raport-pdf, ustawienia z CI 1.13.0; pozostałe zrzuty były już zgodne. Lista funkcji: VO₂max w Wynikach, Kartoteka w kartach, przypomnienia o stałych porach, status wizyt stomatologicznych (PL/EN).
 
 Zgłoszone 12.12.2026 (czeka na „rób”):
 - [ ] Zdanie Janka (wybór Janka 12.12.2026, ze „świadomie”): „Twoje dane nie opuszczają telefonu, chyba że świadomie zrobisz kopię albo coś udostępnisz.” EN: „Your data never leaves your phone, unless you choose to back it up or share it.” Wyróżnione pogrubieniem (strong) w PL i EN. Miejsce: sekcja Prywatność, pierwsze zdanie podtytułu (`p_sub`), przed „Vitalio nie ma serwera ani konta…”. Zamiast hasła „Wyciek danych? Niemożliwy!” (odrzucone: obietnica bezwzględna, ryzyko zarzutu wprowadzania w błąd).
