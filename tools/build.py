@@ -145,8 +145,7 @@ T = {
                                                           "Treningi: tempo, tętno, cel tygodniowy, podsumowania miesięcy",
                                                           "Płodność: parametry zależne od płci i badania opisowe"]),
             ("Dane i kopie", ["Kopia zapasowa JSON, opcjonalnie zaszyfrowana hasłem", "Automatyczna kopia raz w miesiącu do wybranego folderu",
-                              "Punkty przywracania przed wczytaniem kopii", "Historia importów i eksportów, przypomnienie o kopii",
-                              "Zgodność z kopią z prototypu „Historia zdrowia”"]),
+                              "Punkty przywracania przed wczytaniem kopii", "Historia importów i eksportów, przypomnienie o kopii"]),
         ],
         "features": [
             ("flask-conical", "Wyniki badań", "Historia, wykresy, trendy i normy."),
@@ -295,8 +294,7 @@ T = {
                                                      "Workouts: pace, heart rate, weekly goal, monthly summaries",
                                                      "Fertility: sex-specific parameters and descriptive tests"]),
             ("Data and backups", ["JSON backup, optionally password-encrypted", "Automatic monthly backup to a folder you choose",
-                                  "Restore points before loading a backup", "Import and export history, backup reminder",
-                                  "Compatible with backups from the earlier prototype"]),
+                                  "Restore points before loading a backup", "Import and export history, backup reminder"]),
         ],
         "features": [
             ("flask-conical", "Lab results", "History, charts, trends and ranges."),
