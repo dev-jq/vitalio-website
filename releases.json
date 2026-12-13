@@ -2,6 +2,46 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.13.0",
+      "date": "2026-12-13",
+      "file": "apk/vitalio-1.13.0.apk",
+      "size": 3832550,
+      "sha256": "e6505bfd3c5fa9241bca159e2d80e1addef54aeb75cf0ac006fe9f69b308b22f",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Szybkie przechodzenie po sekcjach, nowa Kartoteka, Stomatologia i 7 filarów",
+          "items": [
+            "Pasek sekcji na długich ekranach (Przegląd, 7 filarów, Stomatologia, karta wyniku): jedno stuknięcie przenosi do wybranej części",
+            "Kartoteka podzielona na czytelne karty, w tym osobna karta Wzrok",
+            "Możesz zaznaczyć, że nie masz znanych alergii",
+            "Stomatologia: wyraźny status wizyty, prostsze ustawianie częstotliwości higienizacji",
+            "7 filarów: zalecenia w kolorowych blokach „Co warto robić” i „Czego unikać”",
+            "VO₂max jako parametr w Wynikach, z historią i wykresem",
+            "Na Nowy Rok i Światowy Dzień Zdrowia podpowiedź, by zaplanować wizyty i badania",
+            "Krótszy i czytelniejszy kreator pierwszego uruchomienia",
+            "Przypomnienia o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych; godziny do ustawienia, w nocy cisza",
+            "Drobne poprawki w raportach PDF i potwierdzenie przed usuwaniem"
+          ]
+        },
+        "en": {
+          "title": "Quick section navigation, a refreshed medical record, dental care and 7 pillars",
+          "items": [
+            "A section bar on long screens (Overview, 7 pillars, Dental care, result details): one tap takes you to the part you need",
+            "The medical record is split into clear cards, including a separate Vision card",
+            "You can mark that you have no known allergies",
+            "Dental care: a clear visit status and a simpler hygiene frequency setting",
+            "7 pillars: advice in colored blocks, what to do and what to avoid",
+            "VO₂max as a parameter in Results, with history and a chart",
+            "On New Year and World Health Day, a gentle prompt to plan visits and tests",
+            "A shorter, clearer first-run setup",
+            "Reminders at fixed times: in the evening for tomorrow's visits, in the morning for today's; times are adjustable, quiet at night",
+            "Small fixes in PDF reports and a confirmation before deleting"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.12.0",
       "date": "2026-12-10",
       "file": "apk/vitalio-1.12.0.apk",
