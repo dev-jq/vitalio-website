@@ -918,8 +918,9 @@ def main():
     (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copy(SRC / "favicon.ico", DIST / "favicon.ico")
     # APK nie trafia na Netlify; stare linki /apk/... przekierowujemy do GitHub Releases.
-    # Krótki link z polecenia w aplikacji (1.13.1): /polec -> strona główna z oznaczeniem źródła dla statystyk (Umami).
-    (DIST / "_redirects").write_text("/polec /?utm_source=aplikacja&utm_medium=polec 301\n"
+    # Krótki link z polecenia w aplikacji (1.13.1): /polec pokazuje stronę główną bez przekierowania (200), żeby komunikatory
+    # zawsze zbudowały podgląd z og:image (Janek 15.12.2026). W statystykach (Umami) polecenia to wejścia na ścieżkę /polec.
+    (DIST / "_redirects").write_text("/polec /index.html 200\n/polec/ /index.html 200\n"
         + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
