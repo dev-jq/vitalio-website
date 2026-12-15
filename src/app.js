@@ -130,4 +130,16 @@
     for (var i = rest.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = rest[i]; rest[i] = rest[k]; rest[k] = t; }
     rest.forEach(function (li) { ul.appendChild(li); });
   });
+  // Filmy: zamiana plakatu na wideo dopiero po stuknięciu (bez wcześniejszego pobierania).
+  document.querySelectorAll(".vplay").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.controls = true;
+      v.setAttribute("playsinline", ""); v.setAttribute("aria-label", b.getAttribute("aria-label"));
+      var img = b.querySelector("img"); if (img) v.poster = img.currentSrc || img.src;
+      v.src = b.getAttribute("data-src");
+      b.parentNode.replaceChild(v, b);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
 })();

@@ -185,6 +185,9 @@ T = {
         ],
         "verify_h": "Sprawdź plik przed instalacją.",
         "verify_t": "Przy każdej wersji podajemy sumę SHA-256 pliku. Wszystkie wersje są podpisane tym samym certyfikatem (SHA-256): ",
+        "v_h": "Zobacz w ruchu", "v_sub": "Krótkie nagrania na danych przykładowych, bez dźwięku. Film wczytuje się dopiero po stuknięciu.", "v_play": "Odtwórz film: ",
+        "videos": [("przeglad", "Przegląd dnia"), ("wynik-wykres", "Nowy wynik i wykres"), ("raport-pdf", "Raport PDF dla lekarza"), ("wizyta", "Wizyta i pytania do lekarza"),
+                   ("karta-ratunkowa", "Karta ratunkowa z kodem QR"), ("pomiary", "Pomiary domowe"), ("leki", "Leki i zapasy")],
         "shot_prefix": "Zrzut ekranu aplikacji Vitalio: ", "g_eyebrow": "Galeria", "g_h": "Zobacz, jak wygląda.", "g_sub": "Zrzuty ekranu z aplikacji na danych przykładowych.",
         "g_all": "Pokaż wszystkie zrzuty ({n})", "g_less": "Pokaż mniej",
         "gallery": [("przeglad", "Przegląd"), ("wyniki", "Wyniki badań"), ("pomiary", "Pomiary domowe"), ("raport-pdf", "Raport PDF dla lekarza"),
@@ -335,6 +338,9 @@ T = {
         ],
         "verify_h": "Check the file before installing.",
         "verify_t": "Every version lists the SHA-256 checksum of its file. All versions are signed with the same certificate (SHA-256): ",
+        "v_h": "See it in motion", "v_sub": "Short recordings with sample data (Polish interface), no sound. A video loads only after you tap it.", "v_play": "Play video: ",
+        "videos": [("przeglad", "Daily overview"), ("wynik-wykres", "New result and chart"), ("raport-pdf", "PDF report for your doctor"), ("wizyta", "Visit and questions for the doctor"),
+                   ("karta-ratunkowa", "Emergency card with QR code"), ("pomiary", "Home readings"), ("leki", "Medicines and supply")],
         "shot_prefix": "Vitalio app screenshot: ", "g_eyebrow": "Gallery", "g_h": "See what it looks like.", "g_sub": "Screenshots from the app with sample data (Polish interface).",
         "g_all": "Show all screenshots ({n})", "g_less": "Show less",
         "gallery": [("przeglad", "Overview"), ("wyniki", "Lab results"), ("pomiary", "Home readings"), ("raport-pdf", "PDF report for your doctor"), ("parametr", "Parameter chart"), ("na-co-patrzymy", "Key parameters: charts"), ("terminy", "Calendar"), ("cisnienie", "Blood pressure and pulse"), ("objawy", "Symptom diary"), ("terminy-lista", "Appointments, dark theme"), ("sprawy", "To-dos"), ("leki", "Medicines and stock"), ("wzrok", "Vision"), ("aktywnosc", "Activity"), ("kopie", "Backups and history"), ("przeglad-ciemny", "Overview, dark theme"), ("ustawienia", "Settings"), ("blokada", "Unlocking access")],
@@ -741,10 +747,16 @@ def home(lang):
 
     # Najpierw to, po co ktoś instaluje Vitalio (uwaga Kropki 12.12.2026); reszta pod „Pokaż wszystkie”.
     gal = "".join(f'<li{" class=\"g-more\"" if i >= GALLERY_FIRST else ""}><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for i, (k, c) in enumerate(t["gallery"]))
+    # Nagrania Kropki (1.13.0): tylko plakat (ok. 15–25 KB, leniwie), film dopiero po stuknięciu (Janek 15.12.2026, oszczędność transferu Netlify).
+    vids = "".join(f'<li><figure class="fig"><div class="phone vphone"><button class="vplay" type="button" data-src="/assets/video/{k}.mp4" aria-label="{e(t["v_play"] + c)}">'
+                   f'<img src="/assets/video/{k}-360.webp" srcset="/assets/video/{k}-360.webp 360w, /assets/video/{k}-540.webp 540w" sizes="220px" alt="" width="540" height="960" loading="lazy" decoding="async">'
+                   f'<span class="vicon" aria-hidden="true"></span></button></div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["videos"])
     out.append(f"""<section class="cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
 <p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
 <ul class="gallery" id="gal" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul>
-<p class="g-all-row"><button class="btn btn-ghost g-all" type="button" aria-controls="gal" aria-expanded="false" data-less="{e(t['g_less'])}">{e(t['g_all'].format(n=len(t["gallery"])))}</button></p></div></section>""")
+<p class="g-all-row"><button class="btn btn-ghost g-all" type="button" aria-controls="gal" aria-expanded="false" data-less="{e(t['g_less'])}">{e(t['g_all'].format(n=len(t["gallery"])))}</button></p>
+<h3 class="v-h">{e(t['v_h'])}</h3><p class="sub">{e(t['v_sub'])}</p>
+<ul class="gallery vids" tabindex="0" aria-label="{e(t['v_h'])}">{vids}</ul></div></section>""")
 
     cards = "".join(f'<article class="card"><span class="ibox">{icon(i)}</span><h3>{e(h)}</h3><p>{e(d)}</p></article>' for i, h, d in t["features"])
     out.append(f"""<section class="alt cv" id="{ids['features']}" aria-labelledby="f-h"><div class="wrap">
@@ -913,6 +925,7 @@ def main():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
     shutil.copytree(SRC / "assets" / "fonts", DIST / "assets" / "fonts")
+    shutil.copytree(SRC / "assets" / "video", DIST / "assets" / "video")
     shutil.copy(ROOT / "LICENSES" / "inter-OFL-1.1.txt", DIST / "assets" / "fonts" / "OFL.txt")
     shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img", ignore=shutil.ignore_patterns("logo-256.png", "logo-dark-256.png"))
     (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")

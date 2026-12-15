@@ -410,3 +410,13 @@ html:not(.js) .g-all-row { display: none; }
 nav.main a.m-only { display: none; }
 @media (max-width: 760px) { nav.main a.m-only { display: flex; } }
 .step-link { margin: 6px 0 0; } .step-link a { font-weight: 600; } .step-link .ico { width: 1em; height: 1em; margin-left: 4px; vertical-align: -0.15em; }
+
+/* Filmy (15.12.2026): plakat z przyciskiem odtwarzania, film wczytywany dopiero po stuknięciu. */
+.v-h { margin: 34px 0 6px; font-size: 22px; }
+.vphone .vplay { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 23px; overflow: hidden; }
+.vphone img, .vphone video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 960; object-fit: cover; border-radius: 23px; background: var(--bg); }
+.vicon { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(177,46,72,.92); box-shadow: 0 8px 24px rgba(21,28,44,.35); transition: transform .15s; }
+.vicon::after { content: ""; position: absolute; left: 25px; top: 19px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.vplay:hover .vicon, .vplay:focus-visible .vicon { transform: scale(1.08); }
+.vplay:focus-visible { outline: 3px solid var(--accent, #B12E48); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .vicon { transition: none; } }
