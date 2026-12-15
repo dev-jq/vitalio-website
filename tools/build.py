@@ -163,6 +163,7 @@ T = {
             ("book-open", "Filary zdrowia", "Holistyczne podejście do profilaktyki."),
         ],
         "p_eyebrow": "Bezpieczeństwo na pierwszym miejscu", "p_h": "Twoje dane należą do Ciebie.",
+        "p_lead": "Twoje dane nie opuszczają telefonu, chyba że świadomie zrobisz kopię albo coś udostępnisz.",
         "p_sub": "Vitalio nie ma serwera ani konta. Nie ma też uprawnienia do internetu, więc nie może niczego wysłać.",
         "privacy": [
             ("wifi-off", "Działa bez internetu", "Aplikacja nie ma uprawnienia do sieci: korzystasz z niej niezależnie od połączenia."),
@@ -196,7 +197,7 @@ T = {
         "install": [
             ("Pobierz plik APK", "Stuknij „Pobierz APK” na telefonie z Androidem 8.0 lub nowszym."),
             ("Otwórz pobrany plik", "Z powiadomienia o pobraniu albo z folderu Pobrane."),
-            ("Zezwól na instalację", "Android zapyta o zgodę dla przeglądarki lub menedżera plików. Zgoda dotyczy tylko tej aplikacji, możesz ją potem wyłączyć."),
+            ("Zezwól na instalację z nieznanych źródeł", "(tzn. spoza sklepu Google Play). Android zapyta o zgodę dla przeglądarki lub menedżera plików; na starszych Xiaomi przełącznik nazywa się „Nieznane źródła”. Zgoda dotyczy tylko tej aplikacji, możesz ją potem wyłączyć."),
             ("Zainstaluj", "Jeśli Google Play Protect zaproponuje skanowanie, wybierz „Skanuj aplikację”, a potem „Zainstaluj”. Gdyby Play Protect ostrzegł, że aplikacja jest szkodliwa, przerwij instalację i napisz do nas."),
         ],
         "update_h": "Aktualizacja", "upd_whatsnew": "Zobacz, co nowego w wersjach",
@@ -221,7 +222,7 @@ T = {
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu. Zakryj na zdjęciu dane osobowe, a gotowy wynik wklejasz do Vitalio."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia, Dane, Eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia, O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
-            ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia, Dane, Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu, Aplikacje, Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii."]),
+            ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia, Dane, Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu, Aplikacje, Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
             ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje informacje i pomaga przygotować się do wizyty. Nie jest wyrobem medycznym i nie zastępuje porady lekarza."]),
         ],
@@ -312,6 +313,7 @@ T = {
             ("book-open", "Health pillars", "A holistic approach to prevention."),
         ],
         "p_eyebrow": "Privacy first", "p_h": "Your data belongs to you.",
+        "p_lead": "Your data never leaves your phone, unless you choose to back it up or share it.",
         "p_sub": "Vitalio has no server and no account. It doesn't even have the internet permission, so it can't send anything.",
         "privacy": [
             ("wifi-off", "Works offline", "The app has no network permission: use it regardless of your connection."),
@@ -342,7 +344,7 @@ T = {
         "install": [
             ("Download the APK", "Tap “Download APK” on a phone with Android 8.0 or newer."),
             ("Open the downloaded file", "From the download notification or your Downloads folder."),
-            ("Allow the installation", "Android asks for permission for your browser or file manager. It applies only to that app and you can turn it off later."),
+            ("Allow installs from unknown sources", "(that is, from outside the Google Play Store). Android asks for permission for your browser or file manager; on older Xiaomi phones the switch is called “Unknown sources”. It applies only to that app and you can turn it off later."),
             ("Install", "If Google Play Protect suggests a scan, choose “Scan app”, then “Install”. If Play Protect ever warns that the app is harmful, stop the installation and contact us."),
         ],
         "update_h": "Updating", "upd_whatsnew": "See what's new in each version",
@@ -367,7 +369,7 @@ T = {
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply. Cover personal details in the photo; you paste the result into Vitalio."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings, Data, Export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings, About. Install them over the current version without losing data."]),
-            ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings, Data, Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings, Apps, Vitalio). On other phones turn off battery optimisation for Vitalio."]),
+            ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings, Data, Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings, Apps, Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
             ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises information and helps you prepare for appointments. It is not a medical device and does not replace medical advice."]),
         ],
@@ -426,8 +428,10 @@ ANALYTICS_FAQ = ("Czy ta strona mnie śledzi?", "Does this website track me?")
 
 
 def faq_items(t):
-    """FAQ; pytanie o statystyki tylko wtedy, gdy statystyki są włączone (UMAMI_ID)."""
-    return [(q, a) for q, a in t["faq"] if UMAMI_ID or q not in ANALYTICS_FAQ]
+    """FAQ; pytanie o statystyki tylko wtedy, gdy statystyki są włączone (UMAMI_ID), i zawsze na końcu (Janek 12.12.2026):
+    pytania o aplikację mają pierwszeństwo. Ta sama kolejność w treści strony i w danych FAQPage."""
+    items = [(q, a) for q, a in t["faq"] if UMAMI_ID or q not in ANALYTICS_FAQ]
+    return [x for x in items if x[0] not in ANALYTICS_FAQ] + [x for x in items if x[0] in ANALYTICS_FAQ]
 
 
 def umami_tag() -> str:
@@ -541,7 +545,7 @@ MOCKS = {
         "h": "Tak wygląda instalacja krok po kroku", "note": "Napisy i wygląd okien mogą się nieco różnić w zależności od producenta telefonu (np. Samsung, Xiaomi) i wersji Androida.",
         "steps": [
             ("Pobrany plik", "Stuknij powiadomienie o pobraniu i wybierz „Otwórz”."),
-            ("Zgoda na źródło", "Android pyta o zgodę dla przeglądarki. Stuknij „Ustawienia”."),
+            ("Zgoda na źródło", "Instalacja spoza sklepu Google Play: Android pyta o zgodę dla przeglądarki. Stuknij „Ustawienia”."),
             ("Zezwól i wróć", "Włącz „Zezwalaj z tego źródła” i wróć strzałką."),
             ("Zainstaluj", "Potwierdź „Zainstaluj”. Gotowe."),
             ("Play Protect", "Jeśli zaproponuje skanowanie: „Skanuj aplikację”, potem „Zainstaluj”. Ostrzeżenie o szkodliwej aplikacji: przerwij."),
@@ -557,7 +561,7 @@ MOCKS = {
         "h": "What installation looks like, step by step", "note": "Wording and look of the dialogs may differ slightly depending on your phone maker (e.g. Samsung, Xiaomi) and Android version.",
         "steps": [
             ("Downloaded file", "Tap the download notification and choose “Open”."),
-            ("Allow the source", "Android asks permission for your browser. Tap “Settings”."),
+            ("Allow the source", "Installing from outside the Google Play Store: Android asks permission for your browser. Tap “Settings”."),
             ("Allow and go back", "Turn on “Allow from this source” and go back."),
             ("Install", "Confirm “Install”. Done."),
             ("Play Protect", "If it suggests a scan: “Scan app”, then “Install”. A warning about a harmful app: stop."),
@@ -611,7 +615,9 @@ def review_cards(lang):
         cards.append(f'<li class="review"{" data-creator" if r.get("creator") else ""}><p class="rstars" role="img" aria-label="{e(t["r_stars"].format(n=n))}">{stars}</p>'
                      f'<blockquote><p>{e(text)}</p></blockquote>'
                      f'<p class="rmeta">{who}{badge}<time datetime="{r["date"]}">{d}</time></p></li>')
-    return f'<ul class="reviews">{"".join(cards)}</ul><p class="meta">{e(t["r_genuine"])}</p>'
+    # Dopisek o prawdziwych opiniach dopiero przy pierwszej opinii użytkownika; przy samej wypowiedzi twórcy bez niego (Janek 12.12.2026).
+    note = f'<p class="meta">{e(t["r_genuine"])}</p>' if any(not r.get("creator") for r in items) else ""
+    return f'<ul class="reviews">{"".join(cards)}</ul>{note}'
 
 
 def history_list(hist, t, show=5):
@@ -750,7 +756,7 @@ def home(lang):
 
     pitems = "".join(f'<li><span class="ibox">{icon(i)}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, h, d in t["privacy"])
     out.append(f"""<section class="dark" id="{ids['privacy']}" aria-labelledby="p-h"><div class="wrap">
-<p class="eyebrow">{e(t['p_eyebrow'])}</p><h2 id="p-h">{e(t['p_h'])}</h2><p class="sub">{e(t['p_sub'])}</p>
+<p class="eyebrow">{e(t['p_eyebrow'])}</p><h2 id="p-h">{e(t['p_h'])}</h2><p class="sub"><strong>{e(t['p_lead'])}</strong> {e(t['p_sub'])}</p>
 <ul class="plist">{pitems}</ul>
 </div></section>""")
     sitems = "".join(f'<li><span class="ibox">{icon(i)}</span><div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i, h, d in t["security"])
@@ -912,7 +918,9 @@ def main():
     (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copy(SRC / "favicon.ico", DIST / "favicon.ico")
     # APK nie trafia na Netlify; stare linki /apk/... przekierowujemy do GitHub Releases.
-    (DIST / "_redirects").write_text("".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
+    # Krótki link z polecenia w aplikacji (1.13.1): /polec -> strona główna z oznaczeniem źródła dla statystyk (Umami).
+    (DIST / "_redirects").write_text("/polec /?utm_source=aplikacja&utm_medium=polec 301\n"
+        + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
     pages["dziekujemy/index.html"] = thank_you("pl")
