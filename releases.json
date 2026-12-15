@@ -2,6 +2,42 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.13.1",
+      "date": "2026-12-15",
+      "file": "apk/vitalio-1.13.1.apk",
+      "size": 3848934,
+      "sha256": "bd13be809116a5b03d65d0d4de5bdc07f70d787ae1f59dee336212cc139eaaf8",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Przypomnienia od pierwszego dnia i więcej porządku w wynikach",
+          "items": [
+            "Kreator od razu proponuje włączenie przypomnień o wizytach i zapasach leków",
+            "Gdy po tygodniu nic nie dodasz, Vitalio raz przypomni o pierwszym kroku",
+            "Grupy wyników ułożone od najczęstszych badań; kolejność ustawisz po swojemu",
+            "Szybkie „Dodaj kolejny wynik” na karcie parametru",
+            "Na Przeglądzie podpowiedź, jak zabezpieczyć dostęp odciskiem palca lub kodem telefonu",
+            "Etykiety terminów dostosujesz prosto z formularza wizyty",
+            "Formularze nie zamykają się już przez przypadkowe stuknięcie obok",
+            "Podpowiedź dla telefonów, które oszczędzając baterię wstrzymują powiadomienia"
+          ]
+        },
+        "en": {
+          "title": "Reminders from day one and tidier results",
+          "items": [
+            "The setup now offers to turn on reminders for visits and running-low medicines",
+            "If you add nothing in the first week, Vitalio reminds you once about the first step",
+            "Result groups are ordered from the most common tests, and you can set your own order",
+            "A quick \"Add another result\" on the parameter card",
+            "A tip on the Overview to protect access with your fingerprint or phone code",
+            "Adjust appointment labels right from the visit form",
+            "Forms no longer close after an accidental tap outside",
+            "A tip for phones that hold back notifications to save battery"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.13.0",
       "date": "2026-12-13",
       "file": "apk/vitalio-1.13.0.apk",
