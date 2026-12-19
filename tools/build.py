@@ -111,8 +111,8 @@ T = {
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
-        "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "APK z oficjalnych wydań na GitHubie · Android {a}+ · {s} · Bezpłatnie", "how_install": "Jak zainstalować?",
-        "perks": [("shield-check", "Prywatność"), ("wifi-off", "Offline"), ("user-round", "Bez konta")],
+        "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK {s} · Bezpłatnie", "cta_src": "Oficjalne wydanie z GitHuba", "how_install": "Jak zainstalować?",
+        "perks": [("wifi-off", "Bez internetu"), ("user-round", "Bez konta"), ("cloud-off", "Bez chmury")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
         "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Najnowsza wersja, gotowa do instalacji. Bezpłatnie i bez zakładania konta.", "vh_eyebrow": "Wersje", "vh_sub": "Każda wersja z listą zmian i plikiem do pobrania.",
         "latest": "Najnowsza", "apk_release": "APK · Release", "dl_apk": "Pobierz APK", "whats_new": "Co nowego w tej wersji?",
@@ -177,7 +177,7 @@ T = {
         "s_sub": "Opisujemy tylko to, co faktycznie jest w opublikowanej wersji aplikacji.",
         "security": [
             ("wifi-off", "Brak uprawnienia do internetu", "Widać to na liście uprawnień przed instalacją. Aplikacja technicznie nie może niczego wysłać."),
-            ("fingerprint", "Silna blokada dostępu", "Odcisk palca, twarz albo PIN, wzór lub hasło telefonu. Bez blokady ekranu w telefonie Vitalio się nie otworzy."),
+            ("fingerprint", "Silna blokada dostępu", "Odcisk palca, twarz albo PIN, wzór lub hasło telefonu. Gdy włączysz ochronę dostępu w Vitalio, telefon musi mieć ustawioną blokadę ekranu."),
             ("file-lock", "Szyfrowane kopie zapasowe", "Opcjonalnie hasłem: AES-256-GCM, klucz z hasła przez PBKDF2 (600 000 iteracji)."),
             ("archive-restore", "Punkty przywracania", "Przed wczytaniem kopii aplikacja zapisuje bieżący stan i pozwala do niego wrócić."),
             ("bell-off", "Dyskretne powiadomienia", "Na zablokowanym ekranie widać tylko „Masz przypomnienie”, bez treści."),
@@ -264,8 +264,8 @@ T = {
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
-        "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "APK from official GitHub releases · Android {a}+ · {s} · Free",
-        "perks": [("shield-check", "Privacy"), ("wifi-off", "Offline"), ("user-round", "No account")],
+        "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "Android {a}+ · APK {s} · Free", "cta_src": "Official release on GitHub",
+        "perks": [("wifi-off", "No internet required"), ("user-round", "No account"), ("cloud-off", "No cloud")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
         "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "The latest version, ready to install. Free, no account needed.", "vh_eyebrow": "Versions", "vh_sub": "Every version with its changes and its file.",
         "latest": "Latest", "apk_release": "APK · Release", "dl_apk": "Download APK", "whats_new": "What's new in this version?",
@@ -330,7 +330,7 @@ T = {
         "s_sub": "We only describe what is actually in the published version of the app.",
         "security": [
             ("wifi-off", "No internet permission", "Visible in the permission list before you install. The app technically can't send anything."),
-            ("fingerprint", "Strong access lock", "Fingerprint, face, or your phone PIN, pattern or password. Without a screen lock on the phone Vitalio won't open."),
+            ("fingerprint", "Strong access lock", "Fingerprint, face, or your phone PIN, pattern or password. When you turn on access protection in Vitalio, your phone needs a screen lock."),
             ("file-lock", "Encrypted backups", "Optionally with a password: AES-256-GCM, key derived with PBKDF2 (600,000 iterations)."),
             ("archive-restore", "Restore points", "Before loading a backup the app saves the current state so you can go back."),
             ("bell-off", "Discreet notifications", "The lock screen shows only “You have a reminder”, without details."),
@@ -449,7 +449,7 @@ def umami_tag() -> str:
 
 def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
     """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
-    og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}"
+    og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}?v=2"  # v=2 (19.12.2026): nowy zrzut, komunikatory odświeżą podgląd
     og_alt = "Vitalio: Twoje zdrowie. Twoje dane." if lang == "pl" else "Vitalio: Your health. Your data."
     lcp = ('<link rel="preload" as="image" href="/assets/img/shots/przeglad-360.webp" '
            'imagesrcset="/assets/img/shots/przeglad-240.webp 240w, /assets/img/shots/przeglad-360.webp 360w, /assets/img/shots/przeglad.webp 540w" imagesizes="(max-width: 900px) 168px, 230px" fetchpriority="high">') if preload_lcp else ""
@@ -732,10 +732,10 @@ def home(lang):
 <div class="hero-intro"><span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p></div>
-<div class="hero-act"><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
+<div class="hero-act"><ul class="perks">{perks}</ul><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
-<p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))} · <a href="#{ids['install']}">{e(t['how_install'])}</a></p>
-<ul class="perks">{perks}</ul></div>
+<p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
+<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}">{e(t['how_install'])}</a></p></div>
 </div>
 <div class="phones">
 <div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
@@ -743,7 +743,7 @@ def home(lang):
 <div class="phone side right">{shot_img('aktywnosc', shots['aktywnosc'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
 </div>
 </div></section>
-<section class="disc-sec" aria-label="{e(t['a_eyebrow'])}"><div class="wrap"><p class="disclaimer" role="note">{icon('triangle-alert')}<span>{e(t['about'][-1])}</span></p></div></section>""")
+<section class="disc-sec" aria-label="{e(t['a_eyebrow'])}"><div class="wrap"><p class="disclaimer" role="note">{icon('info')}<span>{e(t['about'][-1])}</span></p></div></section>""")
 
     # Najpierw to, po co ktoś instaluje Vitalio (uwaga Kropki 12.12.2026); reszta pod „Pokaż wszystkie”.
     gal = "".join(f'<li{" class=\"g-more\"" if i >= GALLERY_FIRST else ""}><figure class="fig"><div class="phone">{shot_img(k, t['shot_prefix'] + c.lower(), '220px', lazy=True)}</div><figcaption>{e(c)}</figcaption></figure></li>' for i, (k, c) in enumerate(t["gallery"]))
@@ -852,7 +852,7 @@ PRIVACY = {
     "pl": [
         ("Aplikacja Vitalio", [
             "Aplikacja <strong>nie zbiera i nie wysyła żadnych danych</strong>. Nie ma uprawnienia do internetu, konta ani analityki.",
-            "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona.",
+            "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona. „Bez chmury” znaczy, że Vitalio nie ma własnego serwera ani synchronizacji: kopię zapasową albo eksport robisz sam, w wybrane przez siebie miejsce.",
             "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
             "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
             "„Zgłoś problem lub pomysł” otwiera Twoją pocztę z gotową wiadomością: rodzaj zgłoszenia, Twój opis i, jeśli zostawisz zaznaczone, informacje techniczne (wersja aplikacji i Androida, model telefonu, motyw, język). Nic nie jest wysyłane bez Twojego kliknięcia „Wyślij” w poczcie, a aplikacja nie dołącza danych o zdrowiu.",
@@ -872,7 +872,7 @@ PRIVACY = {
     "en": [
         ("The Vitalio app", [
             "The app <strong>does not collect or send any data</strong>. It has no internet permission, no account and no analytics.",
-            "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled.",
+            "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled. “No cloud” means Vitalio has no server or sync of its own: you make backups or exports yourself, to a place you choose.",
             "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
             "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
             "“Report a problem or idea” opens your e-mail app with a ready message: the type of report, your description and, if you leave it ticked, technical details (app and Android version, phone model, theme, language). Nothing is sent until you tap “Send” in your e-mail app, and the app never attaches health data.",

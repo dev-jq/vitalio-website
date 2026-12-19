@@ -13,12 +13,14 @@
   --surface: #FFFFFF; --ink: #151C2C; --line: #E4E7EE; --green: #1E7A4E; --green-bg: #DDF2E6;
   --on-red: #FFFFFF; --icon-bg: var(--rose); --icon: var(--red); --shadow: 0 1px 2px rgba(21,28,44,.04), 0 8px 24px rgba(21,28,44,.06);
   --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --wrap: 1120px;
+  --info-bg: #ECEEF3; /* neutralny blok informacyjny (disclaimer) */
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --red: #FF7D8F; --red-hover: #FF97A6; --rose: #3A2230; --bg: #10151F; --surface: #1A2131; --chip: #2E3850; --ink: #F5F6FA; --muted: #A3ACBD;
   --line: #2A3346; --green: #7ED3A4; --green-bg: #1C3A2B; --on-red: #1A0D12; --icon-bg: #2E2030; --icon: #FF7D8F;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  --info-bg: #1E2636;
   color-scheme: dark;
 }
 
@@ -101,7 +103,10 @@ h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03
 h1 em { font-style: normal; color: var(--red); display: block; }
 .lead { color: var(--muted); font-size: clamp(17px, 2vw, 20px); margin: 0 0 28px; max-width: 34em; }
 .meta { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
-.perks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+.meta-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; } .meta-src .ico { width: 16px; height: 16px; }
+@media (max-width: 900px) { .meta-src { justify-content: center; } }
+/* Zalety nad przyciskami (korekty przed premierą 19.12.2026): tekst czytelny, medium, ikony w kolorze marki, bez kafelków. */
+.perks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 20px; padding: 0; list-style: none; color: var(--ink); font-weight: 500; font-size: 16px; }
 .perks li { display: flex; align-items: center; gap: 6px; } .perks .ico { color: var(--red); }
 .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 460px; }
 .phones::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--rose) 0%, transparent 70%); top: 6%; }
@@ -115,6 +120,7 @@ h1 em { font-style: normal; color: var(--red); display: block; }
   .lead { margin-left: auto; margin-right: auto; } .perks { justify-content: center; }
   .phones { min-height: 0; } .phone { width: 168px; } .phone.side { width: 140px; margin: 0 -26px 12px; }
 }
+@media (max-width: 420px) { .perks { gap: 6px 14px; font-size: 15px; margin-bottom: 16px; } .perks .ico { width: 18px; height: 18px; } }
 @media (max-width: 420px) { .phone { width: 150px; } .phone.side { width: 118px; margin: 0 -30px 10px; } }
 /* Telefon i tablet (jedna kolumna): najpierw tytuł i opis, potem telefony z aplikacją, potem pobieranie z zaletami (Janek 12.12.2026).
    „Pobierz” jest i tak zawsze w nagłówku. Desktop bez zmian. */
@@ -233,7 +239,8 @@ footer small { display: block; max-width: 640px; margin: 14px auto 0; font-size:
 
 /* Zastrzeżenie medyczne: wyraźna ramka */
 .disclaimer { display: flex; gap: 12px; align-items: center; justify-content: center; text-align: center; width: fit-content; max-width: 100%; margin: 0 auto; padding: 16px 18px; border-radius: var(--r-md);
-  background: var(--rose); border: 1px solid var(--red); color: var(--red); font-size: 16px; line-height: 1.5; }
+  background: var(--info-bg); border: 1px solid var(--line); color: var(--ink); font-size: 16px; line-height: 1.5; }
+.disclaimer .ico { color: var(--muted); }
 .disclaimer .ico { width: 24px; height: 24px; margin-top: 1px; }
 .disclaimer strong { font-weight: 700; }
 
