@@ -856,7 +856,7 @@ PRIVACY = {
         ]),
         ("Aplikacja Vitalio", [
             "<strong>Dane zdrowotne nie są przekazywane wydawcy.</strong> Aplikacja nie ma uprawnienia do internetu, konta, analityki ani zewnętrznych bibliotek przesyłających dane, więc nie wysyła niczego sama.",
-            "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona. „Bez chmury” znaczy, że Vitalio nie ma własnego serwera ani synchronizacji: kopię zapasową albo eksport robisz sam, w wybrane przez siebie miejsce.",
+            "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze i przenoszenie danych przy konfiguracji nowego telefonu są wyłączone (od wersji 1.13.2). „Bez chmury” znaczy, że Vitalio nie ma własnego serwera ani synchronizacji: kopię zapasową albo eksport robisz sam, w wybrane przez siebie miejsce.",
             "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
             "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
             "„Zgłoś problem lub pomysł” otwiera Twoją pocztę z gotową wiadomością: rodzaj zgłoszenia, Twój opis i, jeśli zostawisz zaznaczone, informacje techniczne (wersja aplikacji i Androida, model telefonu, motyw, język). Nic nie jest wysyłane bez Twojego kliknięcia „Wyślij” w poczcie, a aplikacja nie dołącza danych o zdrowiu.",
@@ -885,7 +885,7 @@ PRIVACY = {
         ]),
         ("The Vitalio app", [
             "<strong>Health data is not passed to the publisher.</strong> The app has no internet permission, no account, no analytics and no third-party libraries that send data, so it never sends anything on its own.",
-            "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled. “No cloud” means Vitalio has no server or sync of its own: you make backups or exports yourself, to a place you choose.",
+            "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup and data transfer when setting up a new phone are disabled (since version 1.13.2). “No cloud” means Vitalio has no server or sync of its own: you make backups or exports yourself, to a place you choose.",
             "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
             "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
             "“Report a problem or idea” opens your e-mail app with a ready message: the type of report, your description and, if you leave it ticked, technical details (app and Android version, phone model, theme, language). Nothing is sent until you tap “Send” in your e-mail app, and the app never attaches health data.",
