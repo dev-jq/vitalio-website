@@ -850,8 +850,12 @@ def home(lang):
 
 PRIVACY = {
     "pl": [
+        ("Kto odpowiada i kontakt", [
+            "Vitalio jest bezpłatnym projektem niezarobkowym tworzonym przez dev-jq. Kontakt w sprawach prywatności, błędów i pytań: <a href='mailto:vitalio.unguarded078@passinbox.com'>vitalio.unguarded078@passinbox.com</a>.",
+            "Prosimy nie wysyłać w zgłoszeniach prawdziwych wyników badań ani pełnych kopii zapasowych. Wiadomości przechowujemy tylko tak długo, jak to potrzebne do odpowiedzi lub naprawy błędu.",
+        ]),
         ("Aplikacja Vitalio", [
-            "Aplikacja <strong>nie zbiera i nie wysyła żadnych danych</strong>. Nie ma uprawnienia do internetu, konta ani analityki.",
+            "<strong>Dane zdrowotne nie są przekazywane wydawcy.</strong> Aplikacja nie ma uprawnienia do internetu, konta, analityki ani zewnętrznych bibliotek przesyłających dane, więc nie wysyła niczego sama.",
             "Wszystko, co wpiszesz (wyniki, wizyty, leki i inne), jest zapisane wyłącznie w pamięci Twojego telefonu. Automatyczna kopia Androida w chmurze jest wyłączona. „Bez chmury” znaczy, że Vitalio nie ma własnego serwera ani synchronizacji: kopię zapasową albo eksport robisz sam, w wybrane przez siebie miejsce.",
             "Dane opuszczają telefon tylko z Twojej decyzji: gdy zapiszesz kopię zapasową we wskazanym miejscu, udostępnisz plik (np. PDF) albo sam wyślesz zdjęcie wydruku do wybranego czatu AI. W tym ostatnim przypadku obowiązują zasady tego serwisu.",
             "Kopię zapasową możesz zaszyfrować hasłem (AES-256). Hasła nie da się odzyskać.",
@@ -867,11 +871,20 @@ PRIVACY = {
             "Pliki APK pobierasz z wydań GitHub (GitHub, Inc.) publicznego repozytorium tej strony, oficjalnego miejsca plików aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
             "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych.",
         ]),
+        ("Podstawy i Twoje prawa", [
+            "Dane z aplikacji przechowujesz i przetwarzasz wyłącznie Ty, na swoim telefonie; wydawca nie ma do nich dostępu.",
+            "Dane związane ze stroną (dzienniki serwera, anonimowe statystyki) przetwarzamy na podstawie prawnie uzasadnionego interesu: działanie, bezpieczeństwo i rozwój strony (art. 6 ust. 1 lit. f RODO). Opinię publikujemy na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać. Wiadomości e-mail: w celu odpowiedzi (art. 6 ust. 1 lit. f RODO).",
+            "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu, a także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).",
+        ]),
         ("Zmiany", ["Ewentualne zmiany tej polityki opublikujemy na tej stronie z nową datą."]),
     ],
     "en": [
+        ("Who is responsible and contact", [
+            "Vitalio is a free, non-profit project made by dev-jq. Contact for privacy, bugs and questions: <a href='mailto:vitalio.unguarded078@passinbox.com'>vitalio.unguarded078@passinbox.com</a>.",
+            "Please don't send real test results or full backups in reports. We keep messages only as long as needed to reply or fix the issue.",
+        ]),
         ("The Vitalio app", [
-            "The app <strong>does not collect or send any data</strong>. It has no internet permission, no account and no analytics.",
+            "<strong>Health data is not passed to the publisher.</strong> The app has no internet permission, no account, no analytics and no third-party libraries that send data, so it never sends anything on its own.",
             "Everything you enter (results, appointments, medicines and more) is stored only on your phone. Android cloud backup is disabled. “No cloud” means Vitalio has no server or sync of its own: you make backups or exports yourself, to a place you choose.",
             "Data leaves your phone only when you decide: when you save a backup to a location you choose, share a file (e.g. a PDF) or send a photo of a printout to an AI chat yourself. In the latter case that service's terms apply.",
             "You can encrypt a backup with a password (AES-256). The password cannot be recovered.",
@@ -886,6 +899,11 @@ PRIVACY = {
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
             "APK files are downloaded from GitHub releases (GitHub, Inc.) of this site's public repository, the official location of the app files. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
             "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it.",
+        ]),
+        ("Legal basis and your rights", [
+            "App data is stored and processed only by you, on your phone; the publisher has no access to it.",
+            "Website data (server logs, anonymous statistics) is processed on the basis of legitimate interest: running, securing and improving the site (Art. 6(1)(f) GDPR). Reviews are published on the basis of your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. E-mails: to reply (Art. 6(1)(f) GDPR).",
+            "You have the right to access, rectify, erase and restrict processing of your data and to object, and the right to lodge a complaint with the Polish supervisory authority, the President of the Personal Data Protection Office (uodo.gov.pl).",
         ]),
         ("Changes", ["Any changes to this policy will be published on this page with a new date."]),
     ],
@@ -908,7 +926,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-09"  # zmienione: statystyki Umami, zgłoszenia e-mailem z aplikacji; (wcześniej: formularz opinii, pobieranie z GitHub Releases)
+PRIVACY_DATE = "2026-12-19"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
