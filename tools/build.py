@@ -451,7 +451,7 @@ def umami_tag() -> str:
 
 def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
     """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
-    og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}?v=2"  # v=2 (19.12.2026): nowy zrzut, komunikatory odświeżą podgląd
+    og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}?v=3"  # v=3 (20.12.2026, zrzut 1.13.2); v=2 (19.12.2026): nowy zrzut, komunikatory odświeżą podgląd
     og_alt = "Vitalio: Twoje zdrowie. Twoje dane." if lang == "pl" else "Vitalio: Your health. Your data."
     lcp = ('<link rel="preload" as="image" href="/assets/img/shots/przeglad-360.webp" '
            'imagesrcset="/assets/img/shots/przeglad-240.webp 240w, /assets/img/shots/przeglad-360.webp 360w, /assets/img/shots/przeglad.webp 540w" imagesizes="(max-width: 900px) 168px, 230px" fetchpriority="high">') if preload_lcp else ""
