@@ -2,6 +2,38 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.13.2",
+      "date": "2026-12-20",
+      "file": "apk/vitalio-1.13.2.apk",
+      "size": 3849538,
+      "sha256": "5aee5a0d36568d8a596b775636c66c4b7f57ecc5f4ccc2fc84e481293f965ed8",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Szlify przed premierą",
+          "items": [
+            "Sam ustawisz, kiedy przypominać o kończących się lekach i suplementach",
+            "Raz w tygodniu życzliwe przypomnienie o ruchu, gdy brakuje jeszcze treningu",
+            "Wygodniejsza karta wyniku: szybkie dodawanie pod wykresem i opis wskaźników wyliczanych na górze",
+            "Karta ratunkowa z tytułem w dwóch językach i jaśniejszą informacją o widoczności danych",
+            "Dane nie są przenoszone automatycznie przy konfiguracji nowego telefonu; przeniesiesz je kopią zapasową",
+            "Prostsze teksty i dokładne wskazówki, gdzie szukać ustawień"
+          ]
+        },
+        "en": {
+          "title": "Final polish before launch",
+          "items": [
+            "Choose when to be reminded about running-low medicines and supplements",
+            "A friendly weekly reminder to move when no workout has been logged yet",
+            "A handier result card: quick add under the chart and the description of calculated indicators at the top",
+            "Emergency card with a bilingual title and clearer information about who can see the data",
+            "Data is no longer transferred automatically when setting up a new phone; move it with a backup",
+            "Simpler wording and exact directions to settings"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.13.1",
       "date": "2026-12-15",
       "file": "apk/vitalio-1.13.1.apk",
