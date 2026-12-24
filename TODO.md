@@ -101,3 +101,4 @@ Bez redesignu: identyfikacja, układ, typografia, kolory i zrzuty bez zmian. Poz
 - [x] (Janek 19.12.2026) Usunięte deklaracje „nie jest wyrobem medycznym” / „not a medical device” (FAQ i stopka, PL/EN) do czasu rozstrzygnięcia kwalifikacji MDR (analiza prawna). Zamiast: „Nie stawia diagnoz, nie dobiera leczenia i nie zastępuje porady lekarza”. Staging.
 - [x] (Janek 19.12.2026) „O projekcie”: geneza nazwy Vitalio = vital + I/O (input/output), PL/EN. Staging.
 - [ ] (24.12.2026) Na produkcji ukryte klipy `przeglad`, `wynik-wykres`, `raport-pdf` (optimum z 1.13.0) przez `VIDEOS_HIDDEN` w build.py; po nowych nagraniach Kropki podmienić pliki i plakaty, wyczyścić `VIDEOS_HIDDEN`.
+- [x] 24.12.2026: publikacja staging → main (produkcja, 1 z 4 publikacji w okresie 24.12–23.01): 1.13.2, korekty LP, polityka prywatności, /polec, zrzuty bez optimum, 4 klipy.
