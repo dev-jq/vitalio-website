@@ -435,6 +435,10 @@ def csp_hash(text):
 ANALYTICS_FAQ = ("Czy ta strona mnie śledzi?", "Does this website track me?")
 
 
+# Klipy pokazujące „optimum” (nagrane na 1.13.0) ukryte do czasu nowych nagrań Kropki na 1.13.2+ (analiza prawna 19.12.2026, publikacja 24.12.2026).
+VIDEOS_HIDDEN = {"przeglad", "wynik-wykres", "raport-pdf"}
+
+
 def faq_items(t):
     """FAQ; pytanie o statystyki tylko wtedy, gdy statystyki są włączone (UMAMI_ID), i zawsze na końcu (Janek 12.12.2026):
     pytania o aplikację mają pierwszeństwo. Ta sama kolejność w treści strony i w danych FAQPage."""
@@ -752,7 +756,7 @@ def home(lang):
     # Nagrania Kropki (1.13.0): tylko plakat (ok. 15–25 KB, leniwie), film dopiero po stuknięciu (Janek 15.12.2026, oszczędność transferu Netlify).
     vids = "".join(f'<li><figure class="fig"><div class="phone vphone"><button class="vplay" type="button" data-src="/assets/video/{k}.mp4" aria-label="{e(t["v_play"] + c)}">'
                    f'<img src="/assets/video/{k}-360.webp" srcset="/assets/video/{k}-360.webp 360w, /assets/video/{k}-540.webp 540w" sizes="220px" alt="" width="540" height="960" loading="lazy" decoding="async">'
-                   f'<span class="vicon" aria-hidden="true"></span></button></div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["videos"])
+                   f'<span class="vicon" aria-hidden="true"></span></button></div><figcaption>{e(c)}</figcaption></figure></li>' for k, c in t["videos"] if k not in VIDEOS_HIDDEN)
     out.append(f"""<section class="cv" id="{ids['gallery']}" aria-labelledby="g-h"><div class="wrap">
 <p class="eyebrow">{e(t['g_eyebrow'])}</p><h2 id="g-h">{e(t['g_h'])}</h2><p class="sub">{e(t['g_sub'])}</p>
 <ul class="gallery" id="gal" tabindex="0" aria-label="{e(t['g_h'])}">{gal}</ul>
