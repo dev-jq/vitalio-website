@@ -105,8 +105,9 @@ def mb(n, lang):
 T = {
     "pl": {
         "html_lang": "pl", "prefix": "", "other": "/en/", "privacy_url": "/prywatnosc/",
-        "title": "Vitalio: aplikacja do historii zdrowia na Androida, bez internetu i bez konta",
-        "desc": "Vitalio to bezpłatna aplikacja na Androida do wyników badań, wizyt, leków i profilaktyki. Działa bez internetu, bez konta, dane zostają na telefonie. Pobierz APK.",
+        "title": "Vitalio: aplikacja do wyników badań, leków i wizyt na Androida",
+        "desc": "Bezpłatna aplikacja zdrowotna na Androida: wyniki badań z wykresami, wizyty, leki i suplementy. Bez internetu i bez konta, dane zostają na telefonie.",
+        "seo_keywords": "aplikacja zdrowotna, wyniki badań, wyniki badań krwi, historia zdrowia, dzienniczek zdrowia, przypomnienie o lekach, suplementy, terminarz wizyt, płodność, Android, offline",
         "skip": "Przejdź do treści", "nav": [("#galeria", "Wygląd"), ("#funkcje", "Funkcje"), ("#prywatnosc", "Prywatność"), ("#bezpieczenstwo", "Bezpieczeństwo"), ("#pobierz", "Pobierz"), ("#instalacja", "Instalacja", "m"), ("#aktualizacja", "Aktualizacja", "m"), ("#faq", "FAQ", "m"), ("#opinie", "Opinie", "m"), ("#wersje", "Wersje"), ("#o-projekcie", "O projekcie", "m"), ("#wesprzyj", "Wesprzyj autora", "m")],
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
@@ -259,8 +260,9 @@ T = {
     },
     "en": {
         "html_lang": "en", "prefix": "/en", "other": "/", "privacy_url": "/en/privacy/",
-        "title": "Vitalio: offline health record app for Android, no account needed",
-        "desc": "Vitalio is a free Android app for lab results, appointments, medicines and prevention. Works offline, without an account; your data stays on your phone. Download the APK.",
+        "title": "Vitalio: lab results, medicines and appointments app for Android",
+        "desc": "Free Android health app: lab results with charts, appointments, medicines and supplements. Works offline, no account, your data stays on your phone.",
+        "seo_keywords": "health app, lab results, blood test tracker, personal health record, medication reminder, supplements, appointment tracker, fertility, Android, offline",
         "skip": "Skip to content", "nav": [("#gallery", "Screenshots"), ("#features", "Features"), ("#privacy", "Privacy"), ("#security", "Security"), ("#download", "Download"), ("#install", "Installation", "m"), ("#updating", "Updating", "m"), ("#faq", "FAQ", "m"), ("#reviews", "Reviews", "m"), ("#versions", "Versions"), ("#about", "About", "m"), ("#support", "Support the author", "m")],
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
@@ -707,7 +709,8 @@ def home(lang):
     path = "/" if lang == "pl" else "/en/"
     url = f"{SITE}{path}"
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Vitalio", "url": f"{SITE}/",
-           "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/icon-512.png", "width": 512, "height": 512}}
+           "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/icon-512.png", "width": 512, "height": 512},
+           "sameAs": ["https://github.com/dev-jq/vitalio-website"]}
     site = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Vitalio",
             "inLanguage": ["pl-PL", "en"], "publisher": {"@id": f"{SITE}/#org"}}
     page = {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": t["title"], "description": t["desc"],
@@ -722,6 +725,7 @@ def home(lang):
            "releaseNotes": f"{url}#v{v.replace('.', '-')}", "inLanguage": "pl-PL", "isAccessibleForFree": True,
            "permissions": "none" if lang == "en" else "brak (aplikacja nie ma uprawnienia do internetu)",
            "featureList": [f[1] for f in t["features"]],
+           "keywords": t["seo_keywords"],
            "screenshot": [f"{SITE}/assets/img/shots/{k}.webp" for k in ("przeglad", "wyniki", "terminy", "aktywnosc")],
            "image": f"{SITE}/assets/img/icon-512.png", "publisher": {"@id": f"{SITE}/#org"},
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN", "availability": "https://schema.org/InStock"}}
@@ -954,6 +958,9 @@ def main():
     shutil.copytree(SRC / "assets" / "img", DIST / "assets" / "img", ignore=shutil.ignore_patterns("logo-256.png", "logo-dark-256.png"))
     (DIST / "assets" / "app.js").write_text(minify_js((SRC / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copy(SRC / "favicon.ico", DIST / "favicon.ico")
+    # Weryfikacja własności w Google Search Console (Janek 25.12.2026): plik musi leżeć w katalogu głównym bez zmian.
+    for f in SRC.glob("google*.html"):
+        shutil.copy(f, DIST / f.name)
     # APK nie trafia na Netlify; stare linki /apk/... przekierowujemy do GitHub Releases.
     # Krótki link z polecenia w aplikacji (1.13.1): /polec pokazuje stronę główną bez przekierowania (200), żeby komunikatory
     # zawsze zbudowały podgląd z og:image (Janek 15.12.2026). W statystykach (Umami) polecenia to wejścia na ścieżkę /polec.

@@ -103,3 +103,9 @@ Bez redesignu: identyfikacja, układ, typografia, kolory i zrzuty bez zmian. Poz
 - [ ] (24.12.2026) Na produkcji ukryte klipy `przeglad`, `wynik-wykres`, `raport-pdf` (optimum z 1.13.0) przez `VIDEOS_HIDDEN` w build.py; po nowych nagraniach Kropki podmienić pliki i plakaty, wyczyścić `VIDEOS_HIDDEN`.
 - [x] 24.12.2026: publikacja staging → main (produkcja, 1 z 4 publikacji w okresie 24.12–23.01): 1.13.2, korekty LP, polityka prywatności, /polec, zrzuty bez optimum, 4 klipy.
 - [ ] (1.14.0) Po wydaniu 1.14.0: w polityce i FAQ dopisać „Usuń wszystkie dane” (Ustawienia > Bezpieczeństwo i dane) obok odinstalowania; zrzuty z nowym nagłówkiem ekranów szczegółów.
+
+Zlecone 25.12.2026 (Google Search Console i SEO):
+- [x] Plik weryfikacji `google21a9660ee719d7c2.html` w katalogu głównym (src/, kopiowany przez build bez zmian).
+- [x] Tytuł i opis pod frazy wyszukiwania (wyniki badań, leki, wizyty; opis do 150 znaków), PL i EN.
+- [x] Dane strukturalne: `keywords` w MobileApplication, `sameAs` (GitHub) w Organization.
+- [ ] Po publikacji na main: zweryfikować właściwość w Search Console, dodać sitemap.xml, poprosić o zindeksowanie / i /en/.
