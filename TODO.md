@@ -113,4 +113,4 @@ Zlecone 25.12.2026 (Google Search Console i SEO):
 Umami: zero wizyt na produkcji (26.12.2026):
 - [x] CSP connect-src: wildcard `*.umami.is` i `*.umami.dev` (region EU może wysyłać na inną subdomenę). Na `staging`, test.
 - [x] Test na stagingu 26.12.2026 udany (wizyta zliczona), przyczyną była CSP. Staging znów wyłączony z UMAMI_DOMAIN.
-- [ ] Publikacja na main (czeka na zgodę Janka).
+- [x] Opublikowane na main 26.12.2026 (3. publikacja w okresie 24.12–23.01).
