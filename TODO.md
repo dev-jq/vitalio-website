@@ -118,3 +118,6 @@ Umami: zero wizyt na produkcji (26.12.2026):
 Pobrania APK, punkt startowy (Janek 26.12.2026): liczymy od 26.12.2026 10:27, tylko najnowsze wydanie.
 - Start: v1.13.2 = 10 pobrań (GitHub Releases, `download_count` pliku APK). Wzrost ponad 10 = efekt pierwszego posta (grupa FB o niepłodności, 26.12.2026).
 - Przy następnym wydaniu punkt startowy przechodzi na nową wersję (start 0).
+
+Pobieranie z przeglądarki Facebooka (Janek 26.12.2026, czeka na „rób”):
+- [ ] W przeglądarce w aplikacji Facebooka / Messengera / Instagrama (UA: FBAN, FBAV, FB_IAB, Instagram) „Pobierz APK” pokazuje systemowe okienko „Opuszczasz aplikację… Czy chcesz kontynuować?”; część osób wybiera „Wstecz” (26.12: 3 kliknięcia pobierz-apk, +1 pobranie). Pomysł: tylko w tych przeglądarkach krótka notka przy przyciskach pobierania „Facebook zapyta o otwarcie innej aplikacji: wybierz Kontynuuj, wtedy ruszy pobieranie. Możesz też otworzyć stronę w Chrome (⋮ > Otwórz w przeglądarce).” PL i EN, bez zmian dla zwykłych przeglądarek. Zdarzenie Umami z wykryciem przeglądarki FB (opcjonalnie).
