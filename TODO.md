@@ -124,3 +124,5 @@ Pobieranie z przeglądarki Facebooka (Janek 26.12.2026, czeka na „rób”):
 - [x] Zrobione 26.12.2026 (Janek: „Zrób to”): notki env-note w hero i w sekcji Pobierz (Facebook/Messenger/Instagram oraz iPhone/iPad, PL i EN), Umami: `srodowisko` (android, facebook, ios, komputer) przy kliknięciach. Publikacja na main.
 - [x] Zrobione 26.12.2026 (Janek: „Zrób i przy okazji wdrożymy”): zdanie o ostrzeżeniu Androida pod przyciskami pobierania (ukryte na iPhonie); na iPhonie link „Czekasz na wersję na iPhone'a? Daj znać” (mailto, zdarzenie Umami `iphone-zainteresowanie`) i to samo zdanie w FAQ. Publikacja na main (5. z 8).
 - [ ] Po 2–3 dniach: sprawdzić w Umami kliknięcia `pobierz-apk` z `srodowisko=komputer`; jeśli sporo, notka „Otwórz na telefonie” / kod QR.
+
+Kredyty Netlify (26.12.2026, 11:58): zostało 103 z 300 (zużyte 197; Vitalio 5 publikacji = 75, reszta: inne projekty zespołu i ruch). Do 23.01 publikacje strony Vitalio tylko pilne, rezerwa min. 60 kredytów. Do rozważenia: przeniesienie Pachnę/portfolio lub Vitalio na Cloudflare Pages / GitHub Pages (bez limitu kredytów).
