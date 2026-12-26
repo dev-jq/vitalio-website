@@ -151,6 +151,7 @@
   var env = ios ? "ios" : (inapp ? "inapp" : "");
   if (env) {
     document.querySelectorAll('.env-note[data-env="' + env + '"]').forEach(function (n) { n.hidden = false; });
+    if (ios) document.querySelectorAll(".dl-hint").forEach(function (n) { n.hidden = true; });
   }
   var srodowisko = ios ? "ios" : (inapp ? "facebook" : (/Android/i.test(ua) ? "android" : "komputer"));
   document.querySelectorAll("[data-umami-event]").forEach(function (a) { a.setAttribute("data-umami-event-srodowisko", srodowisko); });

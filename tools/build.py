@@ -9,6 +9,7 @@ import html
 import json
 import os
 import shutil
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +37,7 @@ def _check_duplicate_keys():
 SUPPORT_URL = "https://buycoffee.to/dev-jq"
 # Statystyki ruchu (decyzja Janka 09.12.2026): Umami Cloud, bez ciasteczek i danych osobowych.
 # Pusty identyfikator = brak skryptu. Liczymy tylko produkcję (data-domains), nie staging ani podgląd lokalny.
+CONTACT = "vitalio.unguarded078@passinbox.com"  # kontakt wydawcy (polityka prywatności)
 UMAMI_ID = "db26b16c-61c5-4e83-9eec-8dece2e8034e"
 UMAMI_SRC = "https://cloud.umami.is/script.js"
 UMAMI_DOMAIN = "vitalio-android.netlify.app"
@@ -114,6 +116,8 @@ T = {
         "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
         "env_inapp": "Otwierasz stronę w aplikacji Facebooka, Messengera lub Instagrama. Po kliknięciu „Pobierz” pojawi się pytanie o otwarcie innej aplikacji: wybierz „Kontynuuj”, wtedy ruszy pobieranie. Możesz też otworzyć stronę w Chrome: ⋮ > Otwórz w przeglądarce.",
         "env_ios": "Vitalio działa na razie tylko na Androidzie. Na iPhonie i iPadzie pliku APK nie da się zainstalować.",
+        "env_ios_ask": "Czekasz na wersję na iPhone'a? Daj znać", "env_ios_subj": "Vitalio na iPhone'a",
+        "dl_hint": "Telefon zapyta o zgodę na instalację z pliku i może pokazać ostrzeżenie. To normalne poza Sklepem Play.",
         "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK {s} · Bezpłatnie", "cta_src": "Oficjalne wydanie z GitHuba", "how_install": "Jak zainstalować?",
         "perks": [("wifi-off", "Bez internetu"), ("user-round", "Bez konta"), ("cloud-off", "Bez chmury")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
@@ -229,7 +233,7 @@ T = {
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia > Bezpieczeństwo i dane > Kopia zapasowa i import/eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia > Aplikacja Vitalio > O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
             ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia > Zdrowie > Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu > Aplikacje > Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
-            ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym."]),
+            ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na vitalio.unguarded078@passinbox.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje wpisane przez Ciebie informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz, nie dobiera leczenia i nie zastępuje porady lekarza."]),
         ],
         "made_h": "Jak powstaje Vitalio", "made_formula": ["AI", "automatyzacja", "nadzór człowieka"],
@@ -271,6 +275,8 @@ T = {
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
         "env_inapp": "You are viewing this page inside Facebook, Messenger or Instagram. After tapping “Download” you will be asked to open another app: choose “Continue” to start the download. You can also open the page in Chrome: ⋮ > Open in browser.",
         "env_ios": "Vitalio is available only for Android for now. APK files cannot be installed on iPhone or iPad.",
+        "env_ios_ask": "Waiting for an iPhone version? Let us know", "env_ios_subj": "Vitalio for iPhone",
+        "dl_hint": "Your phone will ask for permission to install from a file and may show a warning. That is normal outside the Play Store.",
         "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "Android {a}+ · APK {s} · Free", "cta_src": "Official release on GitHub",
         "perks": [("wifi-off", "No internet required"), ("user-round", "No account"), ("cloud-off", "No cloud")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
@@ -383,7 +389,7 @@ T = {
             ("How do I move my data to a new phone?", ["Make a backup (Settings > Security and data > Backup and import/export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings > Vitalio app > About. Install them over the current version without losing data."]),
             ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings > Health > Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings > Apps > Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
-            ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer."]),
+            ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to vitalio.unguarded078@passinbox.com. Every message helps decide whether to build it."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises the information you enter and helps you prepare for appointments. It does not diagnose, does not choose treatment and does not replace medical advice."]),
         ],
         "made_h": "How Vitalio is made", "made_formula": ["AI", "automation", "human oversight"],
@@ -701,7 +707,10 @@ def made_block(lang):
 
 def env_notes(t):
     """Notki widoczne tylko w przeglądarce Facebooka/Instagrama albo na iPhonie (pokazuje je app.js; Janek 26.12.2026: po pierwszym poście część osób odpadała na okienku „Opuszczasz aplikację”)."""
-    return "".join(f'<p class="env-note" data-env="{k}" hidden>{icon("info")}<span>{e(t["env_" + k])}</span></p>' for k in ("inapp", "ios"))
+    ask = (f' <a href="mailto:{CONTACT}?subject={urllib.parse.quote(t["env_ios_subj"])}" data-umami-event="iphone-zainteresowanie">{e(t["env_ios_ask"])}</a>')
+    out = "".join(f'<p class="env-note" data-env="{k}" hidden>{icon("info")}<span>{e(t["env_" + k])}{ask if k == "ios" else ""}</span></p>' for k in ("inapp", "ios"))
+    # Zdanie o ostrzeżeniu Androida (Janek 26.12.2026): ukrywane na iPhonie przez app.js.
+    return out + f'<p class="meta dl-hint">{e(t["dl_hint"])}</p>'
 
 
 def shot_img(k, alt, sizes, priority=None, lazy=False):

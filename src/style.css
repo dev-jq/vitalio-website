@@ -433,3 +433,4 @@ nav.main a.m-only { display: none; }
   background: var(--info-bg); border: 1px solid var(--line); color: var(--ink); font-size: 15px; line-height: 1.5; text-align: left; }
 .env-note[hidden] { display: none; }
 .env-note .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }
+.env-note a { font-weight: 600; }
