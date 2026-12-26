@@ -132,3 +132,8 @@ Wynik w Google (26.12.2026, Janek): strona zaindeksowana, ale bez favicony (szar
 - [ ] Przy najbliższej publikacji (paczka z 1.14.0): `alternateName` w WebSite/Organization (np. „Vitalio Android”, „Vitalio: Twoje osobiste centrum zdrowia”), w MobileApplication `author`/`publisher` dev-jq; nie osobna publikacja.
 - [ ] Domena (Janek 26.12.2026: rozważa, faworyt `vitalio-app.com`, wolna). Po decyzji: zakup (np. Cloudflare Registrar / Porkbun, ok. 11–15 USD/rok), Netlify: domena główna + HTTPS (darmowe), stary adres *.netlify.app przekierowuje 301 automatycznie; zmienić SITE w build.py (canonical, sitemap, OG, hreflang), UMAMI_DOMAIN, Search Console (nowa właściwość domeny przez DNS), w aplikacji BuildConfig.UPDATES_URL w kolejnym wydaniu; opcjonalnie darmowe przekierowanie poczty (np. kontakt@vitalio-app.com przez Cloudflare Email Routing) zamiast passinbox w polityce.
 - [ ] Do decyzji Janka: własna domena (np. vitalio.pl / vitalio.app, jeśli wolna; ok. 50–100 zł/rok) usuwa „Netlify” z wyniku i odróżnia od innej aplikacji Vitalio.
+
+Strona przy wydaniu 1.14.0 (przygotowane w aplikacji 26.12.2026):
+- [ ] Lista funkcji: usunąć „Import i eksport CSV (Excel, Arkusze Google)” (PL/EN); ewentualnie „import tabeli przez czat AI”.
+- [ ] Polityka: „Usuń wszystkie dane” w aplikacji (zamiast tylko „usunięcie aplikacji”), wzmianka o polityce dostępnej w aplikacji offline, prośba o kawę bez przekazywania danych (już jest akapit buycoffee.to); PRIVACY_DATE na dzień wydania. Treść spójna z PRIVACY_APP w aplikacji (ui/settings/PrivacyPolicy.kt).
+- [ ] FAQ: jak usunąć dane; zrzuty z nowym nagłówkiem.
