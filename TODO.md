@@ -109,3 +109,7 @@ Zlecone 25.12.2026 (Google Search Console i SEO):
 - [x] Tytuł i opis pod frazy wyszukiwania (wyniki badań, leki, wizyty; opis do 150 znaków), PL i EN.
 - [x] Dane strukturalne: `keywords` w MobileApplication, `sameAs` (GitHub) w Organization.
 - [ ] Po publikacji na main: zweryfikować właściwość w Search Console, dodać sitemap.xml, poprosić o zindeksowanie / i /en/.
+
+Umami: zero wizyt na produkcji (26.12.2026):
+- [x] CSP connect-src: wildcard `*.umami.is` i `*.umami.dev` (region EU może wysyłać na inną subdomenę). Na `staging`, test.
+- [ ] PRZED publikacją: usunąć `staging--…` z UMAMI_DOMAIN (tymczasowo liczony tylko do testu).
