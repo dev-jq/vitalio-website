@@ -427,3 +427,9 @@ nav.main a.m-only { display: none; }
 .vplay:hover .vicon, .vplay:focus-visible .vicon { transform: scale(1.08); }
 .vplay:focus-visible { outline: 3px solid var(--accent, #B12E48); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .vicon { transition: none; } }
+
+/* Notka dla przeglądarki w aplikacji Facebooka/Instagrama i dla iPhone'a (pokazywana przez app.js). */
+.env-note { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--info-bg); border: 1px solid var(--line); color: var(--ink); font-size: 15px; line-height: 1.5; text-align: left; }
+.env-note[hidden] { display: none; }
+.env-note .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }

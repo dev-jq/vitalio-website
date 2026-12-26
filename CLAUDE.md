@@ -11,6 +11,7 @@ Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/b
 - Netlify Free: 300 kredytów/mies., wdrożenie produkcyjne (push na `main`) = 15 kredytów, czyli ok. 20 wdrożeń miesięcznie. Wdrożenia z gałęzi są darmowe. Okres rozliczeniowy: od 24. do 23. dnia miesiąca (kredyty odnawiają się 24.).
 - Zmiany robimy na gałęzi `staging` (podgląd: https://staging--vitalio-android.netlify.app). Na `main` scalamy zaakceptowaną paczkę zmian jednym pushem.
 - Budżet: najwyżej 2 wydania aplikacji i 4 publikacje strony w miesiącu, reszta to rezerwa na pilne poprawki.
+- Wyjątek na premierę (decyzja Janka 26.12.2026): w okresie 24.12.2026–23.01.2027 do 8 publikacji strony (pierwsze posty, szybkie poprawki ścieżki pobierania). Gdy ruch się uspokoi, wracamy do 4.
 - Pliki APK do pobrania: wydania GitHub tego (publicznego) repo, tworzone przez `.github/workflows/releases.yml` z `apk/` i `releases.json` (repo aplikacji jest prywatne). Sandbox Claude nie może sam tworzyć wydań: robi to workflow po pushu.
 - Wyjątek: CI repozytorium aplikacji (dev-jq/vitalio-android) przy wydaniu wysyła APK i `releases.json` prosto na `main`.
 

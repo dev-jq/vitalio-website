@@ -112,6 +112,8 @@ T = {
         "menu": "Menu", "theme": "Przełącz motyw jasny lub ciemny", "lang_label": "Język: polski. Przejdź do wersji angielskiej",
         "pill": "Android · Twoje osobiste centrum zdrowia", "h1a": "Twoje zdrowie.", "h1b": "Twoje dane.",
         "lead": "Wyniki badań, wizyty, leki, profilaktyka i styl życia w jednym miejscu, tylko na Twoim telefonie.",
+        "env_inapp": "Otwierasz stronę w aplikacji Facebooka, Messengera lub Instagrama. Po kliknięciu „Pobierz” pojawi się pytanie o otwarcie innej aplikacji: wybierz „Kontynuuj”, wtedy ruszy pobieranie. Możesz też otworzyć stronę w Chrome: ⋮ > Otwórz w przeglądarce.",
+        "env_ios": "Vitalio działa na razie tylko na Androidzie. Na iPhonie i iPadzie pliku APK nie da się zainstalować.",
         "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK {s} · Bezpłatnie", "cta_src": "Oficjalne wydanie z GitHuba", "how_install": "Jak zainstalować?",
         "perks": [("wifi-off", "Bez internetu"), ("user-round", "Bez konta"), ("cloud-off", "Bez chmury")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
@@ -267,6 +269,8 @@ T = {
         "menu": "Menu", "theme": "Toggle light or dark theme", "lang_label": "Language: English. Switch to Polish",
         "pill": "Android · Personal Health Manager", "h1a": "Your health.", "h1b": "Your data.",
         "lead": "Your personal health hub. Lab results, appointments, medicines, prevention and lifestyle in one place.",
+        "env_inapp": "You are viewing this page inside Facebook, Messenger or Instagram. After tapping “Download” you will be asked to open another app: choose “Continue” to start the download. You can also open the page in Chrome: ⋮ > Open in browser.",
+        "env_ios": "Vitalio is available only for Android for now. APK files cannot be installed on iPhone or iPad.",
         "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "Android {a}+ · APK {s} · Free", "cta_src": "Official release on GitHub",
         "perks": [("wifi-off", "No internet required"), ("user-round", "No account"), ("cloud-off", "No cloud")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
@@ -695,6 +699,11 @@ def made_block(lang):
             f'<ul class="tools">{"".join(tools)}</ul><p class="meta">{e(t["tip_hint"])}</p></div>')
 
 
+def env_notes(t):
+    """Notki widoczne tylko w przeglądarce Facebooka/Instagrama albo na iPhonie (pokazuje je app.js; Janek 26.12.2026: po pierwszym poście część osób odpadała na okienku „Opuszczasz aplikację”)."""
+    return "".join(f'<p class="env-note" data-env="{k}" hidden>{icon("info")}<span>{e(t["env_" + k])}</span></p>' for k in ("inapp", "ios"))
+
+
 def shot_img(k, alt, sizes, priority=None, lazy=False):
     """Zrzut ekranu z wariantami 360/540 px: telefon pobiera mniejszy plik."""
     extra = (f' fetchpriority="{priority}"' if priority else "") + (' loading="lazy" decoding="async"' if lazy else "")
@@ -743,7 +752,7 @@ def home(lang):
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p></div>
 <div class="hero-act"><ul class="perks">{perks}</ul><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
-<a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>
+<a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>{env_notes(t)}
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}">{e(t['how_install'])}</a></p></div>
 </div>
@@ -803,7 +812,7 @@ def home(lang):
 <article class="release-card">
 <div class="rc-head"><span class="ibox">{icon('package-check')}</span><div><p class="rc-title">Vitalio {v}</p><p class="rc-date"><time datetime="{L['date']}">{long_date(L['date'], lang)}</time></p></div><span class="badge">{e(t['latest'])}</span></div>
 <div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
-<a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>
+<a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
 </article>

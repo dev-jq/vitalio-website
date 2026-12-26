@@ -142,4 +142,16 @@
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   });
+
+  // Przeglądarka w aplikacji Facebooka/Messengera/Instagrama i iPhone: pokazujemy notki przy pobieraniu (Janek 26.12.2026),
+  // a kliknięcia „Pobierz” dostają w Umami właściwość srodowisko (bez danych osobowych).
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inapp = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Messenger/i.test(ua);
+  var env = ios ? "ios" : (inapp ? "inapp" : "");
+  if (env) {
+    document.querySelectorAll('.env-note[data-env="' + env + '"]').forEach(function (n) { n.hidden = false; });
+  }
+  var srodowisko = ios ? "ios" : (inapp ? "facebook" : (/Android/i.test(ua) ? "android" : "komputer"));
+  document.querySelectorAll("[data-umami-event]").forEach(function (a) { a.setAttribute("data-umami-event-srodowisko", srodowisko); });
 })();
