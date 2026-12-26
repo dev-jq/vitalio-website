@@ -126,3 +126,8 @@ Pobieranie z przeglądarki Facebooka (Janek 26.12.2026, czeka na „rób”):
 - [ ] Po 2–3 dniach: sprawdzić w Umami kliknięcia `pobierz-apk` z `srodowisko=komputer`; jeśli sporo, notka „Otwórz na telefonie” / kod QR.
 
 Kredyty Netlify (26.12.2026, 11:58): zostało 103 z 300 (zużyte 197; Vitalio 5 publikacji = 75, reszta: inne projekty zespołu i ruch). Do 23.01 publikacje strony Vitalio tylko pilne, rezerwa min. 60 kredytów. Do rozważenia: przeniesienie Pachnę/portfolio lub Vitalio na Cloudflare Pages / GitHub Pages (bez limitu kredytów).
+
+Wynik w Google (26.12.2026, Janek): strona zaindeksowana, ale bez favicony (szara kula) i z nazwą „Netlify” zamiast „Vitalio”; Przegląd od AI myli z inną aplikacją „Vitalio” (com.critetiontech.ctvitalio, telemedycyna, APKPure).
+- Favicona i dane WebSite są poprawne (favicon.ico 48 px, icon-192, WebSite name „Vitalio”); Google pobiera faviconę i nazwę witryny z opóźnieniem (dni do kilku tygodni). Nic pilnego.
+- [ ] Przy najbliższej publikacji (paczka z 1.14.0): `alternateName` w WebSite/Organization (np. „Vitalio Android”, „Vitalio: Twoje osobiste centrum zdrowia”), w MobileApplication `author`/`publisher` dev-jq; nie osobna publikacja.
+- [ ] Do decyzji Janka: własna domena (np. vitalio.pl / vitalio.app, jeśli wolna; ok. 50–100 zł/rok) usuwa „Netlify” z wyniku i odróżnia od innej aplikacji Vitalio.
