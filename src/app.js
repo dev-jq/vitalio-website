@@ -155,4 +155,21 @@
   }
   var srodowisko = ios ? "ios" : (inapp ? "facebook" : (/Android/i.test(ua) ? "android" : "komputer"));
   document.querySelectorAll("[data-umami-event]").forEach(function (a) { a.setAttribute("data-umami-event-srodowisko", srodowisko); });
+
+  // iPhone (Janek 26.12.2026): „Pobierz APK” nie pobiera pliku, którego nie da się zainstalować, tylko podświetla notkę
+  // „tylko Android” z linkiem „Daj znać”. Umami liczy to jako osobne zdarzenie pobierz-ios, licznik GitHuba zostaje dla Androida.
+  if (ios) {
+    document.querySelectorAll('[data-umami-event="pobierz-apk"]').forEach(function (a) {
+      a.setAttribute("data-umami-event", "pobierz-ios");
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var box = a.closest(".hero-act, .release-card") || document;
+        var note = box.querySelector('.env-note[data-env="ios"]');
+        if (!note) return;
+        note.hidden = false;
+        note.scrollIntoView({ behavior: "smooth", block: "center" });
+        note.classList.remove("env-note-pulse"); void note.offsetWidth; note.classList.add("env-note-pulse");
+      });
+    });
+  }
 })();

@@ -139,4 +139,4 @@ Strona przy wydaniu 1.14.0 (przygotowane w aplikacji 26.12.2026):
 - [ ] FAQ: jak usunąć dane; zrzuty z nowym nagłówkiem.
 
 iPhone a przycisk „Pobierz” (26.12.2026, dane Umami: 7 z 18 odwiedzających na iOS, 4 kliknęły pobierz-apk; czeka na decyzję Janka):
-- [ ] Na iOS przycisk „Pobierz APK” nie pobiera pliku: pokazuje i podświetla notkę „tylko Android” z linkiem „Daj znać”, zdarzenie Umami `pobierz-ios`. Licznik GitHuba pokaże wtedy prawdziwe pobrania na Androida. Jedna publikacja (sprawdzić kredyty).
+- [x] (na staging 26.12.2026, czeka na publikację) Na iOS przycisk „Pobierz APK” nie pobiera pliku: pokazuje i podświetla notkę „tylko Android” z linkiem „Daj znać”, zdarzenie Umami `pobierz-ios`. Licznik GitHuba pokaże wtedy prawdziwe pobrania na Androida. Jedna publikacja (sprawdzić kredyty).

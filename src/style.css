@@ -434,3 +434,7 @@ nav.main a.m-only { display: none; }
 .env-note[hidden] { display: none; }
 .env-note .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }
 .env-note a { font-weight: 600; }
+/* iPhone: podświetlenie notki po kliknięciu „Pobierz” (bez pobierania pliku). */
+.env-note-pulse { animation: env-pulse 1.6s ease-out 1; }
+@keyframes env-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@media (prefers-reduced-motion: reduce) { .env-note-pulse { animation: none; outline: 2px solid var(--red); } }
