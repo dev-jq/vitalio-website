@@ -38,7 +38,7 @@ SUPPORT_URL = "https://buycoffee.to/dev-jq"
 # Pusty identyfikator = brak skryptu. Liczymy tylko produkcję (data-domains), nie staging ani podgląd lokalny.
 UMAMI_ID = "db26b16c-61c5-4e83-9eec-8dece2e8034e"
 UMAMI_SRC = "https://cloud.umami.is/script.js"
-UMAMI_DOMAIN = "vitalio-android.netlify.app"
+UMAMI_DOMAIN = "vitalio-android.netlify.app,staging--vitalio-android.netlify.app"  # TEST 26.12.2026: staging liczony tymczasowo; przed publikacją usunąć staging
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”
@@ -980,7 +980,8 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(minify_html(content.replace("<!--SPRITE-->", sp)), encoding="utf-8")
     # CSP z hashami jedynego inline CSS i skryptu motywu (bez 'unsafe-inline').
-    ua_src, ua_conn = (" https://cloud.umami.is", " https://cloud.umami.is https://api-gateway.umami.dev") if UMAMI_ID else ("", "")
+    # Umami Cloud (region EU) może wysyłać zdarzenia na inne subdomeny niż cloud.umami.is, stąd wildcard (26.12.2026: zero wizyt na produkcji).
+    ua_src, ua_conn = (" https://cloud.umami.is", " https://*.umami.is https://*.umami.dev") if UMAMI_ID else ("", "")
     csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) + ua_src +
            "; font-src 'self'; connect-src 'self'" + ua_conn + "; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
     (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n", encoding="utf-8")
