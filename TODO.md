@@ -114,3 +114,7 @@ Umami: zero wizyt na produkcji (26.12.2026):
 - [x] CSP connect-src: wildcard `*.umami.is` i `*.umami.dev` (region EU może wysyłać na inną subdomenę). Na `staging`, test.
 - [x] Test na stagingu 26.12.2026 udany (wizyta zliczona), przyczyną była CSP. Staging znów wyłączony z UMAMI_DOMAIN.
 - [x] Opublikowane na main 26.12.2026 (3. publikacja w okresie 24.12–23.01).
+
+Pobrania APK, punkt startowy (Janek 26.12.2026): liczymy od 26.12.2026 10:27, tylko najnowsze wydanie.
+- Start: v1.13.2 = 10 pobrań (GitHub Releases, `download_count` pliku APK). Wzrost ponad 10 = efekt pierwszego posta (grupa FB o niepłodności, 26.12.2026).
+- Przy następnym wydaniu punkt startowy przechodzi na nową wersję (start 0).
