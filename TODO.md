@@ -137,3 +137,6 @@ Strona przy wydaniu 1.14.0 (przygotowane w aplikacji 26.12.2026):
 - [ ] Lista funkcji: usunąć „Import i eksport CSV (Excel, Arkusze Google)” (PL/EN); ewentualnie „import tabeli przez czat AI”.
 - [ ] Polityka: „Usuń wszystkie dane” w aplikacji (zamiast tylko „usunięcie aplikacji”), wzmianka o polityce dostępnej w aplikacji offline, prośba o kawę bez przekazywania danych (już jest akapit buycoffee.to); PRIVACY_DATE na dzień wydania. Treść spójna z PRIVACY_APP w aplikacji (ui/settings/PrivacyPolicy.kt).
 - [ ] FAQ: jak usunąć dane; zrzuty z nowym nagłówkiem.
+
+iPhone a przycisk „Pobierz” (26.12.2026, dane Umami: 7 z 18 odwiedzających na iOS, 4 kliknęły pobierz-apk; czeka na decyzję Janka):
+- [ ] Na iOS przycisk „Pobierz APK” nie pobiera pliku: pokazuje i podświetla notkę „tylko Android” z linkiem „Daj znać”, zdarzenie Umami `pobierz-ios`. Licznik GitHuba pokaże wtedy prawdziwe pobrania na Androida. Jedna publikacja (sprawdzić kredyty).
