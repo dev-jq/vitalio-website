@@ -988,7 +988,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 # Samouczek (27–28.12.2026, Janek): treść w tools/tutorial.py, grupy tematyczne i wyszukiwarka na żywo (app.js).
-from tutorial import TUTORIAL, TUTORIAL_DATE  # noqa: E402
+from tutorial import TUTORIAL, TUTORIAL_DATE, AI_CHATS, AI_CHATS_LABEL, AI_CHATS_NOTE  # noqa: E402
 
 
 def _norm(txt):
@@ -1008,10 +1008,15 @@ def tutorial(lang):
         items = []
         for sid, h, shot, steps, tip, kw in secs:
             hay = _norm(" ".join([h, kw, tip] + steps))
+            chats = ""
+            if sid == "import":
+                chats = (f'<div class="tut-chats"><p>{e(AI_CHATS_LABEL[lang])}</p><ul>'
+                         + "".join(f'<li><a href="{u}" rel="nofollow noopener noreferrer" target="_blank" data-umami-event="czat-ai" data-umami-event-czat="{e(n)}">{e(n)}</a></li>' for n, u in AI_CHATS)
+                         + f'</ul><p class="meta">{e(AI_CHATS_NOTE[lang])}</p></div>')
             fig = f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=n > 0)}</figure>' if shot else ""
             items.append(f'<section class="tut" id="{sid}" data-k="{e(hay)}"><h3>{e(h)}</h3><div class="tut-grid{"" if shot else " no-shot"}">'
                          f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>{fig}</div>'
-                         f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>')
+                         f'{chats}<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>')
             n += 1
         body.append(f'<div class="tut-group" id="{gid}" data-g="{gid}"><h2>{e(gtitle)}</h2>{"".join(items)}</div>')
     search = (f'<div class="tut-search" role="search"><label class="sr" for="tut-q">{e(d["search_label"])}</label>'

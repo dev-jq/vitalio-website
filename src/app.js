@@ -206,6 +206,14 @@
       }, 1500);
     };
     tq.addEventListener("input", run);
+    // Wyszukiwarka przykleja się tuż pod nagłówkiem, także gdy na telefonie nagłówek chowa górny wiersz (klasa compact).
+    var hdr = document.querySelector("header.top"), box = tq.closest(".tut-search");
+    var pos = function () { if (hdr && box) box.style.top = Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + "px"; };
+    var later = null;
+    window.addEventListener("scroll", function () { requestAnimationFrame(pos); clearTimeout(later); later = setTimeout(pos, 260); }, { passive: true });
+    window.addEventListener("resize", pos);
+    if (hdr) hdr.addEventListener("transitionend", pos);
+    pos();
     var pre = new URLSearchParams(location.search).get("q");
     if (pre) { tq.value = pre; run(); }
   }

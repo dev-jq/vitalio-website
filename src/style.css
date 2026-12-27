@@ -441,7 +441,7 @@ nav.main a.m-only { display: none; }
 
 /* Samouczek /start/ (27–28.12.2026): grupy, spis treści, wyszukiwarka na żywo. */
 .tutorial .tut-lead { font-size: 18px; }
-.tut-search { position: sticky; top: 64px; z-index: 5; margin: 20px 0 8px; padding: 8px 0; background: var(--bg); }
+.tut-search { position: sticky; top: 64px; transition: top .22s ease; z-index: 5; margin: 20px 0 8px; padding: 8px 0; background: var(--bg); }
 .tut-search .ico { position: absolute; left: 14px; top: 22px; width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
 .tut-search input { width: 100%; min-height: 48px; padding: 10px 14px 10px 44px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 .tut-search input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
@@ -459,8 +459,13 @@ nav.main a.m-only { display: none; }
 .tut-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: var(--r-md); background: var(--info-bg); border: 1px solid var(--line); }
 .tut-tip .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }
 .tut-cta { margin-top: 40px; }
+.tut-chats { margin-top: 12px; } .tut-chats > p:first-child { margin: 0 0 8px; color: var(--muted); }
+.tut-chats ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tut-chats a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.tut-chats a:hover, .tut-chats a:focus-visible { border-color: var(--red); color: var(--red); }
+.tut-chats .meta { margin: 8px 0 0; }
 mark.tut-hit { background: rgba(255, 200, 60, .45); color: inherit; border-radius: 3px; padding: 0 1px; }
-@media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { max-width: 260px; margin: 0 auto; } .tut-search { top: 104px; } .tut-toc { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { max-width: 260px; margin: 0 auto; } .tut-toc { grid-template-columns: 1fr; } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }

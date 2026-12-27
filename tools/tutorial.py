@@ -8,6 +8,19 @@ Bez długich myślników.
 
 TUTORIAL_DATE = "2026-12-28"
 
+# Czaty AI, które przyjmują zdjęcie (darmowe wersje), do poradnika o imporcie (Janek 28.12.2026). Linki z rel="nofollow".
+# Kolejność: najpopularniejsze w Polsce najpierw. Nie polecamy żadnego: wybór należy do użytkownika.
+AI_CHATS = [
+    ("ChatGPT", "https://chatgpt.com/"), ("Google Gemini", "https://gemini.google.com/"), ("Claude", "https://claude.ai/"),
+    ("Microsoft Copilot", "https://copilot.microsoft.com/"), ("Perplexity", "https://www.perplexity.ai/"),
+    ("Le Chat (Mistral)", "https://chat.mistral.ai/"), ("Grok", "https://grok.com/"), ("DeepSeek", "https://chat.deepseek.com/"),
+    ("Qwen", "https://chat.qwen.ai/"), ("Kimi", "https://www.kimi.com/"),
+]
+AI_CHATS_LABEL = {"pl": "Czaty AI, które przyjmują zdjęcia (otwierają się w nowej karcie):",
+                  "en": "AI chats that accept photos (open in a new tab):"}
+AI_CHATS_NOTE = {"pl": "Vitalio nie jest powiązane z żadnym z nich. Każdy czat ma własne zasady prywatności: przed wysłaniem zdjęcia zakryj dane osobowe.",
+                 "en": "Vitalio is not affiliated with any of them. Each chat has its own privacy rules: cover personal data before sending a photo."}
+
 TUTORIAL = {
     "pl": {
         "path": "/start/", "title": "Samouczek Vitalio: poradniki krok po kroku", "h1": "Samouczek Vitalio",
