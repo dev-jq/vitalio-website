@@ -763,7 +763,7 @@ def home(lang):
 <div class="hero-act"><ul class="perks">{perks}</ul><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
 <a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>{env_notes(t)}
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
-<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}">{e(t['how_install'])}</a></p></div>
+<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div>
 </div>
 <div class="phones">
 <div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
@@ -823,7 +823,7 @@ def home(lang):
 <div class="rc-meta"><span>{e(t['android'].format(a=L['minAndroid']))}</span><span>{e(t['apk_release'])} · {mb(L['size'], lang)}</span></div>
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
-<div class="links-row"><a href="#{ids['install']}">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
+<div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
 </article>
 </div></section>""")
 

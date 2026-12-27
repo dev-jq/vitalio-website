@@ -153,3 +153,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [ ] Propozycja 1 (najtańsza): na Androidzie po kliknięciu „Pobierz APK” rozwija się panel „Teraz telefon zapyta o 3 rzeczy, to normalne” z 3 krokami i zrzutami (Chrome: Pobierz mimo to; zgoda na instalację z tego źródła; Instaluj / Play Protect). Zrzuty od Janka z Xiaomi. Zdarzenie Umami.
 - [ ] Propozycja 2: film „Instalacja w 30 sekund” w sekcji Instalacja (też do postów).
 - [ ] Na później: Samsung Galaxy Store / Huawei AppGallery (bez ostrzeżeń na tych markach); Sklep Play (Janek 26.12.2026: na dziś wykluczony; wrócić przy dalszym wzroście).
+- [x] 27.12.2026 (Janek pkt 3: tak): zdarzenie Umami `jak-zainstalowac` (miejsce: hero / sekcja-pobierz) na linkach do instrukcji instalacji; na staging, do najbliższej paczki. Plus przy 1.14.0: w polityce zdanie o dopisku utm „z aplikacji” w linkach z aplikacji (spójnie z PRIVACY_APP).
