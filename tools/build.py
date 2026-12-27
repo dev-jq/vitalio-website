@@ -729,8 +729,8 @@ def dl_help(lang):
     steps = "".join(f"<li>{x}</li>" for x in d["steps"])
     return (f'<dialog class="dl-help" id="dl-help" aria-labelledby="dl-help-h"><h2 id="dl-help-h">{e(d["h"])}</h2>'
             f'<p>{e(d["lead"])}</p><ol>{steps}</ol>'
-            f'<div class="dl-help-act"><a href="{p}/#{IDS[lang]["install"]}" data-umami-event="instalacja-wiecej">{e(d["more"])}</a>'
-            f'<button class="btn btn-primary" type="button" data-umami-event="instalacja-rozumiem" value="ok">{e(d["ok"])}</button></div></dialog>')
+            f'<div class="dl-help-act"><a class="btn btn-ghost" href="{p}/#{IDS[lang]["install"]}" data-umami-event="instalacja-wiecej">{e(d["more"])}</a>'
+            f'<button class="btn btn-primary" type="button" data-umami-event="instalacja-rozumiem" value="ok" autofocus>{e(d["ok"])}</button></div></dialog>')
 
 
 def env_notes(t):

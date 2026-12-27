@@ -457,4 +457,5 @@ nav.main a.m-only { display: none; }
 .dl-help::backdrop { background: rgba(10, 12, 20, .55); }
 .dl-help h2 { font-size: 22px; margin: 0 0 8px; } .dl-help p, .dl-help li { color: var(--muted); line-height: 1.55; }
 .dl-help li strong { color: var(--ink); } .dl-help ol { padding-left: 22px; margin: 12px 0 20px; } .dl-help li { margin-bottom: 10px; }
-.dl-help-act { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.dl-help-act { display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+@media (max-width: 640px) { .dl-help-act { flex-direction: column-reverse; align-items: stretch; } .dl-help-act .btn { width: 100%; justify-content: center; } }
