@@ -37,7 +37,7 @@ def _check_duplicate_keys():
 SUPPORT_URL = "https://buycoffee.to/dev-jq"
 # Statystyki ruchu (decyzja Janka 09.12.2026): Umami Cloud, bez ciasteczek i danych osobowych.
 # Pusty identyfikator = brak skryptu. Liczymy tylko produkcję (data-domains), nie staging ani podgląd lokalny.
-CONTACT = "vitalio.unguarded078@passinbox.com"  # kontakt wydawcy (polityka prywatności)
+CONTACT = "kontakt@vitalio-app.com"  # kontakt wydawcy (polityka prywatności)
 UMAMI_ID = "db26b16c-61c5-4e83-9eec-8dece2e8034e"
 UMAMI_SRC = "https://cloud.umami.is/script.js"
 UMAMI_DOMAIN = "vitalio-app.com"
@@ -233,7 +233,7 @@ T = {
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia > Bezpieczeństwo i dane > Kopia zapasowa i import/eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia > Aplikacja Vitalio > O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
             ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia > Zdrowie > Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu > Aplikacje > Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
-            ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na vitalio.unguarded078@passinbox.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
+            ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na kontakt@vitalio-app.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje wpisane przez Ciebie informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz, nie dobiera leczenia i nie zastępuje porady lekarza."]),
         ],
         "made_h": "Jak powstaje Vitalio", "made_formula": ["AI", "automatyzacja", "nadzór człowieka"],
@@ -389,7 +389,7 @@ T = {
             ("How do I move my data to a new phone?", ["Make a backup (Settings > Security and data > Backup and import/export), copy the file to the new phone, install Vitalio and choose “Restore from backup”. You can encrypt the backup with a password."]),
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings > Vitalio app > About. Install them over the current version without losing data."]),
             ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings > Health > Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings > Apps > Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
-            ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to vitalio.unguarded078@passinbox.com. Every message helps decide whether to build it."]),
+            ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to kontakt@vitalio-app.com. Every message helps decide whether to build it."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises the information you enter and helps you prepare for appointments. It does not diagnose, does not choose treatment and does not replace medical advice."]),
         ],
         "made_h": "How Vitalio is made", "made_formula": ["AI", "automation", "human oversight"],
@@ -879,7 +879,7 @@ def home(lang):
 PRIVACY = {
     "pl": [
         ("Kto odpowiada i kontakt", [
-            "Vitalio jest bezpłatnym projektem niezarobkowym tworzonym przez dev-jq. Kontakt w sprawach prywatności, błędów i pytań: <a href='mailto:vitalio.unguarded078@passinbox.com'>vitalio.unguarded078@passinbox.com</a>.",
+            "Vitalio jest bezpłatnym projektem niezarobkowym tworzonym przez dev-jq. Kontakt w sprawach prywatności, błędów i pytań: <a href='mailto:kontakt@vitalio-app.com'>kontakt@vitalio-app.com</a>.",
             "Prosimy nie wysyłać w zgłoszeniach prawdziwych wyników badań ani pełnych kopii zapasowych. Wiadomości przechowujemy tylko tak długo, jak to potrzebne do odpowiedzi lub naprawy błędu.",
         ]),
         ("Aplikacja Vitalio", [
@@ -908,7 +908,7 @@ PRIVACY = {
     ],
     "en": [
         ("Who is responsible and contact", [
-            "Vitalio is a free, non-profit project made by dev-jq. Contact for privacy, bugs and questions: <a href='mailto:vitalio.unguarded078@passinbox.com'>vitalio.unguarded078@passinbox.com</a>.",
+            "Vitalio is a free, non-profit project made by dev-jq. Contact for privacy, bugs and questions: <a href='mailto:kontakt@vitalio-app.com'>kontakt@vitalio-app.com</a>.",
             "Please don't send real test results or full backups in reports. We keep messages only as long as needed to reply or fix the issue.",
         ]),
         ("The Vitalio app", [
@@ -954,7 +954,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-19"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
+PRIVACY_DATE = "2026-12-27"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
