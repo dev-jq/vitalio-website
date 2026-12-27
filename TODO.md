@@ -144,3 +144,4 @@ iPhone a przycisk „Pobierz” (26.12.2026, dane Umami: 7 z 18 odwiedzających 
 - [x] 27.12.2026: kontakt@vitalio-app.com (Cloudflare Email Routing → Gmail, etykieta Ważne/Vitalio) zamiast adresu passinbox w polityce i FAQ; PRIVACY_DATE 2026-12-27. Publikacja na main razem z domeną i przyciskiem iPhone (kredyty przed: 102).
 - [x] 27.12.2026: Search Console: właściwość https://vitalio-app.com/ zweryfikowana (plik HTML), sitemap przetworzona (4 strony), prośba o zindeksowanie strony głównej.
 - [ ] Janek: filtr Gmail to:kontakt@vitalio-app.com → Ważne/Vitalio, zawsze ważne, nigdy spam.
+- [x] 27.12.2026: przekierowanie 301 vitalio-android.netlify.app → vitalio-app.com (publikacja 6/8 w okresie), Zmiana adresu w Search Console przyjęta. Kredyty po publikacji ok. 72.
