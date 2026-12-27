@@ -122,12 +122,12 @@ T = {
         "cta": "Pobierz Vitalio {v}", "why": "Zobacz aplikację", "next_faq": "Dalej: częste pytania", "try": "Chcę wypróbować Vitalio", "fab": "Pobierz", "cta_meta": "Android {a}+ · APK {s} · Bezpłatnie", "cta_src": "Oficjalne wydanie z GitHuba", "how_install": "Jak zainstalować?",
         "perks": [("wifi-off", "Bez internetu"), ("user-round", "Bez konta"), ("cloud-off", "Bez chmury")],
         "shots_alt": {"wyniki": "Ekran wyników badań", "przeglad": "Ekran przeglądu Vitalio", "aktywnosc": "Ekran aktywności"},
-        "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Najnowsza wersja, gotowa do instalacji. Bezpłatnie i bez zakładania konta.", "vh_eyebrow": "Wersje", "vh_sub": "Każda wersja z listą zmian i plikiem do pobrania.",
+        "dl_eyebrow": "Centrum pobierania", "dl_h": "Pobierz Vitalio", "dl_sub": "Najnowsza wersja, gotowa do instalacji. Bezpłatnie i bez zakładania konta.", "vh_eyebrow": "Wersje", "vh_sub": "Każda wersja z listą zmian. Do pobrania zawsze najnowsza.",
         "latest": "Najnowsza", "apk_release": "APK · Release", "dl_apk": "Pobierz APK", "whats_new": "Co nowego w tej wersji?",
         "size": "Rozmiar", "req": "Wymagania", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} lub nowszy",
         "history": "Historia wydań", "dl_ver": "Pobierz wersję {v}", "install_link": "Jak zainstalować aplikację z pliku APK?",
         "verify_link": "Jak sprawdzić, że plik jest oryginalny?",
-        "older_more": "Pokaż starsze wersje ({n})", "older_note": "Zalecamy zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa.",
+        "older_more": "Pokaż starsze wersje ({n})", "older_note": "Pobieraj zawsze najnowszą wersję: zawiera wszystkie poprawki, także bezpieczeństwa. Starszej wersji nie da się zainstalować na nowszą bez odinstalowania aplikacji, czyli bez utraty danych.",
         "f_eyebrow": "Funkcjonalności", "f_h": "Całe Twoje zdrowie w jednym miejscu.",
         "f_sub": "Moduły włączasz według potrzeb. Każdy działa w całości na telefonie.",
         "fd_h": "Wszystkie funkcje szczegółowo",
@@ -282,12 +282,12 @@ T = {
         "cta": "Download Vitalio {v}", "why": "See the app", "next_faq": "Next: frequently asked questions", "try": "I want to try Vitalio", "fab": "Download", "how_install": "How to install?", "cta_meta": "Android {a}+ · APK {s} · Free", "cta_src": "Official release on GitHub",
         "perks": [("wifi-off", "No internet required"), ("user-round", "No account"), ("cloud-off", "No cloud")],
         "shots_alt": {"wyniki": "Lab results screen", "przeglad": "Vitalio overview screen", "aktywnosc": "Activity screen"},
-        "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "The latest version, ready to install. Free, no account needed.", "vh_eyebrow": "Versions", "vh_sub": "Every version with its changes and its file.",
+        "dl_eyebrow": "Download center", "dl_h": "Download Vitalio", "dl_sub": "The latest version, ready to install. Free, no account needed.", "vh_eyebrow": "Versions", "vh_sub": "Every version with its changes. Only the latest one is offered for download.",
         "latest": "Latest", "apk_release": "APK · Release", "dl_apk": "Download APK", "whats_new": "What's new in this version?",
         "size": "Size", "req": "Requires", "fmt": "Format", "sha": "SHA-256", "android": "Android {a} or newer",
         "history": "Release history", "dl_ver": "Download version {v}", "install_link": "How to install an app from an APK file?",
         "verify_link": "How to check the file is genuine?",
-        "older_more": "Show older versions ({n})", "older_note": "We recommend always using the latest version: it includes all fixes, including security ones.",
+        "older_more": "Show older versions ({n})", "older_note": "Always download the latest version: it includes all fixes, including security ones. An older version cannot be installed over a newer one without uninstalling the app, which deletes your data.",
         "f_eyebrow": "Features", "f_h": "All your health in one place.",
         "f_sub": "Turn on the modules you need. Everything runs entirely on your phone.",
         "fd_h": "All features in detail",
@@ -837,6 +837,8 @@ def home(lang):
 <div class="verify" id="{ids['verify']}"><strong>{e(t['verify_h'])}</strong> {e(t['verify_t'])}<code class="wrap-any">{e(CERT)}</code></div>
 </div></section>""")
 
+    # Historia wydań bez przycisków pobierania starszych wersji (decyzja Janka 28.12.2026): starszej wersji nie da się
+    # zainstalować na nowszą bez utraty danych, a pobrania rozkładały się na kilka plików. Pliki zostają w GitHub Releases.
     # Centrum pobierania: najnowsza wersja (po Konkretach, przed instalacją); historia wydań na końcu strony.
     hist = []
     for i, r in enumerate(RELEASES):
@@ -845,7 +847,7 @@ def home(lang):
         hist.append(f"""<details class="acc" id="v{rv.replace('.', '-')}">
 <summary><span class="ibox ibox-sm">{icon('package-check')}</span><span><span class="v">Vitalio {rv}</span><br><span class="d"><time datetime="{r['date']}">{short_date(r['date'], lang)}</time> · {e(r['notes'][lang]['title'])}</span></span>{badge}{icon('chevron-down', 'ico chev')}</summary>
 <div class="body">{notes_html(r, lang, heading=False)}{facts_html(r, lang)}
-<a class="btn btn-ghost btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="starsza-wersja" href="{dl_url(r)}">{icon('download')}{e(t['dl_ver'].format(v=rv))}</a></div>
+</div>
 </details>""")
     out.append(f"""<section class="alt" id="{ids['download']}" aria-labelledby="dl-h"><div class="wrap">
 <p class="eyebrow">{e(t['dl_eyebrow'])}</p><h2 id="dl-h">{e(t['dl_h'])}</h2><p class="sub">{e(t['dl_sub'])}</p>
