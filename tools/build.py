@@ -260,7 +260,7 @@ T = {
         "about": ["Vitalio powstał jako prywatny projekt: wyniki badań, wizyty, leki i profilaktyka miały być w jednym miejscu, bez kont i chmury. Z czasem urósł do pełnej aplikacji, którą udostępniamy bezpłatnie.",
                   "Skąd nazwa? Vitalio to „vital” (życie, zdrowie) i I/O, czyli input/output z języka programistów: Ty wpisujesz wyniki, wizyty i pomiary, a aplikacja układa je w wykresy, zestawienia i raporty. Wszystko na Twoim telefonie.",
                   "Aplikacja porządkuje informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz i nie zastępuje porady lekarza."],
-        "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie"), ("/#wesprzyj", "Wesprzyj autora")],
+        "f_slogan": "Twoje zdrowie. Twoje dane.", "f_links": [("/start/", "Samouczek"), ("/prywatnosc/", "Prywatność"), ("/#wersje", "Wersje"), ("/#o-projekcie", "O projekcie"), ("/#wesprzyj", "Wesprzyj autora")],
         "f_disc": "Vitalio służy do porządkowania informacji o zdrowiu, które wpisujesz. Nie stawia diagnoz i nie zastępuje porady lekarza. Android jest znakiem towarowym Google LLC. Claude, ChatGPT, GitHub, Netlify, BLIK, Visa, Mastercard, Google Pay i Apple Pay są znakami towarowymi ich właścicieli; strona nie jest z nimi powiązana ani przez nie wspierana.",
         "pp_title": "Polityka prywatności: Vitalio", "pp_h": "Polityka prywatności",
     },
@@ -416,7 +416,7 @@ T = {
         "about": ["Vitalio started as a private project: lab results, appointments, medicines and prevention in one place, without accounts or cloud. It grew into a full app that we share for free.",
                   "Where does the name come from? Vitalio is “vital” (life, health) plus I/O, programmer shorthand for input/output: you enter results, appointments and readings, and the app arranges them into charts, summaries and reports. All on your phone.",
                   "The app organises information and helps you prepare for appointments. It does not diagnose and does not replace medical advice. The interface is currently in Polish."],
-        "f_slogan": "Your health. Your data.", "f_links": [("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About"), ("/en/#support", "Support the author")],
+        "f_slogan": "Your health. Your data.", "f_links": [("/en/start/", "Tutorial"), ("/en/privacy/", "Privacy"), ("/en/#versions", "Versions"), ("/en/#about", "About"), ("/en/#support", "Support the author")],
         "f_disc": "Vitalio helps you organise the health information you enter. It does not diagnose and does not replace medical advice. Android is a trademark of Google LLC. Claude, ChatGPT, GitHub, Netlify, BLIK, Visa, Mastercard, Google Pay and Apple Pay are trademarks of their respective owners; this site is not affiliated with or endorsed by them.",
         "pp_title": "Privacy policy: Vitalio", "pp_h": "Privacy policy",
     },
@@ -523,7 +523,7 @@ def header(lang, here):
     p = t["prefix"]
     # Pozycje z "m" tylko w mobilnym pasku sekcji (desktop bez zmian).
     links = "".join(f'<a href="{p}/{n[0]}" data-sec="{n[0][1:]}"{" class=\"m-only\"" if len(n) > 2 else ""}>{e(n[1])}</a>' for n in t["nav"])
-    other = t["other"] if here == "home" else ("/prywatnosc/" if lang == "en" else "/en/privacy/")
+    other = t["other"] if here == "home" else ({"pl": "/en/start/", "en": "/start/"}[lang] if here == "start" else ("/prywatnosc/" if lang == "en" else "/en/privacy/"))
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
     return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
@@ -953,7 +953,106 @@ def privacy(lang):
     return "\n".join([head(lang, t["pp_title"], t["desc"], path, "/prywatnosc/", "/en/privacy/", extra), "<body>", "<!--SPRITE-->", header(lang, "doc"),
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
+# Samouczek „Pierwsze kroki” (27.12.2026, Janek): krótkie poradniki z zrzutami; link z aplikacji (utm medium=samouczek).
+# Ścieżki w treści muszą zgadzać się z etykietami w aplikacji (Ustawienia, Wyniki, Terminy, Leki, Kartoteka).
+TUTORIAL = {
+    "pl": {
+        "path": "/start/", "title": "Pierwsze kroki z Vitalio: samouczek", "h1": "Pierwsze kroki z Vitalio",
+        "desc": "Krótki samouczek Vitalio: import wyników ze zdjęcia przez czat AI, wizyty z przypomnieniami, leki z zapasem, kopia zapasowa, blokada i karta ratunkowa.",
+        "lead": "Pięć krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
+        "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
+        "sections": [
+            ("import", "Wyniki badań ze zdjęcia przez czat AI", "import-ai", [
+                "Otwórz <strong>Wyniki</strong>, stuknij <strong>Dodaj</strong> i wybierz <strong>Dodaj wyniki ze zdjęcia</strong>.",
+                "Zrób zdjęcie wydruku i zakryj na nim dane osobowe (imię i nazwisko, PESEL, kody kreskowe).",
+                "Stuknij <strong>Kopiuj polecenie</strong> i wyślij je razem ze zdjęciem do wybranego czatu AI (np. ChatGPT, Claude, Gemini).",
+                "Skopiuj odpowiedź czatu, wklej ją w Vitalio, sprawdź wartości i zapisz.",
+            ], "Vitalio działa bez internetu: zdjęcie i rozmowę z czatem AI obsługujesz sam, do aplikacji trafiają tylko gotowe wyniki."),
+            ("wizyty", "Wizyta lub badanie z przypomnieniem", "terminy", [
+                "Otwórz <strong>Terminy</strong> i stuknij <strong>Nowy termin</strong>.",
+                "Wpisz, co to za wizyta, wybierz datę i godzinę, możesz dodać miejsce i notatkę.",
+                "Zapisz. Przypomnienie przyjdzie dzień wcześniej wieczorem, rano w dniu wizyty i 2 godziny przed nią (gdy podasz godzinę).",
+            ], "Przed wizytą użyj <strong>Przygotuj wizytę</strong>: zbierzesz pytania do lekarza i wyniki do pokazania."),
+            ("leki", "Leki i suplementy z zapasem", "leki", [
+                "Otwórz <strong>Leki</strong> (albo <strong>Suplementy</strong>) i dodaj pozycję z dawką i porą dnia.",
+                "W menu leku wybierz <strong>Śledź zapas</strong> i wpisz, ile masz w domu.",
+                "Vitalio policzy, na ile dni wystarczy, i przypomni o dokupieniu (domyślnie 21 dni przed końcem leku i 7 dni przed końcem suplementu).",
+            ], "Progi przypomnień zmienisz w Ustawieniach, w sekcji Przypomnienia."),
+            ("kopia", "Kopia zapasowa, żeby nic nie zginęło", "kopie", [
+                "Otwórz <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport</strong>.",
+                "Stuknij <strong>Eksport kopii</strong> i zapisz plik poza telefonem, np. na Dysku Google albo w komputerze.",
+                "Wygodniej: <strong>Wybierz folder</strong> w Automatycznej kopii co miesiąc, a kopia zapisze się sama.",
+            ], "Dane są tylko w Twoim telefonie. Bez kopii utrata telefonu oznacza utratę historii zdrowia."),
+            ("bezpieczenstwo", "Blokada aplikacji i karta ratunkowa", "karta", [
+                "W <strong>Ustawienia &gt; Blokada aplikacji</strong> włącz odcisk palca albo blokadę ekranu telefonu.",
+                "W <strong>Kartotece</strong> otwórz <strong>Kartę ratunkową</strong> i wybierz, co ma na niej być (np. grupa krwi, alergie, kontakt).",
+                "Kartę możesz dodać jako tapetę ekranu blokady albo widżet, żeby ratownik zobaczył ją bez odblokowania telefonu.",
+            ], "Dane z karty i kod QR odczyta każdy, kto widzi ekran: wpisuj tylko to, co ma zobaczyć ratownik."),
+        ],
+    },
+    "en": {
+        "path": "/en/start/", "title": "Getting started with Vitalio: tutorial", "h1": "Getting started with Vitalio",
+        "desc": "A short Vitalio tutorial: importing results from a photo via an AI chat, appointments with reminders, medicines with stock, backup, lock and emergency card.",
+        "lead": "Five short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline.",
+        "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
+        "sections": [
+            ("import", "Lab results from a photo via an AI chat", "import-ai", [
+                "Open <strong>Results</strong>, tap <strong>Add</strong> and choose <strong>Add results from a photo</strong>.",
+                "Take a photo of the printout and cover personal data (name, ID numbers, barcodes).",
+                "Tap <strong>Copy prompt</strong> and send it with the photo to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini).",
+                "Copy the chat's answer, paste it into Vitalio, check the values and save.",
+            ], "Vitalio works offline: you handle the photo and the AI chat yourself, only the finished results go into the app."),
+            ("visits", "An appointment or test with a reminder", "terminy", [
+                "Open <strong>Appointments</strong> and tap <strong>New appointment</strong>.",
+                "Enter what it is, pick the date and time, optionally add a place and a note.",
+                "Save. You get a reminder the evening before, in the morning and 2 hours before (if you set a time).",
+            ], "Before the visit use <strong>Prepare visit</strong> to collect questions for the doctor and results to show."),
+            ("meds", "Medicines and supplements with stock", "leki", [
+                "Open <strong>Medicines</strong> (or <strong>Supplements</strong>) and add an item with dose and time of day.",
+                "In the item's menu choose <strong>Track stock</strong> and enter how much you have.",
+                "Vitalio counts how many days it lasts and reminds you to restock (by default 21 days before a medicine runs out, 7 days for supplements).",
+            ], "You can change the thresholds in Settings, Reminders."),
+            ("backup", "Backup, so nothing gets lost", "kopie", [
+                "Open <strong>Settings &gt; Security and data &gt; Backup and import/export</strong>.",
+                "Tap <strong>Export backup</strong> and save the file off the phone, e.g. on Google Drive or a computer.",
+                "Easier: <strong>Choose folder</strong> in the monthly automatic backup and it saves by itself.",
+            ], "Your data lives only on your phone. Without a backup, losing the phone means losing your health history."),
+            ("safety", "App lock and emergency card", "karta", [
+                "In <strong>Settings &gt; App lock</strong> turn on fingerprint or the phone's screen lock.",
+                "In <strong>Records</strong> open the <strong>Emergency card</strong> and choose what it shows (e.g. blood type, allergies, contact).",
+                "Add the card as a lock screen wallpaper or a widget, so a paramedic can see it without unlocking the phone.",
+            ], "Anyone who sees the screen can read the card and its QR code: include only what a paramedic needs."),
+        ],
+    },
+}
 
+
+def tutorial(lang):
+    t, d = T[lang], TUTORIAL[lang]
+    path = d["path"]
+    toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _, _, _ in d["sections"])
+    body = "".join(
+        f'<section class="tut" id="{sid}"><h2>{e(h)}</h2><div class="tut-grid">'
+        f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>'
+        f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=i > 0)}</figure></div>'
+        f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>'
+        for i, (sid, h, shot, steps, tip) in enumerate(d["sections"]))
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": f"{SITE}{path}#page", "url": f"{SITE}{path}", "name": d["title"], "description": d["desc"],
+         "inLanguage": "pl-PL" if lang == "pl" else "en", "isPartOf": {"@id": f"{SITE}/#website"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Vitalio", "item": f"{SITE}{t['prefix']}/"},
+            {"@type": "ListItem", "position": 2, "name": d["crumb"], "item": f"{SITE}{path}"}]}]}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    crumbs = "Ścieżka" if lang == "pl" else "Breadcrumb"
+    return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
+        f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
+        f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p><ol class="tut-toc">{toc}</ol>{body}'
+        f'<p class="tut-cta"><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></p>'
+        f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
+
+
+TUTORIAL_DATE = "2026-12-27"
 PRIVACY_DATE = "2026-12-27"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
@@ -989,6 +1088,8 @@ def main():
         + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
     pages = {"index.html": home("pl"), "en/index.html": home("en"), "prywatnosc/index.html": privacy("pl"), "en/privacy/index.html": privacy("en")}
+    pages["start/index.html"] = tutorial("pl")
+    pages["en/start/index.html"] = tutorial("en")
     pages["dziekujemy/index.html"] = thank_you("pl")
     pages["en/thank-you/index.html"] = thank_you("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
@@ -1012,9 +1113,10 @@ def main():
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE}
+    lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE,
+               "/start/": TUTORIAL_DATE, "/en/start/": TUTORIAL_DATE}
     items = []
-    for pl, en in (("/", "/en/"), ("/prywatnosc/", "/en/privacy/")):
+    for pl, en in (("/", "/en/"), ("/start/", "/en/start/"), ("/prywatnosc/", "/en/privacy/")):
         for loc in (pl, en):
             img = "".join(f"<image:image><image:loc>{SITE}/assets/img/shots/{k}.webp</image:loc></image:image>"
                           for k in ("przeglad", "wyniki", "terminy", "aktywnosc")) if loc in ("/", "/en/") else ""

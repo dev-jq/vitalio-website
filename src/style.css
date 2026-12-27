@@ -438,3 +438,15 @@ nav.main a.m-only { display: none; }
 .env-note-pulse { animation: env-pulse 1.6s ease-out 1; }
 @keyframes env-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 @media (prefers-reduced-motion: reduce) { .env-note-pulse { animation: none; outline: 2px solid var(--red); } }
+
+/* Samouczek /start/ (27.12.2026). */
+.tutorial .tut-lead { font-size: 18px; }
+.tut-toc { padding-left: 20px; margin: 16px 0 8px; } .tut-toc a { font-weight: 600; }
+.tut { margin-top: 32px; padding: 8px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.tut-grid { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: start; }
+.tut-steps { padding-left: 22px; margin: 0; } .tut-steps li { margin: 0 0 10px; line-height: 1.55; }
+.tut-shot { margin: 0; } .tut-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.tut-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: var(--r-md); background: var(--info-bg); border: 1px solid var(--line); }
+.tut-tip .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }
+.tut-cta { margin-top: 40px; }
+@media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { max-width: 260px; margin: 0 auto; } }
