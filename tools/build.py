@@ -44,6 +44,7 @@ UMAMI_DOMAIN = "vitalio-app.com"
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”
+FB_URL = "https://www.facebook.com/myVitalioApp"  # profil Vitalio na Facebooku (Janek 27.12.2026)
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -234,6 +235,7 @@ T = {
             ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia > Aplikacja Vitalio > O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
             ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia > Zdrowie > Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu > Aplikacje > Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
             ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na kontakt@vitalio-app.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
+            ("Czy mogę dodać wyniki innej osoby, np. dziecka?", ["Jeszcze nie. Profile rodzinne, w tym profil dziecka, są w planach.", "Śledź aktualizacje na tej stronie albo na profilu Vitalio na Facebooku: facebook.com/myVitalioApp."]),
             ("Czy Vitalio stawia diagnozy?", ["Nie. Vitalio porządkuje wpisane przez Ciebie informacje i pomaga przygotować się do wizyty. Nie stawia diagnoz, nie dobiera leczenia i nie zastępuje porady lekarza."]),
         ],
         "made_h": "Jak powstaje Vitalio", "made_formula": ["AI", "automatyzacja", "nadzór człowieka"],
@@ -390,6 +392,7 @@ T = {
             ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings > Vitalio app > About. Install them over the current version without losing data."]),
             ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings > Health > Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings > Apps > Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
             ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to kontakt@vitalio-app.com. Every message helps decide whether to build it."]),
+            ("Can I add results for another person, e.g. my child?", ["Not yet. Family profiles, including a child profile, are planned.", "Follow updates on this website or on the Vitalio Facebook page: facebook.com/myVitalioApp."]),
             ("Does Vitalio give diagnoses?", ["No. Vitalio organises the information you enter and helps you prepare for appointments. It does not diagnose, does not choose treatment and does not replace medical advice."]),
         ],
         "made_h": "How Vitalio is made", "made_formula": ["AI", "automation", "human oversight"],
@@ -539,7 +542,7 @@ def header(lang, here):
 
 def footer(lang):
     t = T[lang]
-    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"])
+    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{FB_URL}" rel="me noopener" target="_blank" data-umami-event="facebook">Facebook</a>'
     return f"""<footer><div class="wrap">
 <img class="fl" src="/assets/img/logo-dark-112.webp" alt="" width="56" height="56" loading="lazy">
 <p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
@@ -756,7 +759,7 @@ def home(lang):
     url = f"{SITE}{path}"
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Vitalio", "url": f"{SITE}/",
            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/icon-512.png", "width": 512, "height": 512},
-           "sameAs": ["https://github.com/dev-jq/vitalio-website"]}
+           "sameAs": [FB_URL, "https://github.com/dev-jq/vitalio-website"]}
     site = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Vitalio",
             "inLanguage": ["pl-PL", "en"], "publisher": {"@id": f"{SITE}/#org"}}
     page = {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": t["title"], "description": t["desc"],
