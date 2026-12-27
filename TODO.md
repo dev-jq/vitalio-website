@@ -142,4 +142,5 @@ iPhone a przycisk „Pobierz” (26.12.2026, dane Umami: 7 z 18 odwiedzających 
 - [x] (na staging 26.12.2026, czeka na publikację) Na iOS przycisk „Pobierz APK” nie pobiera pliku: pokazuje i podświetla notkę „tylko Android” z linkiem „Daj znać”, zdarzenie Umami `pobierz-ios`. Licznik GitHuba pokaże wtedy prawdziwe pobrania na Androida. Jedna publikacja (sprawdzić kredyty).
 
 - [x] 27.12.2026: kontakt@vitalio-app.com (Cloudflare Email Routing → Gmail, etykieta Ważne/Vitalio) zamiast adresu passinbox w polityce i FAQ; PRIVACY_DATE 2026-12-27. Publikacja na main razem z domeną i przyciskiem iPhone (kredyty przed: 102).
-- [ ] Janek: filtr Gmail to:kontakt@vitalio-app.com → Ważne/Vitalio, zawsze ważne, nigdy spam; Search Console: właściwość https://vitalio-app.com/, sitemap, indeksowanie.
+- [x] 27.12.2026: Search Console: właściwość https://vitalio-app.com/ zweryfikowana (plik HTML), sitemap przetworzona (4 strony), prośba o zindeksowanie strony głównej.
+- [ ] Janek: filtr Gmail to:kontakt@vitalio-app.com → Ważne/Vitalio, zawsze ważne, nigdy spam.
