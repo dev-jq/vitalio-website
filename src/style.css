@@ -444,6 +444,7 @@ nav.main a.m-only { display: none; }
 .tut-toc { padding-left: 20px; margin: 16px 0 8px; } .tut-toc a { font-weight: 600; }
 .tut { margin-top: 32px; padding: 8px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
 .tut-grid { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: start; }
+.tut-grid.no-shot { grid-template-columns: 1fr; }
 .tut-steps { padding-left: 22px; margin: 0; } .tut-steps li { margin: 0 0 10px; line-height: 1.55; }
 .tut-shot { margin: 0; } .tut-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .tut-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: var(--r-md); background: var(--info-bg); border: 1px solid var(--line); }

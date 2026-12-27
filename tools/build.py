@@ -959,7 +959,7 @@ TUTORIAL = {
     "pl": {
         "path": "/start/", "title": "Pierwsze kroki z Vitalio: samouczek", "h1": "Pierwsze kroki z Vitalio",
         "desc": "Krótki samouczek Vitalio: import wyników ze zdjęcia przez czat AI, ręczne dodanie wyniku, wizyty z przypomnieniami, leki z zapasem, kopia zapasowa, blokada i karta ratunkowa.",
-        "lead": "Sześć krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
+        "lead": "Siedem krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
         "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
         "sections": [
             ("import", "Wyniki badań ze zdjęcia przez czat AI", "import-ai", [
@@ -974,6 +974,11 @@ TUTORIAL = {
                 "Wybierz grupę, np. <strong>Lipidy</strong>, albo wpisz nazwę w <strong>Szukaj parametru</strong>.",
                 "Wpisz tylko te wartości, które masz (np. cholesterol całkowity i trójglicerydy), i stuknij <strong>Zapisz wyniki</strong>.",
             ], "Gdy jednostka na wydruku jest inna, wybierz ją pod nazwą parametru: Vitalio przeliczy wartość sam."),
+            ("opisowe", "Badanie opisowe, np. HSG albo USG", None, [
+                "Włącz moduł Płodność: <strong>Ustawienia &gt; Moduły i nawigacja</strong>.",
+                "Otwórz <strong>Płodność</strong> i stuknij <strong>Dodaj badanie opisowe</strong>.",
+                "Wpisz nazwę badania (np. drożność jajowodów, HSG), wynik z opisu lekarza i datę, potem <strong>Zapisz</strong>.",
+            ], "Na razie badania opisowe są w module Płodność. W planach jest dodawanie ich w każdej grupie Wyników, np. USG tarczycy albo RTG."),
             ("wizyty", "Wizyta lub badanie z przypomnieniem", "terminy", [
                 "Otwórz <strong>Terminy</strong> i stuknij <strong>Nowy termin</strong>.",
                 "Wpisz, co to za wizyta, wybierz datę i godzinę, możesz dodać miejsce i notatkę.",
@@ -999,7 +1004,7 @@ TUTORIAL = {
     "en": {
         "path": "/en/start/", "title": "Getting started with Vitalio: tutorial", "h1": "Getting started with Vitalio",
         "desc": "A short Vitalio tutorial: importing results from a photo via an AI chat, adding a result manually, appointments with reminders, medicines with stock, backup, lock and emergency card.",
-        "lead": "Six short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline. The app is in Polish, so button names are given in Polish in brackets.",
+        "lead": "Seven short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline. The app is in Polish, so button names are given in Polish in brackets.",
         "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
         "sections": [
             ("import", "Lab results from a photo via an AI chat", "import-ai", [
@@ -1014,6 +1019,11 @@ TUTORIAL = {
                 "Pick a group, e.g. <strong>Lipids</strong> (Lipidy), or type the name in <strong>Search parameter</strong> (Szukaj parametru).",
                 "Enter only the values you have (e.g. total cholesterol and triglycerides) and tap <strong>Save results</strong> (Zapisz wyniki).",
             ], "If the printout uses a different unit, pick it under the parameter name: Vitalio converts the value for you."),
+            ("descriptive", "A descriptive test, e.g. HSG or ultrasound", None, [
+                "Turn on the Fertility module: <strong>Settings &gt; Modules and navigation</strong> (Ustawienia &gt; Moduły i nawigacja).",
+                "Open <strong>Fertility</strong> (Płodność) and tap <strong>Add descriptive test</strong> (Dodaj badanie opisowe).",
+                "Enter the test name (e.g. tubal patency, HSG), the result from the doctor's report and the date, then <strong>Save</strong> (Zapisz).",
+            ], "For now descriptive tests live in the Fertility module. Adding them in every Results group, e.g. thyroid ultrasound or X-ray, is planned."),
             ("visits", "An appointment or test with a reminder", "terminy", [
                 "Open <strong>Appointments</strong> (Terminy) and tap <strong>New appointment</strong> (Nowy termin).",
                 "Enter what it is, pick the date and time, optionally add a place and a note.",
@@ -1044,9 +1054,9 @@ def tutorial(lang):
     path = d["path"]
     toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _, _, _ in d["sections"])
     body = "".join(
-        f'<section class="tut" id="{sid}"><h2>{e(h)}</h2><div class="tut-grid">'
+        f'<section class="tut" id="{sid}"><h2>{e(h)}</h2><div class="tut-grid{"" if shot else " no-shot"}">'
         f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>'
-        f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=i > 0)}</figure></div>'
+        + (f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=i > 0)}</figure>' if shot else "") + '</div>'
         f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>'
         for i, (sid, h, shot, steps, tip) in enumerate(d["sections"]))
     ld = {"@context": "https://schema.org", "@graph": [
