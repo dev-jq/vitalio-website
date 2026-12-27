@@ -987,115 +987,40 @@ def privacy(lang):
     return "\n".join([head(lang, t["pp_title"], t["desc"], path, "/prywatnosc/", "/en/privacy/", extra), "<body>", "<!--SPRITE-->", header(lang, "doc"),
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
-# Samouczek „Pierwsze kroki” (27.12.2026, Janek): krótkie poradniki z zrzutami; link z aplikacji (utm medium=samouczek).
-# Ścieżki w treści muszą zgadzać się z etykietami w aplikacji (Ustawienia, Wyniki, Terminy, Leki, Kartoteka).
-TUTORIAL = {
-    "pl": {
-        "path": "/start/", "title": "Pierwsze kroki z Vitalio: samouczek", "h1": "Pierwsze kroki z Vitalio",
-        "desc": "Krótki samouczek Vitalio: import wyników ze zdjęcia przez czat AI, ręczne dodanie wyniku, wizyty z przypomnieniami, leki z zapasem, kopia zapasowa, blokada i karta ratunkowa.",
-        "lead": "Siedem krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
-        "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
-        "sections": [
-            ("import", "Wyniki badań ze zdjęcia przez czat AI", "import-ai", [
-                "Otwórz <strong>Wyniki</strong>, stuknij <strong>Dodaj wyniki</strong> i wybierz <strong>Dodaj wyniki ze zdjęcia</strong>.",
-                "Zrób zdjęcie wydruku i zakryj na nim dane osobowe (imię i nazwisko, PESEL, kody kreskowe).",
-                "Stuknij <strong>Kopiuj polecenie</strong> i wyślij je razem ze zdjęciem do wybranego czatu AI (np. ChatGPT, Claude, Gemini).",
-                "Skopiuj odpowiedź czatu, wklej ją w Vitalio, sprawdź wartości i zapisz.",
-            ], "Vitalio działa bez internetu: zdjęcie i rozmowę z czatem AI obsługujesz sam, do aplikacji trafiają tylko gotowe wyniki."),
-            ("reczne", "Wynik wpisany ręcznie, np. cholesterol", "dodaj-wynik", [
-                "Otwórz <strong>Wyniki</strong> i stuknij <strong>Dodaj wyniki</strong>.",
-                "Ustaw <strong>Datę badania</strong> z wydruku.",
-                "Wybierz grupę, np. <strong>Lipidy</strong>, albo wpisz nazwę w <strong>Szukaj parametru</strong>.",
-                "Wpisz tylko te wartości, które masz (np. cholesterol całkowity i trójglicerydy), i stuknij <strong>Zapisz wyniki</strong>.",
-            ], "Gdy jednostka na wydruku jest inna, wybierz ją pod nazwą parametru: Vitalio przeliczy wartość sam."),
-            ("opisowe", "Badanie opisowe, np. HSG albo USG", None, [
-                "Włącz moduł Płodność: <strong>Ustawienia &gt; Moduły i nawigacja</strong>.",
-                "Otwórz <strong>Płodność</strong> i stuknij <strong>Dodaj badanie opisowe</strong>.",
-                "Wpisz nazwę badania (np. drożność jajowodów, HSG), wynik z opisu lekarza i datę, potem <strong>Zapisz</strong>.",
-            ], "Na razie badania opisowe są w module Płodność. W planach jest dodawanie ich w każdej grupie Wyników, np. USG tarczycy albo RTG."),
-            ("wizyty", "Wizyta lub badanie z przypomnieniem", "terminy", [
-                "Otwórz <strong>Terminy</strong> i stuknij <strong>Nowy termin</strong>.",
-                "Wpisz, co to za wizyta, wybierz datę i godzinę, możesz dodać miejsce i notatkę.",
-                "Zapisz. Przypomnienie przyjdzie dzień wcześniej wieczorem, rano w dniu wizyty i 2 godziny przed nią (gdy podasz godzinę).",
-            ], "Przed wizytą użyj <strong>Przygotuj wizytę</strong>: zbierzesz pytania do lekarza i wyniki do pokazania."),
-            ("leki", "Leki i suplementy z zapasem", "leki", [
-                "Otwórz <strong>Leki</strong> (albo <strong>Suplementy</strong>) i dodaj pozycję z dawką i porą dnia.",
-                "W menu leku wybierz <strong>Śledź zapas</strong> i wpisz, ile masz w domu.",
-                "Vitalio policzy, na ile dni wystarczy, i przypomni o dokupieniu (domyślnie 21 dni przed końcem leku i 7 dni przed końcem suplementu).",
-            ], "Progi przypomnień zmienisz w Ustawieniach, w sekcji Przypomnienia."),
-            ("kopia", "Kopia zapasowa, żeby nic nie zginęło", "kopie", [
-                "Otwórz <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport</strong>.",
-                "Stuknij <strong>Eksport kopii</strong> i zapisz plik poza telefonem, np. na Dysku Google albo w komputerze.",
-                "Wygodniej: <strong>Wybierz folder</strong> w Automatycznej kopii co miesiąc, a kopia zapisze się sama.",
-            ], "Dane są tylko w Twoim telefonie. Bez kopii utrata telefonu oznacza utratę historii zdrowia."),
-            ("bezpieczenstwo", "Blokada aplikacji i karta ratunkowa", "karta", [
-                "W <strong>Ustawienia &gt; Blokada aplikacji</strong> włącz odcisk palca albo blokadę ekranu telefonu.",
-                "W <strong>Kartotece</strong> otwórz <strong>Kartę ratunkową</strong> i wybierz, co ma na niej być (np. grupa krwi, alergie, kontakt).",
-                "Kartę możesz dodać jako tapetę ekranu blokady albo widżet, żeby ratownik zobaczył ją bez odblokowania telefonu.",
-            ], "Dane z karty i kod QR odczyta każdy, kto widzi ekran: wpisuj tylko to, co ma zobaczyć ratownik."),
-        ],
-    },
-    "en": {
-        "path": "/en/start/", "title": "Getting started with Vitalio: tutorial", "h1": "Getting started with Vitalio",
-        "desc": "A short Vitalio tutorial: importing results from a photo via an AI chat, adding a result manually, appointments with reminders, medicines with stock, backup, lock and emergency card.",
-        "lead": "Seven short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline. The app is in Polish, so button names are given in Polish in brackets.",
-        "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
-        "sections": [
-            ("import", "Lab results from a photo via an AI chat", "import-ai", [
-                "Open <strong>Results</strong> (Wyniki), tap <strong>Add results</strong> (Dodaj wyniki) and choose <strong>Add results from a photo</strong> (Dodaj wyniki ze zdjęcia).",
-                "Take a photo of the printout and cover personal data (name, ID numbers, barcodes).",
-                "Tap <strong>Copy prompt</strong> (Kopiuj polecenie) and send it with the photo to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini).",
-                "Copy the chat's answer, paste it into Vitalio, check the values and save.",
-            ], "Vitalio works offline: you handle the photo and the AI chat yourself, only the finished results go into the app."),
-            ("manual", "A result entered manually, e.g. cholesterol", "dodaj-wynik", [
-                "Open <strong>Results</strong> (Wyniki) and tap <strong>Add results</strong> (Dodaj wyniki).",
-                "Set the <strong>test date</strong> (Data badania) from the printout.",
-                "Pick a group, e.g. <strong>Lipids</strong> (Lipidy), or type the name in <strong>Search parameter</strong> (Szukaj parametru).",
-                "Enter only the values you have (e.g. total cholesterol and triglycerides) and tap <strong>Save results</strong> (Zapisz wyniki).",
-            ], "If the printout uses a different unit, pick it under the parameter name: Vitalio converts the value for you."),
-            ("descriptive", "A descriptive test, e.g. HSG or ultrasound", None, [
-                "Turn on the Fertility module: <strong>Settings &gt; Modules and navigation</strong> (Ustawienia &gt; Moduły i nawigacja).",
-                "Open <strong>Fertility</strong> (Płodność) and tap <strong>Add descriptive test</strong> (Dodaj badanie opisowe).",
-                "Enter the test name (e.g. tubal patency, HSG), the result from the doctor's report and the date, then <strong>Save</strong> (Zapisz).",
-            ], "For now descriptive tests live in the Fertility module. Adding them in every Results group, e.g. thyroid ultrasound or X-ray, is planned."),
-            ("visits", "An appointment or test with a reminder", "terminy", [
-                "Open <strong>Appointments</strong> (Terminy) and tap <strong>New appointment</strong> (Nowy termin).",
-                "Enter what it is, pick the date and time, optionally add a place and a note.",
-                "Save. You get a reminder the evening before, in the morning and 2 hours before (if you set a time).",
-            ], "Before the visit use <strong>Prepare visit</strong> (Przygotuj wizytę) to collect questions for the doctor and results to show."),
-            ("meds", "Medicines and supplements with stock", "leki", [
-                "Open <strong>Medicines</strong> (Leki) or <strong>Supplements</strong> (Suplementy) and add an item with dose and time of day.",
-                "In the item's menu choose <strong>Track stock</strong> (Śledź zapas) and enter how much you have.",
-                "Vitalio counts how many days it lasts and reminds you to restock (by default 21 days before a medicine runs out, 7 days for supplements).",
-            ], "You can change the thresholds in Settings, Reminders."),
-            ("backup", "Backup, so nothing gets lost", "kopie", [
-                "Open <strong>Settings &gt; Security and data &gt; Backup and import/export</strong> (Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport).",
-                "Tap <strong>Export backup</strong> (Eksport kopii) and save the file off the phone, e.g. on Google Drive or a computer.",
-                "Easier: <strong>Choose folder</strong> (Wybierz folder) in the monthly automatic backup and it saves by itself.",
-            ], "Your data lives only on your phone. Without a backup, losing the phone means losing your health history."),
-            ("safety", "App lock and emergency card", "karta", [
-                "In <strong>Settings &gt; App lock</strong> (Ustawienia &gt; Blokada aplikacji) turn on fingerprint or the phone's screen lock.",
-                "In <strong>Records</strong> (Kartoteka) open the <strong>Emergency card</strong> (Karta ratunkowa) and choose what it shows (e.g. blood type, allergies, contact).",
-                "Add the card as a lock screen wallpaper or a widget, so a paramedic can see it without unlocking the phone.",
-            ], "Anyone who sees the screen can read the card and its QR code: include only what a paramedic needs."),
-        ],
-    },
-}
+# Samouczek (27–28.12.2026, Janek): treść w tools/tutorial.py, grupy tematyczne i wyszukiwarka na żywo (app.js).
+from tutorial import TUTORIAL, TUTORIAL_DATE  # noqa: E402
+
+
+def _norm(txt):
+    """Tekst do wyszukiwarki: małe litery, bez polskich znaków i znaczników HTML (to samo robi app.js z wpisanym słowem)."""
+    import unicodedata
+    txt = re.sub(r"<[^>]+>", " ", txt).lower().replace("ł", "l")
+    return " ".join(unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode().split())
 
 
 def tutorial(lang):
     t, d = T[lang], TUTORIAL[lang]
     path = d["path"]
-    toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _, _, _ in d["sections"])
-    body = "".join(
-        f'<section class="tut" id="{sid}"><h2>{e(h)}</h2><div class="tut-grid{"" if shot else " no-shot"}">'
-        f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>'
-        + (f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=i > 0)}</figure>' if shot else "") + '</div>'
-        f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>'
-        for i, (sid, h, shot, steps, tip) in enumerate(d["sections"]))
+    toc, body, n = [], [], 0
+    for gid, gtitle, secs in d["groups"]:
+        toc.append(f'<li class="tut-toc-g" data-g="{gid}"><a href="#{gid}">{e(gtitle)}</a><ul>'
+                   + "".join(f'<li data-s="{sid}"><a href="#{sid}">{e(h)}</a></li>' for sid, h, *_ in secs) + "</ul></li>")
+        items = []
+        for sid, h, shot, steps, tip, kw in secs:
+            hay = _norm(" ".join([h, kw, tip] + steps))
+            fig = f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=n > 0)}</figure>' if shot else ""
+            items.append(f'<section class="tut" id="{sid}" data-k="{e(hay)}"><h3>{e(h)}</h3><div class="tut-grid{"" if shot else " no-shot"}">'
+                         f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>{fig}</div>'
+                         f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>')
+            n += 1
+        body.append(f'<div class="tut-group" id="{gid}" data-g="{gid}"><h2>{e(gtitle)}</h2>{"".join(items)}</div>')
+    search = (f'<div class="tut-search" role="search"><label class="sr" for="tut-q">{e(d["search_label"])}</label>'
+              f'{icon("search")}<input id="tut-q" type="search" placeholder="{e(d["search_ph"])}" autocomplete="off" enterkeyhint="search">'
+              f'<p class="meta" id="tut-count" aria-live="polite" data-found="{e(d["found"])}" hidden></p>'
+              f'<p class="tut-none" id="tut-none" hidden>{e(d["none"])} <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": f"{SITE}{path}#page", "url": f"{SITE}{path}", "name": d["title"], "description": d["desc"],
-         "inLanguage": "pl-PL" if lang == "pl" else "en", "isPartOf": {"@id": f"{SITE}/#website"}},
+         "inLanguage": "pl-PL" if lang == "pl" else "en", "isPartOf": {"@id": f"{SITE}/#website"}, "dateModified": TUTORIAL_DATE},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Vitalio", "item": f"{SITE}{t['prefix']}/"},
             {"@type": "ListItem", "position": 2, "name": d["crumb"], "item": f"{SITE}{path}"}]}]}
@@ -1103,12 +1028,11 @@ def tutorial(lang):
     crumbs = "Ścieżka" if lang == "pl" else "Breadcrumb"
     return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
         f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
-        f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p><ol class="tut-toc">{toc}</ol>{body}'
+        f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}<ul class="tut-toc" id="tut-toc">{"".join(toc)}</ul>{"".join(body)}'
         f'<p class="tut-cta"><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></p>'
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
-TUTORIAL_DATE = "2026-12-27"
 PRIVACY_DATE = "2026-12-27"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).

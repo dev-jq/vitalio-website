@@ -174,6 +174,42 @@
     }
   }
 
+  // Samouczek (28.12.2026): wyszukiwarka na żywo. Porównanie bez polskich znaków; każde słowo musi pasować
+  // (data-k zbudowane w build.py z tytułu, kroków, wskazówki i słów kluczowych). Pusty wpis pokazuje wszystko.
+  var tq = document.getElementById("tut-q");
+  if (tq) {
+    var norm = function (x) { return x.toLowerCase().replace(/ł/g, "l").normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); };
+    var secs = Array.prototype.slice.call(document.querySelectorAll(".tut[data-k]"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".tut-group"));
+    var count = document.getElementById("tut-count"), none = document.getElementById("tut-none");
+    var toc = document.getElementById("tut-toc"), timer = null, sent = "";
+    var run = function () {
+      // Odmiana polska: dłuższe słowa porównujemy bez końcówki (przypomnienia ~ przypomnienie, kopii ~ kopia).
+      var words = norm(tq.value).split(/\s+/).filter(Boolean).map(function (w) { return w.length >= 6 ? w.slice(0, w.length - 2) : w; }), shown = 0;
+      secs.forEach(function (s) {
+        var ok = words.every(function (w) { return s.getAttribute("data-k").indexOf(w) >= 0; });
+        s.hidden = !ok; if (ok) shown++;
+        var li = toc && toc.querySelector('li[data-s="' + s.id + '"]'); if (li) li.hidden = !ok;
+      });
+      groups.forEach(function (g) {
+        var any = g.querySelector(".tut:not([hidden])"); g.hidden = !any;
+        var li = toc && toc.querySelector('li[data-g="' + g.id + '"]'); if (li) li.hidden = !any;
+      });
+      var active = words.length > 0;
+      count.hidden = !active || shown === 0; count.textContent = count.getAttribute("data-found").replace("{n}", shown);
+      none.hidden = !active || shown > 0;
+      // Statystyka: co ludzie wpisują (bez danych osobowych), raz na zakończone wpisywanie.
+      clearTimeout(timer);
+      if (active) timer = setTimeout(function () {
+        var q = norm(tq.value).trim().slice(0, 40);
+        if (q && q !== sent && window.umami && umami.track) { sent = q; umami.track("samouczek-szukaj", { fraza: q, wyniki: shown }); }
+      }, 1500);
+    };
+    tq.addEventListener("input", run);
+    var pre = new URLSearchParams(location.search).get("q");
+    if (pre) { tq.value = pre; run(); }
+  }
+
   // iPhone (Janek 26.12.2026): „Pobierz APK” nie pobiera pliku, którego nie da się zainstalować, tylko podświetla notkę
   // „tylko Android” z linkiem „Daj znać”. Umami liczy to jako osobne zdarzenie pobierz-ios, licznik GitHuba zostaje dla Androida.
   if (ios) {
