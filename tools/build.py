@@ -958,16 +958,22 @@ def privacy(lang):
 TUTORIAL = {
     "pl": {
         "path": "/start/", "title": "Pierwsze kroki z Vitalio: samouczek", "h1": "Pierwsze kroki z Vitalio",
-        "desc": "Krótki samouczek Vitalio: import wyników ze zdjęcia przez czat AI, wizyty z przypomnieniami, leki z zapasem, kopia zapasowa, blokada i karta ratunkowa.",
-        "lead": "Pięć krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
+        "desc": "Krótki samouczek Vitalio: import wyników ze zdjęcia przez czat AI, ręczne dodanie wyniku, wizyty z przypomnieniami, leki z zapasem, kopia zapasowa, blokada i karta ratunkowa.",
+        "lead": "Sześć krótkich poradników na start. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
         "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
         "sections": [
             ("import", "Wyniki badań ze zdjęcia przez czat AI", "import-ai", [
-                "Otwórz <strong>Wyniki</strong>, stuknij <strong>Dodaj</strong> i wybierz <strong>Dodaj wyniki ze zdjęcia</strong>.",
+                "Otwórz <strong>Wyniki</strong>, stuknij <strong>Dodaj wyniki</strong> i wybierz <strong>Dodaj wyniki ze zdjęcia</strong>.",
                 "Zrób zdjęcie wydruku i zakryj na nim dane osobowe (imię i nazwisko, PESEL, kody kreskowe).",
                 "Stuknij <strong>Kopiuj polecenie</strong> i wyślij je razem ze zdjęciem do wybranego czatu AI (np. ChatGPT, Claude, Gemini).",
                 "Skopiuj odpowiedź czatu, wklej ją w Vitalio, sprawdź wartości i zapisz.",
             ], "Vitalio działa bez internetu: zdjęcie i rozmowę z czatem AI obsługujesz sam, do aplikacji trafiają tylko gotowe wyniki."),
+            ("reczne", "Wynik wpisany ręcznie, np. cholesterol", "dodaj-wynik", [
+                "Otwórz <strong>Wyniki</strong> i stuknij <strong>Dodaj wyniki</strong>.",
+                "Ustaw <strong>Datę badania</strong> z wydruku.",
+                "Wybierz grupę, np. <strong>Lipidy</strong>, albo wpisz nazwę w <strong>Szukaj parametru</strong>.",
+                "Wpisz tylko te wartości, które masz (np. cholesterol całkowity i trójglicerydy), i stuknij <strong>Zapisz wyniki</strong>.",
+            ], "Gdy jednostka na wydruku jest inna, wybierz ją pod nazwą parametru: Vitalio przeliczy wartość sam."),
             ("wizyty", "Wizyta lub badanie z przypomnieniem", "terminy", [
                 "Otwórz <strong>Terminy</strong> i stuknij <strong>Nowy termin</strong>.",
                 "Wpisz, co to za wizyta, wybierz datę i godzinę, możesz dodać miejsce i notatkę.",
@@ -992,34 +998,40 @@ TUTORIAL = {
     },
     "en": {
         "path": "/en/start/", "title": "Getting started with Vitalio: tutorial", "h1": "Getting started with Vitalio",
-        "desc": "A short Vitalio tutorial: importing results from a photo via an AI chat, appointments with reminders, medicines with stock, backup, lock and emergency card.",
-        "lead": "Five short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline.",
+        "desc": "A short Vitalio tutorial: importing results from a photo via an AI chat, adding a result manually, appointments with reminders, medicines with stock, backup, lock and emergency card.",
+        "lead": "Six short guides to get started. Each takes a minute or two. Everything happens in the app, without an account and offline. The app is in Polish, so button names are given in Polish in brackets.",
         "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
         "sections": [
             ("import", "Lab results from a photo via an AI chat", "import-ai", [
-                "Open <strong>Results</strong>, tap <strong>Add</strong> and choose <strong>Add results from a photo</strong>.",
+                "Open <strong>Results</strong> (Wyniki), tap <strong>Add results</strong> (Dodaj wyniki) and choose <strong>Add results from a photo</strong> (Dodaj wyniki ze zdjęcia).",
                 "Take a photo of the printout and cover personal data (name, ID numbers, barcodes).",
-                "Tap <strong>Copy prompt</strong> and send it with the photo to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini).",
+                "Tap <strong>Copy prompt</strong> (Kopiuj polecenie) and send it with the photo to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini).",
                 "Copy the chat's answer, paste it into Vitalio, check the values and save.",
             ], "Vitalio works offline: you handle the photo and the AI chat yourself, only the finished results go into the app."),
+            ("manual", "A result entered manually, e.g. cholesterol", "dodaj-wynik", [
+                "Open <strong>Results</strong> (Wyniki) and tap <strong>Add results</strong> (Dodaj wyniki).",
+                "Set the <strong>test date</strong> (Data badania) from the printout.",
+                "Pick a group, e.g. <strong>Lipids</strong> (Lipidy), or type the name in <strong>Search parameter</strong> (Szukaj parametru).",
+                "Enter only the values you have (e.g. total cholesterol and triglycerides) and tap <strong>Save results</strong> (Zapisz wyniki).",
+            ], "If the printout uses a different unit, pick it under the parameter name: Vitalio converts the value for you."),
             ("visits", "An appointment or test with a reminder", "terminy", [
-                "Open <strong>Appointments</strong> and tap <strong>New appointment</strong>.",
+                "Open <strong>Appointments</strong> (Terminy) and tap <strong>New appointment</strong> (Nowy termin).",
                 "Enter what it is, pick the date and time, optionally add a place and a note.",
                 "Save. You get a reminder the evening before, in the morning and 2 hours before (if you set a time).",
-            ], "Before the visit use <strong>Prepare visit</strong> to collect questions for the doctor and results to show."),
+            ], "Before the visit use <strong>Prepare visit</strong> (Przygotuj wizytę) to collect questions for the doctor and results to show."),
             ("meds", "Medicines and supplements with stock", "leki", [
-                "Open <strong>Medicines</strong> (or <strong>Supplements</strong>) and add an item with dose and time of day.",
-                "In the item's menu choose <strong>Track stock</strong> and enter how much you have.",
+                "Open <strong>Medicines</strong> (Leki) or <strong>Supplements</strong> (Suplementy) and add an item with dose and time of day.",
+                "In the item's menu choose <strong>Track stock</strong> (Śledź zapas) and enter how much you have.",
                 "Vitalio counts how many days it lasts and reminds you to restock (by default 21 days before a medicine runs out, 7 days for supplements).",
             ], "You can change the thresholds in Settings, Reminders."),
             ("backup", "Backup, so nothing gets lost", "kopie", [
-                "Open <strong>Settings &gt; Security and data &gt; Backup and import/export</strong>.",
-                "Tap <strong>Export backup</strong> and save the file off the phone, e.g. on Google Drive or a computer.",
-                "Easier: <strong>Choose folder</strong> in the monthly automatic backup and it saves by itself.",
+                "Open <strong>Settings &gt; Security and data &gt; Backup and import/export</strong> (Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport).",
+                "Tap <strong>Export backup</strong> (Eksport kopii) and save the file off the phone, e.g. on Google Drive or a computer.",
+                "Easier: <strong>Choose folder</strong> (Wybierz folder) in the monthly automatic backup and it saves by itself.",
             ], "Your data lives only on your phone. Without a backup, losing the phone means losing your health history."),
             ("safety", "App lock and emergency card", "karta", [
-                "In <strong>Settings &gt; App lock</strong> turn on fingerprint or the phone's screen lock.",
-                "In <strong>Records</strong> open the <strong>Emergency card</strong> and choose what it shows (e.g. blood type, allergies, contact).",
+                "In <strong>Settings &gt; App lock</strong> (Ustawienia &gt; Blokada aplikacji) turn on fingerprint or the phone's screen lock.",
+                "In <strong>Records</strong> (Kartoteka) open the <strong>Emergency card</strong> (Karta ratunkowa) and choose what it shows (e.g. blood type, allergies, contact).",
                 "Add the card as a lock screen wallpaper or a widget, so a paramedic can see it without unlocking the phone.",
             ], "Anyone who sees the screen can read the card and its QR code: include only what a paramedic needs."),
         ],
