@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 # Adres produkcyjny: kanoniczne linki, Open Graph i mapa strony zawsze wskazują stronę główną (także w podglądach Netlify).
-SITE = (os.environ.get("SITE_URL") or "https://vitalio-android.netlify.app").rstrip("/")
+SITE = (os.environ.get("SITE_URL") or "https://vitalio-app.com").rstrip("/")  # własna domena od 27.12.2026 (Cloudflare), stary adres *.netlify.app przekierowuje
 import hashlib
 import base64
 import re
@@ -40,7 +40,7 @@ SUPPORT_URL = "https://buycoffee.to/dev-jq"
 CONTACT = "vitalio.unguarded078@passinbox.com"  # kontakt wydawcy (polityka prywatności)
 UMAMI_ID = "db26b16c-61c5-4e83-9eec-8dece2e8034e"
 UMAMI_SRC = "https://cloud.umami.is/script.js"
-UMAMI_DOMAIN = "vitalio-android.netlify.app"
+UMAMI_DOMAIN = "vitalio-app.com"
 SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("3-skaner-producenta", 350)]
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”

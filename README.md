@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://vitalio-android.netlify.app"><img alt="Pobierz" src="https://img.shields.io/badge/pobierz-vitalio--android.netlify.app-B12E48"></a>
-  <img alt="Najnowsza wersja" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fvitalio-android.netlify.app%2Freleases.json&query=%24.releases%5B0%5D.version&label=wersja&color=151C2C">
+  <a href="https://vitalio-app.com"><img alt="Pobierz" src="https://img.shields.io/badge/pobierz-vitalio--app.com-B12E48"></a>
+  <img alt="Najnowsza wersja" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fvitalio-app.com%2Freleases.json&query=%24.releases%5B0%5D.version&label=wersja&color=151C2C">
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
   <img alt="Bez internetu" src="https://img.shields.io/badge/uprawnienie%20internetu-brak-B12E48">
   <img alt="Bez ciasteczek" src="https://img.shields.io/badge/strona-bez%20ciasteczek%20i%20analityki-697386">
 </p>
 
 <p align="center">
-  <a href="https://vitalio-android.netlify.app"><strong>vitalio-android.netlify.app</strong></a> ·
+  <a href="https://vitalio-app.com"><strong>vitalio-app.com</strong></a> ·
   <a href="https://vitalio-android.netlify.app/en/">English</a> ·
   <a href="https://vitalio-android.netlify.app/#wersje">Wersje</a> ·
   <a href="https://vitalio-android.netlify.app/prywatnosc/">Prywatność</a>
