@@ -148,3 +148,8 @@ iPhone a przycisk „Pobierz” (26.12.2026, dane Umami: 7 z 18 odwiedzających 
 
 Znaczniki na wykresach jako ważna funkcja (Janek 27.12.2026): na stronie brak wzmianki i zrzutu.
 - [ ] Po pierwszym przebiegu CI 1.14.0: zrzut 50_wykres_znaczniki (ferrytyna po starcie żelaza) do galerii, opis w funkcjach Wyników (PL/EN), np. „Znaczniki na wykresie: start leku, zmiana dawki albo diety, żeby widzieć, co wpłynęło na wynik”. Razem z publikacją 1.14.0.
+
+Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: ostrzeżenie o szkodliwym pliku, zgoda na instalację z nieznanego źródła, „Otwórz za pomocą: Instalator pakietów”; „może wielu odstraszyć”):
+- [ ] Propozycja 1 (najtańsza): na Androidzie po kliknięciu „Pobierz APK” rozwija się panel „Teraz telefon zapyta o 3 rzeczy, to normalne” z 3 krokami i zrzutami (Chrome: Pobierz mimo to; zgoda na instalację z tego źródła; Instaluj / Play Protect). Zrzuty od Janka z Xiaomi. Zdarzenie Umami.
+- [ ] Propozycja 2: film „Instalacja w 30 sekund” w sekcji Instalacja (też do postów).
+- [ ] Na później: Samsung Galaxy Store / Huawei AppGallery (bez ostrzeżeń na tych markach); Sklep Play (Janek 26.12.2026: na dziś wykluczony; wrócić przy dalszym wzroście).
