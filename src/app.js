@@ -156,6 +156,24 @@
   var srodowisko = ios ? "ios" : (inapp ? "facebook" : (/Android/i.test(ua) ? "android" : "komputer"));
   document.querySelectorAll("[data-umami-event]").forEach(function (a) { a.setAttribute("data-umami-event-srodowisko", srodowisko); });
 
+  // Android (Janek 27.12.2026): pobieranie rusza od razu, a przy pierwszym pobraniu okno tłumaczy ostrzeżenia telefonu.
+  // Bez przeglądarki Facebooka (tam jest własna notka). ?pomoc-instalacji pokazuje okno od razu (podgląd do akceptacji).
+  var help = document.getElementById("dl-help");
+  if (help && typeof help.showModal === "function") {
+    var seenKey = "vitalio-dl-help";
+    var seen = function () { try { return localStorage.getItem(seenKey) === "1"; } catch (e) { return false; } };
+    var openHelp = function () { if (!help.open) help.showModal(); };
+    help.querySelectorAll("button, a").forEach(function (b) { b.addEventListener("click", function () { help.close(); }); });
+    help.addEventListener("click", function (ev) { if (ev.target === help) help.close(); });
+    help.addEventListener("close", function () { try { localStorage.setItem(seenKey, "1"); } catch (e) {} });
+    if (/[?&]pomoc-instalacji\b/.test(location.search)) openHelp();
+    if (srodowisko === "android") {
+      document.querySelectorAll('[data-umami-event="pobierz-apk"]').forEach(function (a) {
+        a.addEventListener("click", function () { if (!seen()) setTimeout(openHelp, 300); });
+      });
+    }
+  }
+
   // iPhone (Janek 26.12.2026): „Pobierz APK” nie pobiera pliku, którego nie da się zainstalować, tylko podświetla notkę
   // „tylko Android” z linkiem „Daj znać”. Umami liczy to jako osobne zdarzenie pobierz-ios, licznik GitHuba zostaje dla Androida.
   if (ios) {

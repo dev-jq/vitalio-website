@@ -705,6 +705,34 @@ def made_block(lang):
             f'<ul class="tools">{"".join(tools)}</ul><p class="meta">{e(t["tip_hint"])}</p></div>')
 
 
+# Okno „Co pokaże telefon” po pierwszym kliknięciu „Pobierz APK” na Androidzie (decyzja Janka 27.12.2026):
+# pobieranie rusza od razu, okno tłumaczy ostrzeżenie przeglądarki, zgodę na instalację z tego źródła i Play Protect.
+# Pokazuje je app.js tylko na Androidzie (nie w przeglądarce Facebooka) i tylko raz; ?pomoc-instalacji wymusza podgląd.
+DL_HELP = {
+    "pl": {"h": "Pobieranie ruszyło. Co teraz pokaże telefon",
+           "lead": "Vitalio jest spoza Sklepu Play, więc Android zada kilka standardowych pytań. To normalne.",
+           "steps": ["Przeglądarka może ostrzec, że plik może być szkodliwy. Wybierz <strong>Pobierz mimo to</strong>.",
+                     "Otwórz pobrany plik. Za pierwszym razem Android poprosi o zgodę: stuknij <strong>Ustawienia</strong>, włącz <strong>Zezwalaj z tego źródła</strong> i wróć.",
+                     "Stuknij <strong>Zainstaluj</strong>. Jeśli zapyta Play Protect, wybierz <strong>Zainstaluj mimo to</strong> albo zgódź się na skanowanie."],
+           "more": "Więcej o instalacji", "ok": "Rozumiem"},
+    "en": {"h": "Download started. What your phone will show next",
+           "lead": "Vitalio is outside the Play Store, so Android asks a few standard questions. That is normal.",
+           "steps": ["Your browser may warn that the file could be harmful. Choose <strong>Download anyway</strong>.",
+                     "Open the downloaded file. The first time, Android asks for permission: tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> and go back.",
+                     "Tap <strong>Install</strong>. If Play Protect asks, choose <strong>Install anyway</strong> or allow the scan."],
+           "more": "More about installation", "ok": "Got it"},
+}
+
+
+def dl_help(lang):
+    d, p = DL_HELP[lang], T[lang]["prefix"]
+    steps = "".join(f"<li>{x}</li>" for x in d["steps"])
+    return (f'<dialog class="dl-help" id="dl-help" aria-labelledby="dl-help-h"><h2 id="dl-help-h">{e(d["h"])}</h2>'
+            f'<p>{e(d["lead"])}</p><ol>{steps}</ol>'
+            f'<div class="dl-help-act"><a href="{p}/#{IDS[lang]["install"]}" data-umami-event="instalacja-wiecej">{e(d["more"])}</a>'
+            f'<button class="btn btn-primary" type="button" data-umami-event="instalacja-rozumiem" value="ok">{e(d["ok"])}</button></div></dialog>')
+
+
 def env_notes(t):
     """Notki widoczne tylko w przeglądarce Facebooka/Instagrama albo na iPhonie (pokazuje je app.js; Janek 26.12.2026: po pierwszym poście część osób odpadała na okienku „Opuszczasz aplikację”)."""
     ask = (f' <a href="mailto:{CONTACT}?subject={urllib.parse.quote(t["env_ios_subj"])}" data-umami-event="iphone-zainteresowanie">{e(t["env_ios_ask"])}</a>')
@@ -872,6 +900,7 @@ def home(lang):
 </div></section>""")
     out.append("</main>")
     # Pływający „Pobierz” zastąpiony przyciskiem w nagłówku (nawigacja mobilna 12.12.2026).
+    out.append(dl_help(lang))
     out.append(footer(lang))
     return "\n".join(out)
 
