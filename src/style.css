@@ -439,33 +439,50 @@ nav.main a.m-only { display: none; }
 @keyframes env-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 @media (prefers-reduced-motion: reduce) { .env-note-pulse { animation: none; outline: 2px solid var(--red); } }
 
-/* Samouczek /start/ (27–28.12.2026): grupy, spis treści, wyszukiwarka na żywo. */
-.tutorial .tut-lead { font-size: 18px; }
-.tut-search { position: sticky; top: 64px; transition: top .22s ease; z-index: 5; margin: 20px 0 8px; padding: 8px 0; background: var(--bg); }
-.tut-search .ico { position: absolute; left: 14px; top: 22px; width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
-.tut-search input { width: 100%; min-height: 48px; padding: 10px 14px 10px 44px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
-.tut-search input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+/* Samouczek /start/ (27–28.12.2026, UX Kropki): karty kategorii, wiersze z chevronem, numerowane kroki, wyszukiwarka sticky. */
+:root { --warn-bg: #FDF3E1; --warn-line: #F1D9A8; --warn-ink: #7A4B00; --warn-icon: #B26A00; }
+:root[data-theme="dark"] { --warn-bg: #2E2414; --warn-line: #5A4520; --warn-ink: #F3D59A; --warn-icon: #F0B54F; }
+.tutorial .tut-lead { font-size: 18px; color: var(--muted); margin: 8px 0 0; }
+.tut-search { position: sticky; top: 64px; transition: top .22s ease; z-index: 5; margin: 16px 0 8px; padding: 8px 0; background: var(--bg); }
+.tut-search > .ico { position: absolute; left: 14px; top: 22px; width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.tut-search input { width: 100%; min-height: 48px; padding: 10px 48px 10px 44px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.tut-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.tut-search input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.tut-clear { position: absolute; right: 4px; top: 8px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: var(--r-md); }
+.tut-clear[hidden] { display: none; } .tut-clear:hover { color: var(--ink); } .tut-clear:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; } .tut-clear .ico { width: 20px; height: 20px; }
 .tut-search .meta { margin: 8px 2px 0; } .tut-none { margin: 12px 2px 0; }
-.tut-toc { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 24px; }
-.tut-toc-g > a { font-weight: 700; color: var(--ink); text-decoration: none; } .tut-toc ul { list-style: none; padding: 4px 0 12px; margin: 0; }
-.tut-toc ul li { margin: 4px 0; } .tut-toc ul a { font-size: 15px; }
-.tut-group { scroll-margin-top: 140px; } .tut-group > h2 { margin-top: 48px; font-size: 28px; }
-.tut { margin-top: 24px; padding: 8px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 140px; }
+.tut-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0 8px; align-items: start; scroll-margin-top: 120px; }
+.tut-cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+.tutorial .tut-cat-h { display: flex; align-items: center; gap: 10px; margin: 0; padding: 16px 18px 8px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.tut-gi { width: 22px; height: 22px; color: var(--red); flex: none; }
+.tut-cat ul { list-style: none; margin: 0; padding: 0 0 6px; }
+.tut-cat li + li a { border-top: 1px solid var(--line); }
+.tut-cat a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 18px; color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.35; }
+.tut-cat a .ico { width: 18px; height: 18px; color: var(--red); flex: none; }
+.tut-cat a:hover { background: var(--bg); } .tut-cat a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.tut-cat a:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; border-radius: 8px; }
+.tut-group { scroll-margin-top: 120px; } .tut-group > h2 { display: flex; align-items: center; gap: 10px; margin-top: 48px; font-size: 28px; }
+.tut-group > h2 .tut-gi { width: 26px; height: 26px; }
+.tut { margin-top: 24px; padding: 8px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 120px; }
 .tut h3 { font-size: 21px; margin: 16px 0 12px; }
 .tut-grid { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: start; }
 .tut-grid.no-shot { grid-template-columns: 1fr; }
-.tut-steps { padding-left: 22px; margin: 0; } .tut-steps li { margin: 0 0 10px; line-height: 1.55; }
+.tut-steps { list-style: none; counter-reset: krok; padding: 0; margin: 0; }
+.tut-steps li { counter-increment: krok; position: relative; padding-left: 44px; margin: 0 0 14px; line-height: 1.55; min-height: 30px; }
+.tut-steps li::before { content: counter(krok); position: absolute; left: 0; top: -1px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--rose); color: var(--red); font-weight: 700; font-size: 15px; }
 .tut-shot { margin: 0; } .tut-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .tut-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: var(--r-md); background: var(--info-bg); border: 1px solid var(--line); }
 .tut-tip .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }
+.tut-warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); } .tut-warn .ico { color: var(--warn-icon); }
+.tut-back { margin: 12px 0 0; } .tut-back a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.tut-back a:hover { text-decoration: underline; } .tut-back .ico { width: 18px; height: 18px; }
 .tut-cta { margin-top: 40px; }
 .tut-chats { margin-top: 12px; } .tut-chats > p:first-child { margin: 0 0 8px; color: var(--muted); }
 .tut-chats ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.tut-chats a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.tut-chats a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
 .tut-chats a:hover, .tut-chats a:focus-visible { border-color: var(--red); color: var(--red); }
 .tut-chats .meta { margin: 8px 0 0; }
-mark.tut-hit { background: rgba(255, 200, 60, .45); color: inherit; border-radius: 3px; padding: 0 1px; }
-@media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { max-width: 260px; margin: 0 auto; } .tut-toc { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { width: 100%; max-width: 260px; margin: 0 auto; } .tut-index { grid-template-columns: 1fr; } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }

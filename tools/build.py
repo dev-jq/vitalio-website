@@ -526,6 +526,10 @@ def header(lang, here):
     p = t["prefix"]
     # Pozycje z "m" tylko w mobilnym pasku sekcji (desktop bez zmian).
     links = "".join(f'<a href="{p}/{n[0]}" data-sec="{n[0][1:]}"{" class=\"m-only\"" if len(n) > 2 else ""}>{e(n[1])}</a>' for n in t["nav"])
+    if here == "start":
+        # Samouczek (UX Kropki 28.12.2026): zamiast 8 kotwic strony głównej krótkie menu z aktywnym „Samouczek”.
+        sub = TUTORIAL[lang]["nav"]
+        links = "".join(f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == TUTORIAL[lang]["path"] else ""}>{e(l)}</a>' for h, l in sub)
     other = t["other"] if here == "home" else ({"pl": "/en/start/", "en": "/start/"}[lang] if here == "start" else ("/prywatnosc/" if lang == "en" else "/en/privacy/"))
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
@@ -988,7 +992,7 @@ def privacy(lang):
                       f'<main id="main" class="doc"><nav class="crumbs" aria-label="{"Ścieżka" if lang == "pl" else "Breadcrumb"}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(t["pp_h"])}</span></nav><h1>{e(t["pp_h"])}</h1><p>{upd}</p>{body}</main>', footer(lang)])
 
 # Samouczek (27–28.12.2026, Janek): treść w tools/tutorial.py, grupy tematyczne i wyszukiwarka na żywo (app.js).
-from tutorial import TUTORIAL, TUTORIAL_DATE, AI_CHATS, AI_CHATS_LABEL, AI_CHATS_NOTE  # noqa: E402
+from tutorial import TUTORIAL, TUTORIAL_DATE, AI_CHATS, AI_CHATS_LABEL, AI_CHATS_NOTE, GROUP_ICONS, WARN_IDS  # noqa: E402
 
 
 def _norm(txt):
@@ -1001,28 +1005,36 @@ def _norm(txt):
 def tutorial(lang):
     t, d = T[lang], TUTORIAL[lang]
     path = d["path"]
-    toc, body, n = [], [], 0
+    chev, n = icon("chevron-right"), 0
+    cards, body = [], []
     for gid, gtitle, secs in d["groups"]:
-        toc.append(f'<li class="tut-toc-g" data-g="{gid}"><a href="#{gid}">{e(gtitle)}</a><ul>'
-                   + "".join(f'<li data-s="{sid}"><a href="#{sid}">{e(h)}</a></li>' for sid, h, *_ in secs) + "</ul></li>")
+        gi = icon(GROUP_ICONS.get(gid, "book-open"), "ico tut-gi")
+        cards.append(f'<div class="tut-cat" data-g="{gid}"><p class="tut-cat-h">{gi}{e(gtitle)}</p><ul>'
+                     + "".join(f'<li data-s="{sid}"><a href="#{sid}"><span>{e(h)}</span>{chev}</a></li>' for sid, h, *_ in secs) + "</ul></div>")
         items = []
         for sid, h, shot, steps, tip, kw in secs:
             hay = _norm(" ".join([h, kw, tip] + steps))
             chats = ""
             if sid == "import":
                 chats = (f'<div class="tut-chats"><p>{e(AI_CHATS_LABEL[lang])}</p><ul>'
-                         + "".join(f'<li><a href="{u}" rel="nofollow noopener noreferrer" target="_blank" data-umami-event="czat-ai" data-umami-event-czat="{e(n)}">{e(n)}</a></li>' for n, u in AI_CHATS)
+                         + "".join(f'<li><a href="{u}" rel="nofollow noopener noreferrer" target="_blank" data-umami-event="czat-ai" data-umami-event-czat="{e(nm)}">{e(nm)}</a></li>' for nm, u in AI_CHATS)
                          + f'</ul><p class="meta">{e(AI_CHATS_NOTE[lang])}</p></div>')
             fig = f'<figure class="tut-shot">{shot_img(shot, h, "(max-width: 640px) 60vw, 240px", lazy=n > 0)}</figure>' if shot else ""
+            if sid in WARN_IDS:
+                note = f'<p class="tut-tip tut-warn" role="note">{icon("triangle-alert")}<span><strong>{e(d["warn"])}.</strong> {tip}</span></p>'
+            else:
+                note = f'<p class="tut-tip">{icon("info")}<span>{tip}</span></p>'
             items.append(f'<section class="tut" id="{sid}" data-k="{e(hay)}"><h3>{e(h)}</h3><div class="tut-grid{"" if shot else " no-shot"}">'
                          f'<ol class="tut-steps" aria-label="{e(d["steps_label"])}">{"".join(f"<li>{x}</li>" for x in steps)}</ol>{fig}</div>'
-                         f'{chats}<p class="tut-tip">{icon("info")}<span>{tip}</span></p></section>')
+                         f'{chats}{note}<p class="tut-back"><a href="#tut-toc">{icon("arrow-up")}{e(d["all"])}</a></p></section>')
             n += 1
-        body.append(f'<div class="tut-group" id="{gid}" data-g="{gid}"><h2>{e(gtitle)}</h2>{"".join(items)}</div>')
+        body.append(f'<div class="tut-group" id="{gid}" data-g="{gid}"><h2>{icon(GROUP_ICONS.get(gid, "book-open"), "ico tut-gi")}{e(gtitle)}</h2>{"".join(items)}</div>')
     search = (f'<div class="tut-search" role="search"><label class="sr" for="tut-q">{e(d["search_label"])}</label>'
               f'{icon("search")}<input id="tut-q" type="search" placeholder="{e(d["search_ph"])}" autocomplete="off" enterkeyhint="search">'
+              f'<button class="tut-clear" id="tut-clear" type="button" aria-label="{e(d["clear"])}" hidden>{icon("x")}</button>'
               f'<p class="meta" id="tut-count" aria-live="polite" data-found="{e(d["found"])}" hidden></p>'
               f'<p class="tut-none" id="tut-none" hidden>{e(d["none"])} <a href="mailto:{CONTACT}">{CONTACT}</a></p></div>')
+    toc = f'<nav class="tut-index" id="tut-toc" aria-label="{e(d["toc"])}">{"".join(cards)}</nav>'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": f"{SITE}{path}#page", "url": f"{SITE}{path}", "name": d["title"], "description": d["desc"],
          "inLanguage": "pl-PL" if lang == "pl" else "en", "isPartOf": {"@id": f"{SITE}/#website"}, "dateModified": TUTORIAL_DATE},
@@ -1033,7 +1045,7 @@ def tutorial(lang):
     crumbs = "Ścieżka" if lang == "pl" else "Breadcrumb"
     return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
         f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
-        f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}<ul class="tut-toc" id="tut-toc">{"".join(toc)}</ul>{"".join(body)}'
+        f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}{toc}{"".join(body)}'
         f'<p class="tut-cta"><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></p>'
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 

@@ -193,7 +193,7 @@
       });
       groups.forEach(function (g) {
         var any = g.querySelector(".tut:not([hidden])"); g.hidden = !any;
-        var li = toc && toc.querySelector('li[data-g="' + g.id + '"]'); if (li) li.hidden = !any;
+        var cat = toc && toc.querySelector('[data-g="' + g.id + '"]'); if (cat) cat.hidden = !any;
       });
       var active = words.length > 0;
       count.hidden = !active || shown === 0; count.textContent = count.getAttribute("data-found").replace("{n}", shown);
@@ -206,16 +206,21 @@
       }, 1500);
     };
     tq.addEventListener("input", run);
+    var clr = document.getElementById("tut-clear");
+    var syncClr = function () { if (clr) clr.hidden = !tq.value; };
+    tq.addEventListener("input", syncClr);
+    if (clr) clr.addEventListener("click", function () { tq.value = ""; run(); syncClr(); tq.focus(); });
+    tq.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && tq.value) { tq.value = ""; run(); syncClr(); } });
     // Wyszukiwarka przykleja się tuż pod nagłówkiem, także gdy na telefonie nagłówek chowa górny wiersz (klasa compact).
-    var hdr = document.querySelector("header.top"), box = tq.closest(".tut-search");
-    var pos = function () { if (hdr && box) box.style.top = Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + "px"; };
+    var tHdr = document.querySelector("header.top"), box = tq.closest(".tut-search");
+    var pos = function () { if (tHdr && box) box.style.top = Math.max(0, Math.round(tHdr.getBoundingClientRect().bottom)) + "px"; };
     var later = null;
     window.addEventListener("scroll", function () { requestAnimationFrame(pos); clearTimeout(later); later = setTimeout(pos, 260); }, { passive: true });
     window.addEventListener("resize", pos);
-    if (hdr) hdr.addEventListener("transitionend", pos);
+    if (tHdr) tHdr.addEventListener("transitionend", pos);
     pos();
     var pre = new URLSearchParams(location.search).get("q");
-    if (pre) { tq.value = pre; run(); }
+    if (pre) { tq.value = pre; run(); syncClr(); }
   }
 
   // iPhone (Janek 26.12.2026): „Pobierz APK” nie pobiera pliku, którego nie da się zainstalować, tylko podświetla notkę

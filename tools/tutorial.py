@@ -8,6 +8,12 @@ Bez długich myślników.
 
 TUTORIAL_DATE = "2026-12-28"
 
+# Ikona kategorii (Lucide z src/icons) i poradniki z ostrzeżeniem (bursztyn) zamiast neutralnej wskazówki (UX Kropki 28.12.2026).
+GROUP_ICONS = {"na-start": "rocket", "getting-started": "rocket", "telefon": "smartphone", "phone": "smartphone",
+               "wyniki": "chart-line", "results": "chart-line", "dopasuj": "sliders-horizontal", "customise": "sliders-horizontal",
+               "dane": "shield-check", "data": "shield-check"}
+WARN_IDS = {"usuwanie", "delete", "aktualizacja", "update"}
+
 # Czaty AI, które przyjmują zdjęcie (darmowe wersje), do poradnika o imporcie (Janek 28.12.2026). Linki z rel="nofollow".
 # Kolejność: najpopularniejsze w Polsce najpierw; tylko 5 najbardziej znanych (Janek 28.12.2026). Nie polecamy żadnego: wybór należy do użytkownika.
 AI_CHATS = [
@@ -23,10 +29,10 @@ TUTORIAL = {
     "pl": {
         "path": "/start/", "title": "Samouczek Vitalio: poradniki krok po kroku", "h1": "Samouczek Vitalio",
         "desc": "Poradniki Vitalio krok po kroku: instalacja i aktualizacja, import wyników ze zdjęcia przez czat AI, wizyty i leki z przypomnieniami, normy i wykresy, raport PDF, kopia zapasowa i nowy telefon.",
-        "lead": "Krótkie poradniki krok po kroku. Każdy zajmie Ci minutę lub dwie. Wszystko robisz w aplikacji, bez konta i bez internetu.",
-        "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
+        "lead": "Krótkie instrukcje krok po kroku, każda na minutę lub dwie.",
+        "nav": [("/", "Strona główna"), ("/start/", "Samouczek"), ("/#faq", "FAQ")], "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
         "search_label": "Szukaj w samouczku", "search_ph": "Szukaj, np. kopia, normy",
-        "found": "Pasujące poradniki: {n}", "none": "Nic nie pasuje. Spróbuj innego słowa albo napisz do nas:",
+        "found": "Pasujące poradniki: {n}", "clear": "Wyczyść wyszukiwanie", "toc": "Spis poradników", "all": "Wszystkie poradniki", "warn": "Uwaga", "none": "Nic nie pasuje. Spróbuj innego słowa albo napisz do nas:",
         "groups": [
             ("na-start", "Na start", [
                 ("import", "Wyniki badań ze zdjęcia przez czat AI", "import-ai", [
@@ -34,7 +40,7 @@ TUTORIAL = {
                     "Zrób zdjęcie wydruku i zakryj na nim dane osobowe (imię i nazwisko, PESEL, kody kreskowe).",
                     "Stuknij <strong>Kopiuj polecenie</strong> i wyślij je razem ze zdjęciem do wybranego czatu AI (np. ChatGPT, Claude, Gemini).",
                     "Skopiuj odpowiedź czatu, wklej ją w Vitalio, sprawdź wartości i zapisz.",
-                ], "Vitalio działa bez internetu: zdjęcie i rozmowę z czatem AI obsługujesz sam, do aplikacji trafiają tylko gotowe wyniki.",
+                ], "Vitalio niczego nie wysyła. Zdjęcie trafia tylko do czatu AI, który sam wybierzesz, na zasadach tej usługi. Do Vitalio wklejasz gotowe wyniki.",
                  "import ai chatgpt gemini claude zdjęcie wydruk przepisać pdf"),
                 ("reczne", "Wynik wpisany ręcznie, np. cholesterol", "dodaj-wynik", [
                     "Otwórz <strong>Wyniki</strong> i stuknij <strong>Dodaj wyniki</strong>.",
@@ -165,7 +171,8 @@ TUTORIAL = {
                     "Wszystkie dane usuniesz w <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport &gt; Usuń wszystkie dane</strong>.",
                     "To usuwa trwale wpisy, ustawienia i punkty przywracania. Aplikacja zostaje, pusta jak po instalacji.",
                     "Odinstalowanie aplikacji też usuwa wszystkie dane z telefonu.",
-                ], "Przed usunięciem zrób kopię, jeśli dane mogą Ci się jeszcze przydać.",
+                    "Pliki zapisane poza aplikacją (kopie zapasowe, raporty PDF, eksporty na Dysku Google albo w komputerze) zostają. Usuń je osobno, jeśli chcesz.",
+                ], "Tej operacji nie da się cofnąć. Przed usunięciem zrób kopię, jeśli dane mogą Ci się jeszcze przydać.",
                  "usunąć dane usuń wszystko odinstalować skasować"),
             ]),
         ],
@@ -173,10 +180,10 @@ TUTORIAL = {
     "en": {
         "path": "/en/start/", "title": "Vitalio tutorial: step-by-step guides", "h1": "Vitalio tutorial",
         "desc": "Step-by-step Vitalio guides: installing and updating, importing results from a photo via an AI chat, appointments and medicines with reminders, ranges and charts, PDF report, backup and a new phone.",
-        "lead": "Short step-by-step guides. Each takes a minute or two. Everything happens in the app, without an account and offline. The app is in Polish, so button names are given in Polish in brackets.",
-        "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
+        "lead": "Short step-by-step guides, a minute or two each. The app is in Polish, so button names are given in Polish in brackets.",
+        "nav": [("/en/", "Home"), ("/en/start/", "Tutorial"), ("/en/#faq", "FAQ")], "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
         "search_label": "Search the tutorial", "search_ph": "Search, e.g. backup, ranges",
-        "found": "Matching guides: {n}", "none": "Nothing matches. Try another word or write to us:",
+        "found": "Matching guides: {n}", "clear": "Clear search", "toc": "List of guides", "all": "All guides", "warn": "Caution", "none": "Nothing matches. Try another word or write to us:",
         "groups": [
             ("getting-started", "Getting started", [
                 ("import", "Lab results from a photo via an AI chat", "import-ai", [
@@ -184,7 +191,7 @@ TUTORIAL = {
                     "Take a photo of the printout and cover personal data (name, ID numbers, barcodes).",
                     "Tap <strong>Copy prompt</strong> (Kopiuj polecenie) and send it with the photo to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini).",
                     "Copy the chat's answer, paste it into Vitalio, check the values and save.",
-                ], "Vitalio works offline: you handle the photo and the AI chat yourself, only the finished results go into the app.",
+                ], "Vitalio sends nothing. The photo goes only to the AI chat you choose, under that service's rules. You paste the finished results into Vitalio.",
                  "import ai chatgpt gemini claude photo printout"),
                 ("manual", "A result entered manually, e.g. cholesterol", "dodaj-wynik", [
                     "Open <strong>Results</strong> (Wyniki) and tap <strong>Add results</strong> (Dodaj wyniki).",
@@ -315,7 +322,8 @@ TUTORIAL = {
                     "Delete all data in <strong>Settings &gt; Security and data &gt; Backup and import/export &gt; Delete all data</strong> (Usuń wszystkie dane).",
                     "This permanently removes entries, settings and restore points. The app stays, empty as after installation.",
                     "Uninstalling the app also deletes all data from the phone.",
-                ], "Make a backup before deleting if you may still need the data.",
+                    "Files saved outside the app (backups, PDF reports, exports on Google Drive or a computer) stay. Delete them separately if you want.",
+                ], "This cannot be undone. Make a backup before deleting if you may still need the data.",
                  "delete data remove everything uninstall erase"),
             ]),
         ],
