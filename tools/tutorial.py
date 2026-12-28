@@ -11,8 +11,8 @@ TUTORIAL_DATE = "2026-12-28"
 # Ikona kategorii (Lucide z src/icons) i poradniki z ostrzeżeniem (bursztyn) zamiast neutralnej wskazówki (UX Kropki 28.12.2026).
 GROUP_ICONS = {"na-start": "rocket", "getting-started": "rocket", "telefon": "smartphone", "phone": "smartphone",
                "wyniki": "chart-line", "results": "chart-line", "dopasuj": "sliders-horizontal", "customise": "sliders-horizontal",
-               "dane": "shield-check", "data": "shield-check"}
-WARN_IDS = {"usuwanie", "delete", "aktualizacja", "update"}
+               "dane": "shield-check", "data": "shield-check", "codzienne": "heart-pulse", "daily": "heart-pulse"}
+WARN_IDS = {"usuwanie", "delete", "aktualizacja", "update", "poprawianie", "edit-results"}
 
 # Czaty AI, które przyjmują zdjęcie (darmowe wersje), do poradnika o imporcie (Janek 28.12.2026). Linki z rel="nofollow".
 # Kolejność: najpopularniejsze w Polsce najpierw; tylko 5 najbardziej znanych (Janek 28.12.2026). Nie polecamy żadnego: wybór należy do użytkownika.
@@ -53,20 +53,56 @@ TUTORIAL = {
                     "Otwórz <strong>Terminy</strong> i stuknij <strong>Nowy termin</strong>.",
                     "Wpisz, co to za wizyta, wybierz datę i godzinę, możesz dodać miejsce i notatkę.",
                     "Zapisz. Przypomnienie przyjdzie dzień wcześniej wieczorem, rano w dniu wizyty i 2 godziny przed nią (gdy podasz godzinę).",
-                ], "Przed wizytą użyj <strong>Przygotuj wizytę</strong>: zbierzesz pytania do lekarza i wyniki do pokazania.",
+                ], "Jak zebrać pytania i wyniki przed wizytą, opisuje poradnik „Przygotowanie do wizyty u lekarza”.",
                  "termin wizyta lekarz badanie kalendarz przypomnienie terminarz"),
+                ("przygotowanie", "Przygotowanie do wizyty u lekarza", None, [
+                    "Na <strong>Przeglądzie</strong>, w karcie najbliższego terminu, stuknij <strong>Przygotuj wizytę</strong>. Każdą wizytę otworzysz też w <strong>Terminach</strong>.",
+                    "W sekcji <strong>Pytania i sprawy</strong> dopisz, o co chcesz zapytać (<strong>Nowe pytanie do lekarza</strong>).",
+                    "Przejrzyj wyniki z tematu wizyty, <strong>Pomiary i objawy do wizyty</strong> oraz <strong>Rozpoznania i ważne informacje</strong>.",
+                    "Jeśli lekarz ma zobaczyć pomiary domowe, stuknij <strong>Raport pomiarów PDF</strong>.",
+                ], "Wyniki dobierają się według etykiety terminu, np. tarczyca albo kardiolog. Etykiety zmienisz w Ustawienia &gt; Etykiety terminów.",
+                 "przygotować wizyta lekarz pytania sprawy wyniki do wizyty rozpoznania"),
                 ("leki", "Leki i suplementy z zapasem", "leki", [
                     "Otwórz <strong>Leki</strong> (albo <strong>Suplementy</strong>) i dodaj pozycję z dawką i porą dnia.",
                     "W menu leku wybierz <strong>Śledź zapas</strong> i wpisz, ile masz w domu.",
                     "Vitalio policzy, na ile dni wystarczy, i przypomni o dokupieniu (domyślnie 21 dni przed końcem leku i 7 dni przed końcem suplementu).",
                 ], "Progi przypomnień zmienisz w Ustawieniach, w sekcji Przypomnienia.",
                  "lek leki suplement witamina dawka zapas tabletki dokupić"),
-                ("bezpieczenstwo", "Blokada aplikacji i karta ratunkowa", "karta", [
-                    "W <strong>Ustawienia &gt; Blokada aplikacji</strong> włącz odcisk palca albo blokadę ekranu telefonu.",
-                    "W <strong>Kartotece</strong> otwórz <strong>Kartę ratunkową</strong> i wybierz, co ma na niej być (np. grupa krwi, alergie, kontakt).",
-                    "Kartę możesz dodać jako tapetę ekranu blokady albo widżet, żeby ratownik zobaczył ją bez odblokowania telefonu.",
-                ], "Dane z karty i kod QR odczyta każdy, kto widzi ekran: wpisuj tylko to, co ma zobaczyć ratownik.",
-                 "blokada odcisk palca pin karta ratunkowa ratownik qr widżet tapeta"),
+                ("blokada", "Blokada aplikacji", "blokada", [
+                    "Jeśli telefon nie ma blokady ekranu, najpierw ustaw ją w telefonie (PIN, wzór albo odcisk palca).",
+                    "W <strong>Ustawienia &gt; Blokada aplikacji</strong> włącz <strong>Wymagaj odblokowania</strong>.",
+                    "Możesz też włączyć <strong>Zablokuj ponownie po wyjściu z aplikacji</strong> i <strong>Chroń ekran</strong> (ukrywa podgląd w ostatnich aplikacjach i blokuje zrzuty ekranu).",
+                ], "Gdy odcisk palca nie zadziała, na ekranie blokady stuknij <strong>Użyj PIN-u lub wzoru telefonu</strong>.",
+                 "blokada odcisk palca twarz pin wzór odblokować nie mogę odblokować zrzuty ekranu ochrona"),
+                ("karta-ratunkowa", "Karta ratunkowa i widget", "karta", [
+                    "Uzupełnij grupę krwi, alergie i rozpoznania w <strong>Kartotece</strong> (poradnik „Kartoteka” niżej).",
+                    "Z Kartoteki przejdź do <strong>Karty ratunkowej</strong>, wybierz, co ma być widoczne, i ustaw <strong>Język kodu</strong> QR.",
+                    "Dodaj kontakt alarmowy: <strong>Telefon</strong> i opcjonalnie <strong>Relacja</strong>, bez imienia i nazwiska. Potem <strong>Potwierdź udostępnienie</strong>.",
+                    "Na ekran blokady: <strong>Zapisz tapetę ekranu blokady</strong>. Na ekran główny: <strong>Dodaj widget</strong>.",
+                ], "Kartę i kod QR odczyta każdy, kto widzi ekran: wpisuj tylko to, co ma zobaczyć ratownik. Tapeta to zwykły obraz, więc po zmianie danych zapisz nową.",
+                 "karta ratunkowa ratownik qr widget widżet tapeta ekran blokady kontakt alarmowy grupa krwi"),
+            ]),
+            ("codzienne", "Codzienne zdrowie", [
+                ("pomiary", "Pomiary domowe: ciśnienie, glukoza, masa ciała", "pomiary", [
+                    "Otwórz <strong>Pomiary</strong>. Jeśli ich nie widzisz, włącz moduł w <strong>Ustawienia &gt; Moduły i nawigacja</strong>.",
+                    "Przy karcie <strong>Ciśnienie i tętno</strong>, <strong>Glukoza</strong> albo <strong>Masa ciała</strong> stuknij plus, wpisz wartości (przy glukozie także porę, np. <strong>Na czczo</strong>) i <strong>Zapisz</strong>.",
+                    "Stuknij kartę, żeby zobaczyć wykres, średnie i historię. Pomiar poprawisz albo usuniesz, stukając go na liście.",
+                    "Możesz ustawić <strong>Własny cel</strong>, np. zalecony przez lekarza.",
+                ], "Wartość poza celem to informacja do rozmowy z lekarzem, nie rozpoznanie.",
+                 "pomiary domowe ciśnienie tętno glukoza cukier masa ciała waga cel"),
+                ("objawy", "Dziennik objawów i statystyki", "objawy", [
+                    "Otwórz <strong>Objawy</strong> (Dziennik objawów). Jeśli ich nie widzisz, włącz moduł w <strong>Ustawienia &gt; Moduły i nawigacja</strong>.",
+                    "Stuknij <strong>Dodaj wpis</strong>, wybierz objaw albo wpisz <strong>Własny objaw</strong>.",
+                    "Ustaw <strong>Nasilenie objawu</strong> (1 do 5), datę i początek, zaznacz <strong>Nadal trwa</strong> albo wpisz <strong>Czas trwania</strong>, możesz dodać notatkę.",
+                    "Karta <strong>Wpisy</strong> to historia, a <strong>Statystyki</strong> pokazują, jak często i z jakim nasileniem wpisywałeś objawy w wybranym okresie.",
+                ], "Dziennik pomaga opisać objawy lekarzowi i nie stawia rozpoznań. W sytuacji zagrożenia życia dzwoń 112.",
+                 "objawy dziennik ból głowy nasilenie statystyki wpis"),
+                ("raport-pomiarow", "Raport PDF z pomiarów domowych", None, [
+                    "W <strong>Pomiarach</strong> stuknij <strong>Raport pomiarów PDF</strong> (albo ikonę raportu w szczegółach wybranej karty).",
+                    "Wybierz zakres dat i rodzaje pomiarów. Możesz dołączyć <strong>Notatki do pomiarów</strong>.",
+                    "Stuknij <strong>Pokaż podgląd</strong>, potem <strong>Zapisz plik</strong> albo <strong>Udostępnij</strong>.",
+                ], "PDF zawiera dane zdrowotne i nie jest szyfrowany. Raport nie jest kopią zapasową.",
+                 "raport pdf pomiary ciśnienie glukoza lekarz wydruk"),
             ]),
             ("telefon", "Instalacja i telefon", [
                 ("instalacja", "Instalacja Vitalio z pliku", None, [
@@ -96,6 +132,19 @@ TUTORIAL = {
                     "Własny cel ustawisz w szczegółach wyniku: <strong>Zakresy odniesienia &gt; Ustaw cel</strong>, na przykład zalecony przez lekarza.",
                 ], "„Bez oceny” albo „Bez zakresu” oznacza, że dla tego parametru nie ma zakresu albo jest to wskaźnik wyliczany. Vitalio nie stawia diagnoz.",
                  "normy norma zakres skąd normy kolory czerwony żółty zielony optimum cel własny bez oceny"),
+                ("poprawianie", "Poprawianie i usuwanie wyników", None, [
+                    "Otwórz <strong>Wyniki</strong> i stuknij parametr, np. TSH.",
+                    "W <strong>Historii wyników</strong> stuknij ołówek, popraw wartość, jednostkę albo datę i <strong>Zapisz</strong>.",
+                    "Kosz usuwa wynik (z potwierdzeniem). Oko tylko ukrywa wynik na wykresie: zostaje w historii i w raporcie.",
+                ], "Usuniętego wyniku nie da się przywrócić inaczej niż z kopii zapasowej. Jeśli wynik ma tylko zniknąć z wykresu, użyj oka.",
+                 "poprawić edytować usunąć wynik błąd pomyłka ukryć wykres"),
+                ("import-bledy", "Import wyników i rozwiązywanie błędów", None, [
+                    "W imporcie przez AI wklej odpowiedź czatu w <strong>Wklej wyniki</strong> albo wczytaj <strong>Plik CSV</strong> (np. tabelę z Excela z kolumnami Year, Month, Day, Item Name, Item Abbr, Value, Unit).",
+                    "Przed zapisem zobaczysz listę wyników. Badanie spoza katalogu ma dopisek „(nowy parametr)” i zostanie dodane jako własny parametr.",
+                    "Komunikat „Nie rozpoznaję tabeli” oznacza inny format odpowiedzi. Skopiuj całą odpowiedź jeszcze raz albo poproś czat o wynik dokładnie według polecenia.",
+                    "„Pominięte, inna jednostka”: tych wartości aplikacja nie przeliczy. Dodaj je ręcznie po przeliczeniu.",
+                ], "Ten sam parametr z tej samej daty zostanie nadpisany, nic się nie zdubluje. AI może się pomylić, więc przed zapisem porównaj wartości z wydrukiem.",
+                 "import błąd nie rozpoznaję tabeli csv excel nowy parametr pominięte jednostka nadpisany"),
                 ("wlasny-parametr", "Parametr, którego nie ma na liście", None, [
                     "Otwórz <strong>Wyniki</strong> i stuknij <strong>Dodaj wyniki</strong>.",
                     "Przewiń na dół formularza i stuknij <strong>Dodaj własny parametr</strong>.",
@@ -117,7 +166,7 @@ TUTORIAL = {
                 ("raport", "Raport PDF dla lekarza", "raport-pdf", [
                     "Otwórz <strong>Wyniki</strong> i stuknij <strong>Raport PDF do wizyty</strong>.",
                     "Wybierz okres i parametry (np. <strong>Obserwowane</strong>), potem <strong>Generuj PDF</strong>.",
-                    "W podglądzie stuknij <strong>Zapisz</strong> albo <strong>Udostępnij</strong>, żeby wysłać raport lub go wydrukować.",
+                    "Stuknij <strong>Pokaż podgląd</strong>, potem <strong>Zapisz plik</strong> albo <strong>Udostępnij</strong>, żeby wysłać raport lub go wydrukować.",
                 ], "Raport zawiera dane zdrowotne bez szyfrowania. Udostępniaj go tylko zaufanym osobom, np. lekarzowi.",
                  "raport pdf lekarz wydruk wizyta wysłać udostępnić drukować"),
                 ("zdjecie", "Dobre zdjęcie wydruku dla czatu AI", None, [
@@ -135,12 +184,12 @@ TUTORIAL = {
                     "Kolejność grup w Wynikach: <strong>Ustawienia &gt; Wyniki: zakresy i grupy</strong>, karta <strong>Grupy wyników</strong>.",
                 ], "Ukryta zakładka nie usuwa danych: wpisy zostają i wrócą po ponownym włączeniu.",
                  "kolejność menu dolne przegląd ekran główny ukryć zakładki przeciągnąć grupy"),
-                ("kartoteka", "Kartoteka i karta ratunkowa", None, [
-                    "Otwórz <strong>Kartotekę</strong> i stuknij ołówek, żeby uzupełnić dane: grupę krwi, alergie, rozpoznania.",
-                    "Z Kartoteki przejdź do <strong>Karty ratunkowej</strong>. Wybierz pola, język kodu i dodaj kontakt alarmowy.",
-                    "Potwierdź udostępnienie, potem dodaj widżet albo zapisz tapetę ekranu blokady.",
-                ], "Zmiany w Kartotece zaktualizują kartę. Po zmianie zapisz tapetę jeszcze raz, bo stara zostaje w telefonie.",
-                 "kartoteka edycja grupa krwi alergie rozpoznania karta ratunkowa kontakt"),
+                ("kartoteka", "Kartoteka: grupa krwi, alergie, rozpoznania", None, [
+                    "Otwórz <strong>Kartotekę</strong> (w menu „Więcej”) i stuknij ołówek.",
+                    "Uzupełnij grupę krwi, alergie i rozpoznania, potem zapisz.",
+                    "Te dane trafiają na kartę ratunkową i do przygotowania wizyty (<strong>Rozpoznania i ważne informacje</strong>).",
+                ], "Co pokazać ratownikowi, ustawisz w poradniku <a href=\"#karta-ratunkowa\">„Karta ratunkowa i widget”</a>. Po zmianie danych zapisz tapetę jeszcze raz.",
+                 "kartoteka edycja grupa krwi alergie rozpoznania choroby"),
                 ("kreator", "Zmiana ustawień z pierwszego uruchomienia", None, [
                     "Imię, płeć i rok urodzenia zmienisz w <strong>Ustawienia &gt; Profil i kartoteka</strong>. Od płci zależą normy wyników.",
                     "Moduły (np. Płodność, Terminarz) włączysz w <strong>Ustawienia &gt; Moduły i nawigacja</strong>.",
@@ -158,14 +207,26 @@ TUTORIAL = {
                 ("kopia", "Kopia zapasowa, żeby nic nie zginęło", "kopie", [
                     "Otwórz <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport</strong>.",
                     "Stuknij <strong>Eksport kopii</strong> i zapisz plik poza telefonem, np. na Dysku Google albo w komputerze.",
-                    "Wygodniej: <strong>Wybierz folder</strong> w Automatycznej kopii co miesiąc, a kopia zapisze się sama.",
-                ], "Dane są tylko w Twoim telefonie. Bez kopii utrata telefonu oznacza utratę historii zdrowia.",
-                 "kopia zapasowa backup eksport zapisać dysk google automatyczna"),
+                    "Jeśli kopia trafi do chmury, zaznacz <strong>Kopia zaszyfrowana</strong> i ustaw hasło. Hasła nie da się odzyskać.",
+                ], "Kopia bez hasła: każdy, kto ma plik, może go odczytać. Wygodniej jest włączyć automatyczną kopię (następny poradnik).",
+                 "kopia zapasowa backup eksport zapisać dysk google hasło szyfrowanie"),
+                ("auto-kopia", "Automatyczne kopie zapasowe", None, [
+                    "W <strong>Ustawienia &gt; Kopia zapasowa i import/eksport</strong> znajdź <strong>Automatyczna kopia co miesiąc</strong>.",
+                    "Stuknij <strong>Wybierz folder</strong> i wskaż miejsce poza telefonem, np. folder na Dysku Google.",
+                    "Kopia zapisze się sama raz w miesiącu. <strong>Kopia teraz</strong> zapisze ją od razu.",
+                ], "Gdy zapis się nie uda (np. po zmianie konta Google), Vitalio pokaże komunikat: wybierz folder ponownie albo zrób kopię ręcznie.",
+                 "automatyczna kopia co miesiąc folder dysk google backup sama"),
+                ("przywracanie", "Przywracanie danych z kopii", None, [
+                    "W <strong>Ustawienia &gt; Kopia zapasowa i import/eksport</strong> stuknij <strong>Przywróć z kopii</strong> i wybierz plik.",
+                    "Kopię zaszyfrowaną otworzysz hasłem (<strong>Odszyfruj</strong>).",
+                    "Wybierz <strong>Zastąp sekcje z kopii</strong> albo <strong>Scal z obecnymi (nic nie usuwa)</strong>. Możesz zaznaczyć <strong>Przywróć też ustawienia</strong>.",
+                ], "Przed przywróceniem Vitalio zapisuje obecny stan. W <strong>Punktach przywracania</strong> możesz to cofnąć.",
+                 "przywrócić przywracanie wczytać kopia odszyfruj scal zastąp punkt przywracania cofnąć"),
                 ("nowy-telefon", "Przeniesienie na nowy telefon", None, [
                     "Na starym telefonie zrób <strong>Eksport kopii</strong> i zapisz plik tam, gdzie otworzysz go na nowym (np. Dysk Google).",
                     "Na nowym telefonie zainstaluj Vitalio (poradnik „Instalacja” wyżej).",
-                    "Na pierwszym ekranie wybierz <strong>Wczytaj kopię zapasową</strong>. Możesz też później: <strong>Kopia zapasowa i import/eksport &gt; Przywróć</strong>.",
-                ], "Zaznacz <strong>Przywróć też ustawienia</strong>, żeby zachować swój układ aplikacji.",
+                    "Na pierwszym ekranie wybierz <strong>Wczytaj kopię zapasową</strong> albo zrób to później (poradnik „Przywracanie danych z kopii”).",
+                ], "Zaszyfrowana kopia wymaga hasła także na nowym telefonie. Blokadę aplikacji włącz na nowym telefonie od nowa.",
                  "nowy telefon przenieść przeniesienie zmiana telefonu przywrócić kopia wczytać"),
                 ("usuwanie", "Usunięcie danych lub aplikacji", None, [
                     "Wszystkie dane usuniesz w <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport &gt; Usuń wszystkie dane</strong>.",
@@ -204,20 +265,56 @@ TUTORIAL = {
                     "Open <strong>Appointments</strong> (Terminy) and tap <strong>New appointment</strong> (Nowy termin).",
                     "Enter what it is, pick the date and time, optionally add a place and a note.",
                     "Save. You get a reminder the evening before, in the morning and 2 hours before (if you set a time).",
-                ], "Before the visit use <strong>Prepare visit</strong> (Przygotuj wizytę) to collect questions for the doctor and results to show.",
+                ], "How to collect questions and results before the visit is described in “Preparing for a doctor's visit”.",
                  "appointment visit doctor calendar reminder"),
+                ("prepare-visit", "Preparing for a doctor's visit", None, [
+                    "On the <strong>Overview</strong> (Przegląd), in the next appointment card, tap <strong>Prepare visit</strong> (Przygotuj wizytę). You can also open any visit in <strong>Appointments</strong> (Terminy).",
+                    "In <strong>Questions and matters</strong> (Pytania i sprawy) add what you want to ask (<strong>New question for the doctor</strong>, Nowe pytanie do lekarza).",
+                    "Review the results for the visit topic, <strong>Measurements and symptoms for the visit</strong> (Pomiary i objawy do wizyty) and <strong>Diagnoses and important information</strong> (Rozpoznania i ważne informacje).",
+                    "If the doctor should see your home measurements, tap <strong>Measurements PDF report</strong> (Raport pomiarów PDF).",
+                ], "Results are picked by the appointment label, e.g. thyroid or cardiologist. Change labels in Settings &gt; Appointment labels (Etykiety terminów).",
+                 "prepare visit doctor questions matters results diagnoses"),
                 ("meds", "Medicines and supplements with stock", "leki", [
                     "Open <strong>Medicines</strong> (Leki) or <strong>Supplements</strong> (Suplementy) and add an item with dose and time of day.",
                     "In the item's menu choose <strong>Track stock</strong> (Śledź zapas) and enter how much you have.",
                     "Vitalio counts how many days it lasts and reminds you to restock (by default 21 days before a medicine runs out, 7 days for supplements).",
                 ], "You can change the thresholds in Settings, Reminders (Przypomnienia).",
                  "medicine supplement vitamin dose stock pills restock"),
-                ("safety", "App lock and emergency card", "karta", [
-                    "In <strong>Settings &gt; App lock</strong> (Ustawienia &gt; Blokada aplikacji) turn on fingerprint or the phone's screen lock.",
-                    "In <strong>Records</strong> (Kartoteka) open the <strong>Emergency card</strong> (Karta ratunkowa) and choose what it shows (e.g. blood type, allergies, contact).",
-                    "Add the card as a lock screen wallpaper or a widget, so a paramedic can see it without unlocking the phone.",
-                ], "Anyone who sees the screen can read the card and its QR code: include only what a paramedic needs.",
-                 "lock fingerprint pin emergency card paramedic qr widget wallpaper"),
+                ("lock", "App lock", "blokada", [
+                    "If your phone has no screen lock, set one up first (PIN, pattern or fingerprint).",
+                    "In <strong>Settings &gt; App lock</strong> (Ustawienia &gt; Blokada aplikacji) turn on <strong>Require unlocking</strong> (Wymagaj odblokowania).",
+                    "You can also turn on <strong>Lock again after leaving the app</strong> (Zablokuj ponownie po wyjściu z aplikacji) and <strong>Protect screen</strong> (Chroń ekran), which hides the preview in recent apps and blocks screenshots.",
+                ], "If the fingerprint does not work, tap <strong>Use the phone's PIN or pattern</strong> (Użyj PIN-u lub wzoru telefonu) on the lock screen.",
+                 "lock fingerprint face pin pattern unlock cannot unlock screenshots protect"),
+                ("emergency-card", "Emergency card and widget", "karta", [
+                    "Fill in blood type, allergies and diagnoses in <strong>Records</strong> (Kartoteka), see “Records” below.",
+                    "From Records open the <strong>Emergency card</strong> (Karta ratunkowa), choose what is visible and set the QR <strong>code language</strong> (Język kodu).",
+                    "Add an emergency contact: <strong>Phone</strong> (Telefon) and optionally <strong>Relationship</strong> (Relacja), without a name. Then <strong>Confirm sharing</strong> (Potwierdź udostępnienie).",
+                    "For the lock screen: <strong>Save lock screen wallpaper</strong> (Zapisz tapetę ekranu blokady). For the home screen: <strong>Add widget</strong> (Dodaj widget).",
+                ], "Anyone who sees the screen can read the card and its QR code: include only what a paramedic needs. The wallpaper is a plain image, so save a new one after changing data.",
+                 "emergency card paramedic qr widget wallpaper lock screen contact blood type"),
+            ]),
+            ("daily", "Everyday health", [
+                ("measurements", "Home measurements: blood pressure, glucose, weight", "pomiary", [
+                    "Open <strong>Measurements</strong> (Pomiary). If you do not see it, turn the module on in <strong>Settings &gt; Modules and navigation</strong> (Moduły i nawigacja).",
+                    "On the <strong>Blood pressure and pulse</strong> (Ciśnienie i tętno), <strong>Glucose</strong> (Glukoza) or <strong>Weight</strong> (Masa ciała) card tap plus, enter the values (for glucose also the time, e.g. <strong>Fasting</strong>, Na czczo) and <strong>Save</strong> (Zapisz).",
+                    "Tap a card to see the chart, averages and history. Tap a measurement in the list to correct or delete it.",
+                    "You can set <strong>Your own target</strong> (Własny cel), e.g. one your doctor recommended.",
+                ], "A value outside the target is something to discuss with your doctor, not a diagnosis.",
+                 "home measurements blood pressure pulse glucose sugar weight target"),
+                ("symptoms", "Symptom diary and statistics", "objawy", [
+                    "Open <strong>Symptoms</strong> (Objawy, Dziennik objawów). If you do not see it, turn the module on in <strong>Settings &gt; Modules and navigation</strong>.",
+                    "Tap <strong>Add entry</strong> (Dodaj wpis), pick a symptom or type <strong>Your own symptom</strong> (Własny objaw).",
+                    "Set <strong>Severity</strong> (Nasilenie objawu, 1 to 5), the date and start, tick <strong>Still ongoing</strong> (Nadal trwa) or enter <strong>Duration</strong> (Czas trwania), optionally add a note.",
+                    "<strong>Entries</strong> (Wpisy) is the history, <strong>Statistics</strong> (Statystyki) shows how often and how severe the logged symptoms were in a chosen period.",
+                ], "The diary helps you describe symptoms to your doctor and does not diagnose. In a life-threatening situation call 112.",
+                 "symptoms diary headache severity statistics entry"),
+                ("measurements-report", "PDF report of home measurements", None, [
+                    "In <strong>Measurements</strong> (Pomiary) tap <strong>Measurements PDF report</strong> (Raport pomiarów PDF), or the report icon in a card's details.",
+                    "Choose the date range and measurement types. You can include <strong>Measurement notes</strong> (Notatki do pomiarów).",
+                    "Tap <strong>Show preview</strong> (Pokaż podgląd), then <strong>Save file</strong> (Zapisz plik) or <strong>Share</strong> (Udostępnij).",
+                ], "The PDF contains unencrypted health data. A report is not a backup.",
+                 "report pdf measurements blood pressure glucose doctor print"),
             ]),
             ("phone", "Installation and phone", [
                 ("install", "Installing Vitalio from a file", None, [
@@ -247,6 +344,19 @@ TUTORIAL = {
                     "Set your own target in the result details: <strong>Reference ranges &gt; Set target</strong> (Zakresy odniesienia &gt; Ustaw cel), e.g. one your doctor recommended.",
                 ], "“No rating” or “No range” means there is no range for this parameter or it is a calculated indicator. Vitalio does not diagnose.",
                  "ranges range normal where from colours red yellow green optimum target no rating"),
+                ("edit-results", "Correcting and deleting results", None, [
+                    "Open <strong>Results</strong> (Wyniki) and tap a parameter, e.g. TSH.",
+                    "In <strong>Result history</strong> (Historia wyników) tap the pencil, correct the value, unit or date and <strong>Save</strong> (Zapisz).",
+                    "The bin deletes a result (with confirmation). The eye only hides it on the chart: it stays in the history and the report.",
+                ], "A deleted result can only be brought back from a backup. If it should just disappear from the chart, use the eye.",
+                 "correct edit delete result mistake hide chart"),
+                ("import-errors", "Importing results and fixing errors", None, [
+                    "In the AI import paste the chat's answer into <strong>Paste results</strong> (Wklej wyniki) or load a <strong>CSV file</strong> (Plik CSV), e.g. an Excel table with columns Year, Month, Day, Item Name, Item Abbr, Value, Unit.",
+                    "Before saving you see the list of results. A test outside the catalogue is marked “(nowy parametr)” and is added as your own parameter.",
+                    "“Nie rozpoznaję tabeli” (table not recognised) means a different answer format. Copy the whole answer again or ask the chat for a result exactly as the prompt says.",
+                    "“Pominięte, inna jednostka” (skipped, different unit): the app cannot convert these values. Add them manually after converting.",
+                ], "The same parameter from the same date is overwritten, nothing is duplicated. AI can make mistakes, so compare the values with the printout before saving.",
+                 "import error table not recognised csv excel new parameter skipped unit overwritten"),
                 ("own-parameter", "A parameter that is not on the list", None, [
                     "Open <strong>Results</strong> (Wyniki) and tap <strong>Add results</strong> (Dodaj wyniki).",
                     "Scroll to the bottom of the form and tap <strong>Add your own parameter</strong> (Dodaj własny parametr).",
@@ -268,7 +378,7 @@ TUTORIAL = {
                 ("report", "PDF report for your doctor", "raport-pdf", [
                     "Open <strong>Results</strong> (Wyniki) and tap <strong>PDF report for the visit</strong> (Raport PDF do wizyty).",
                     "Choose the period and parameters (e.g. Watched, Obserwowane), then <strong>Generate PDF</strong> (Generuj PDF).",
-                    "In the preview tap <strong>Save</strong> (Zapisz) or <strong>Share</strong> (Udostępnij) to send or print it.",
+                    "Tap <strong>Show preview</strong> (Pokaż podgląd), then <strong>Save file</strong> (Zapisz plik) or <strong>Share</strong> (Udostępnij) to send or print it.",
                 ], "The report contains unencrypted health data. Share it only with people you trust, e.g. your doctor.",
                  "report pdf doctor print visit send share"),
                 ("photo", "A good photo of a printout for the AI chat", None, [
@@ -286,12 +396,12 @@ TUTORIAL = {
                     "Order of groups in Results: <strong>Settings &gt; Results: ranges and groups</strong>, the <strong>Result groups</strong> (Grupy wyników) card.",
                 ], "A hidden tab does not delete data: entries stay and come back when you turn it on again.",
                  "order menu bottom overview home screen hide tabs drag groups"),
-                ("records", "Records and emergency card", None, [
-                    "Open <strong>Records</strong> (Kartoteka) and tap the pencil to fill in blood type, allergies and diagnoses.",
-                    "From Records go to the <strong>Emergency card</strong> (Karta ratunkowa). Choose the fields, the code language and add an emergency contact.",
-                    "Confirm sharing, then add a widget or save the lock screen wallpaper.",
-                ], "Changes in Records update the card. Save the wallpaper again after a change, because the old one stays on the phone.",
-                 "records edit blood type allergies diagnoses emergency card contact"),
+                ("records", "Records: blood type, allergies, diagnoses", None, [
+                    "Open <strong>Records</strong> (Kartoteka, in the “More” menu) and tap the pencil.",
+                    "Fill in blood type, allergies and diagnoses, then save.",
+                    "This data goes on the emergency card and into visit preparation (<strong>Diagnoses and important information</strong>).",
+                ], "Choose what a paramedic sees in <a href=\"#emergency-card\">“Emergency card and widget”</a>. Save the wallpaper again after changing data.",
+                 "records edit blood type allergies diagnoses conditions"),
                 ("setup", "Changing the first-run settings", None, [
                     "Change your name, sex and year of birth in <strong>Settings &gt; Profile and records</strong> (Profil i kartoteka). Result ranges depend on sex.",
                     "Turn modules on (e.g. Fertility, Appointments) in <strong>Settings &gt; Modules and navigation</strong> (Moduły i nawigacja).",
@@ -309,14 +419,26 @@ TUTORIAL = {
                 ("backup", "Backup, so nothing gets lost", "kopie", [
                     "Open <strong>Settings &gt; Security and data &gt; Backup and import/export</strong> (Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport).",
                     "Tap <strong>Export backup</strong> (Eksport kopii) and save the file off the phone, e.g. on Google Drive or a computer.",
-                    "Easier: <strong>Choose folder</strong> (Wybierz folder) in the monthly automatic backup and it saves by itself.",
-                ], "Your data lives only on your phone. Without a backup, losing the phone means losing your health history.",
-                 "backup export save google drive automatic"),
+                    "If the backup goes to the cloud, tick <strong>Encrypted backup</strong> (Kopia zaszyfrowana) and set a password. The password cannot be recovered.",
+                ], "A backup without a password can be read by anyone who has the file. Turning on the automatic backup is easier (next guide).",
+                 "backup export save google drive password encryption"),
+                ("auto-backup", "Automatic backups", None, [
+                    "In <strong>Settings &gt; Backup and import/export</strong> find <strong>Monthly automatic backup</strong> (Automatyczna kopia co miesiąc).",
+                    "Tap <strong>Choose folder</strong> (Wybierz folder) and pick a place off the phone, e.g. a Google Drive folder.",
+                    "The backup saves itself once a month. <strong>Backup now</strong> (Kopia teraz) saves it right away.",
+                ], "If saving fails (e.g. after changing the Google account), Vitalio shows a message: choose the folder again or make a manual backup.",
+                 "automatic backup monthly folder google drive"),
+                ("restore", "Restoring data from a backup", None, [
+                    "In <strong>Settings &gt; Backup and import/export</strong> tap <strong>Restore from backup</strong> (Przywróć z kopii) and pick the file.",
+                    "Open an encrypted backup with its password (<strong>Decrypt</strong>, Odszyfruj).",
+                    "Choose <strong>Replace sections from the backup</strong> (Zastąp sekcje z kopii) or <strong>Merge with current data</strong> (Scal z obecnymi, removes nothing). You can tick <strong>Restore settings too</strong> (Przywróć też ustawienia).",
+                ], "Before restoring, Vitalio saves the current state. You can undo it in <strong>Restore points</strong> (Punkty przywracania).",
+                 "restore load backup decrypt merge replace restore point undo"),
                 ("new-phone", "Moving to a new phone", None, [
                     "On the old phone tap <strong>Export backup</strong> (Eksport kopii) and save the file where you can open it on the new one (e.g. Google Drive).",
                     "Install Vitalio on the new phone (see “Installing” above).",
-                    "On the first screen choose <strong>Load backup</strong> (Wczytaj kopię zapasową). You can also do it later: <strong>Backup and import/export &gt; Restore</strong> (Przywróć).",
-                ], "Tick <strong>Restore settings too</strong> (Przywróć też ustawienia) to keep your app layout.",
+                    "On the first screen choose <strong>Load backup</strong> (Wczytaj kopię zapasową) or do it later (see “Restoring data from a backup”).",
+                ], "An encrypted backup needs its password on the new phone too. Turn the app lock on again on the new phone.",
                  "new phone move transfer change phone restore backup load"),
                 ("delete", "Deleting data or the app", None, [
                     "Delete all data in <strong>Settings &gt; Security and data &gt; Backup and import/export &gt; Delete all data</strong> (Usuń wszystkie dane).",
