@@ -45,6 +45,40 @@ SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”
 FB_URL = "https://www.facebook.com/myVitalioApp"  # profil Vitalio na Facebooku (Janek 27.12.2026)
+WA_URL = "https://whatsapp.com/channel/0029Vb9Q6juCXC3BGKDKEu0m"  # kanał „Vitalio | Aktualizacje aplikacji” (Janek 28.12.2026)
+STAY_ID = {"pl": "badz-na-biezaco", "en": "stay-up-to-date"}
+STAY = {
+    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio nie sprawdza aktualizacji. Obserwuj kanał wydań lub nasz profil, aby nie przegapić zmian.",
+           "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale, aby dostawać powiadomienia.",
+           "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
+           "footer": "Aktualizacje i społeczność"},
+    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio does not check for updates. Follow our release channel or our page to stay informed.",
+           "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Enable the channel bell to receive notifications.",
+           "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
+           "footer": "Updates and community"},
+}
+
+
+def qr_svg(url):
+    """Kod QR kanału jako inline SVG, generowany lokalnie przy budowaniu (segno), bez zewnętrznych usług. Strefa ciszy 4 moduły."""
+    import io
+    import segno
+    buf = io.BytesIO()
+    segno.make(url, error="m").save(buf, kind="svg", scale=4, border=4, dark="#000000", light="#FFFFFF", xmldecl=False, svgns=True, nl=False, svgclass=None)
+    svg = buf.getvalue().decode()
+    return svg.replace("<svg ", '<svg class="qr" role="img" ', 1)
+
+
+def stay_block(lang):
+    """Blok „Bądź na bieżąco” w sekcji Wersje (projekt UX Kropki 28.12.2026): po najnowszym wydaniu, przed starszymi."""
+    d = STAY[lang]
+    nt = f'<span class="sr"> {e(d["new_tab"])}</span>'
+    qr = qr_svg(WA_URL).replace('role="img" ', f'role="img" aria-label="{e(d["qr_alt"])}" ', 1)
+    return (f'<div class="stay" id="{STAY_ID[lang]}"><div class="stay-main"><h3>{icon("bell", "ico stay-bell")}{e(d["h"])}</h3><p>{e(d["p"])}</p>'
+            f'<a class="btn btn-primary stay-btn" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp">{icon("message-circle")}<span>{e(d["wa"])}</span>{icon("external-link", "ico ext")}{nt}</a>'
+            f'<p class="meta stay-hint">{e(d["bell"])}</p>'
+            f'<a class="btn btn-ghost stay-btn" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook">{icon("users")}<span>{e(d["fb"])}</span>{icon("external-link", "ico ext")}{nt}</a></div>'
+            f'<figure class="stay-qr">{qr}<figcaption>{e(d["qr"])}</figcaption></figure></div>')
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -234,7 +268,7 @@ T = {
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu, a do Vitalio wklejasz gotowy wynik.", "Przed wysłaniem zakryj albo zamaż imię i nazwisko, PESEL, adres, numer zlecenia oraz kody kreskowe i QR. Najlepiej, żeby na zdjęciu była sama tabela wyników."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia > Bezpieczeństwo i dane > Kopia zapasowa i import/eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Wczytaj kopię zapasową” albo później „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Co, jeśli zgubię telefon albo się zepsuje?", ["Dane są tylko w telefonie, bez chmury i konta, więc odzyskasz je wyłącznie z kopii zapasowej zapisanej poza telefonem, np. na Dysku Google.", "Dlatego warto włączyć automatyczną kopię co miesiąc (Ustawienia > Kopia zapasowa i import/eksport > Wybierz folder). Na nowym telefonie wczytasz ją przy pierwszym uruchomieniu."]),
-            ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia > Aplikacja Vitalio > O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
+            ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Vitalio działa offline i nie sprawdza aktualizacji. Nowe wersje pobierzesz z vitalio-app.com i zainstalujesz na obecną, bez utraty danych.", "Żeby wiedzieć o nowej wersji, obserwuj kanał Vitalio w WhatsAppie albo profil na Facebooku (linki w sekcji Wersje i w aplikacji: Ustawienia > O aplikacji)."]),
             ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia > Zdrowie > Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu > Aplikacje > Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
             ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na kontakt@vitalio-app.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
             ("Czy mogę dodać wyniki innej osoby, np. dziecka?", ["Jeszcze nie. Profile rodzinne, w tym profil dziecka, są w planach.", "Śledź aktualizacje na tej stronie albo na profilu Vitalio na Facebooku: facebook.com/myVitalioApp."]),
@@ -395,7 +429,7 @@ T = {
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply, and you paste the finished result into Vitalio.", "Before sending, cover or blur your name, ID number, address, order number and any barcodes or QR codes. Ideally the photo shows only the results table."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings > Security and data > Backup and import/export), copy the file to the new phone, install Vitalio and choose “Load backup” (Wczytaj kopię zapasową), or later “Restore from backup” (Przywróć z kopii). You can encrypt the backup with a password."]),
             ("What if I lose my phone or it breaks?", ["Your data lives only on the phone, with no cloud or account, so you can only recover it from a backup saved off the phone, e.g. on Google Drive.", "That is why it is worth turning on the monthly automatic backup (Settings > Backup and import/export > Choose folder). On a new phone you load it on first launch."]),
-            ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings > Vitalio app > About. Install them over the current version without losing data."]),
+            ("Does Vitalio update automatically?", ["No. Vitalio works offline and does not check for updates. Download new releases from vitalio-app.com and install them over the current version without losing data.", "To hear about new versions, follow the Vitalio WhatsApp channel or Facebook page (links in the Versions section and in the app: Settings > About)."]),
             ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings > Health > Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings > Apps > Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
             ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to kontakt@vitalio-app.com. Every message helps decide whether to build it."]),
             ("Can I add results for another person, e.g. my child?", ["Not yet. Family profiles, including a child profile, are planned.", "Follow updates on this website or on the Vitalio Facebook page: facebook.com/myVitalioApp."]),
@@ -559,7 +593,7 @@ def header(lang, here):
 
 def footer(lang):
     t = T[lang]
-    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{FB_URL}" rel="me noopener" target="_blank" data-umami-event="facebook">Facebook</a>'
+    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{t["prefix"]}/#{STAY_ID[lang]}" data-umami-event="stopka-kanaly">{e(STAY[lang]["footer"])}</a>'
     return f"""<footer><div class="wrap">
 <img class="fl" src="/assets/img/logo-dark-112.webp" alt="" width="56" height="56" loading="lazy">
 <p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
@@ -664,8 +698,11 @@ def review_cards(lang):
     return f'<ul class="reviews">{"".join(cards)}</ul>{note}'
 
 
-def history_list(hist, t, show=5):
-    """5 najnowszych wersji widocznych, starsze pod rozwijanym przyciskiem (bez JS i bez przewijanej ramki)."""
+def history_list(hist, t, show=5, after_first=""):
+    """5 najnowszych wersji widocznych, starsze pod rozwijanym przyciskiem (bez JS i bez przewijanej ramki).
+    [after_first]: blok wstawiany po najnowszym wydaniu (kanały aktualizacji)."""
+    hist = hist[:1] + ([after_first] if after_first else []) + hist[1:]
+    show += 1 if after_first else 0
     if len(hist) <= show:
         return "".join(hist)
     rest = hist[show:]
@@ -912,7 +949,7 @@ def home(lang):
 </div></section>""")
     out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="vh-h"><div class="wrap">
 <p class="eyebrow">{e(t['vh_eyebrow'])}</p><h2 id="vh-h">{e(t['history'])}</h2><p class="sub">{e(t['vh_sub'])}</p>
-<div class="history">{history_list(hist, t)}<p class="meta">{e(t['older_note'])}</p></div>
+<div class="history">{history_list(hist, t, after_first=stay_block(lang))}<p class="meta">{e(t['older_note'])}</p></div>
 <p class="cta-end"><a class="btn btn-primary" href="#{ids['download']}">{icon('download')}{e(t['try'])}</a></p>
 </div></section>""")
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">

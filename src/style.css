@@ -167,7 +167,8 @@ details.acc > summary { list-style: none; cursor: pointer; display: flex; align-
 details.acc > summary::-webkit-details-marker { display: none; }
 details.acc > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
 details.acc[open] > summary .chev { transform: rotate(180deg); }
-.history { display: grid; gap: 12px; max-width: 760px; margin-top: 28px; }
+.history { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-top: 28px; }
+.history > * { min-width: 0; } @media (max-width: 359px) { .history details.acc > summary { flex-wrap: wrap; } } .history dd, .history code { overflow-wrap: anywhere; } /* 320 px: długie sumy SHA-256 rozpychały karty (28.12.2026) */
 .history h3 { font-size: 22px; margin-bottom: 4px; }
 .history details.acc { background: var(--surface); border: 1px solid var(--line); padding: 12px 18px; }
 section.alt .history details.acc { background: var(--bg); }
@@ -489,6 +490,19 @@ nav.main a.m-only { display: none; }
 .tut-more { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; color: var(--muted); }
 .tut-more .ico { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red); }
 .tut-more a { font-weight: 600; } .faq-more { margin-top: 24px; justify-content: center; text-align: left; }
+
+/* Blok „Bądź na bieżąco” w sekcji Wersje (projekt UX Kropki 28.12.2026). */
+.stay { display: grid; gap: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; scroll-margin-top: 90px; }
+.stay h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 22px; }
+.stay-bell { width: 22px; height: 22px; color: var(--red); flex: none; }
+.stay-main > p { margin: 0 0 16px; color: var(--muted); }
+.stay-btn { display: flex; width: 100%; min-height: 52px; justify-content: flex-start; gap: 10px; }
+.stay-btn > span:not(.sr) { flex: 1; text-align: left; } .stay-btn .ext { width: 18px; height: 18px; }
+.stay-hint { margin: 8px 2px 14px; }
+.stay-qr { display: none; margin: 0; text-align: center; }
+.stay-qr .qr { width: 152px; height: 152px; display: block; margin: 0 auto; image-rendering: pixelated; }
+.stay-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+@media (min-width: 900px) { .stay { grid-template-columns: 1fr auto; align-items: center; } .stay-qr { display: block; padding-left: 24px; border-left: 1px solid var(--line); } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
