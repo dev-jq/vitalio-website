@@ -30,7 +30,7 @@ TUTORIAL = {
         "path": "/start/", "title": "Samouczek Vitalio: poradniki krok po kroku", "h1": "Samouczek Vitalio",
         "desc": "Poradniki Vitalio krok po kroku: instalacja i aktualizacja, import wyników ze zdjęcia przez czat AI, wizyty i leki z przypomnieniami, normy i wykresy, raport PDF, kopia zapasowa i nowy telefon.",
         "lead": "Krótkie instrukcje krok po kroku, każda na minutę lub dwie.",
-        "nav": [("/", "Strona główna"), ("/start/", "Samouczek"), ("/#faq", "FAQ")], "crumb": "Samouczek", "steps_label": "Kroki", "dl": "Nie masz jeszcze Vitalio? Pobierz aplikację", "back": "Wróć na stronę główną",
+        "nav": [("/", "Strona główna"), ("/start/", "Samouczek"), ("/#faq", "FAQ")], "crumb": "Samouczek", "steps_label": "Kroki", "dl_q": "Nie masz jeszcze Vitalio?", "dl": "Pobierz aplikację", "back": "Wróć na stronę główną",
         "search_label": "Szukaj w samouczku", "search_ph": "Szukaj, np. kopia, normy",
         "found": "Pasujące poradniki: {n}", "clear": "Wyczyść wyszukiwanie", "toc": "Spis poradników", "all": "Wszystkie poradniki", "warn": "Uwaga", "none": "Nic nie pasuje. Spróbuj innego słowa albo napisz do nas:",
         "groups": [
@@ -181,7 +181,7 @@ TUTORIAL = {
         "path": "/en/start/", "title": "Vitalio tutorial: step-by-step guides", "h1": "Vitalio tutorial",
         "desc": "Step-by-step Vitalio guides: installing and updating, importing results from a photo via an AI chat, appointments and medicines with reminders, ranges and charts, PDF report, backup and a new phone.",
         "lead": "Short step-by-step guides, a minute or two each. The app is in Polish, so button names are given in Polish in brackets.",
-        "nav": [("/en/", "Home"), ("/en/start/", "Tutorial"), ("/en/#faq", "FAQ")], "crumb": "Tutorial", "steps_label": "Steps", "dl": "Don't have Vitalio yet? Download the app", "back": "Back to the home page",
+        "nav": [("/en/", "Home"), ("/en/start/", "Tutorial"), ("/en/#faq", "FAQ")], "crumb": "Tutorial", "steps_label": "Steps", "dl_q": "Don't have Vitalio yet?", "dl": "Download the app", "back": "Back to the home page",
         "search_label": "Search the tutorial", "search_ph": "Search, e.g. backup, ranges",
         "found": "Matching guides: {n}", "clear": "Clear search", "toc": "List of guides", "all": "All guides", "warn": "Caution", "none": "Nothing matches. Try another word or write to us:",
         "groups": [

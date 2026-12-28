@@ -1046,7 +1046,7 @@ def tutorial(lang):
     return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
         f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
         f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}{toc}{"".join(body)}'
-        f'<p class="tut-cta"><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></p>'
+        f'<div class="tut-cta"><p class="tut-cta-q">{e(d["dl_q"])}</p><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></div>'
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
