@@ -988,6 +988,7 @@ PRIVACY = {
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
             "Pliki APK pobierasz z wydań GitHub (GitHub, Inc.) publicznego repozytorium tej strony, oficjalnego miejsca plików aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
             "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych.",
+            "Linki do kanału Vitalio w WhatsAppie i profilu na Facebooku (na stronie i w aplikacji) otwierają te serwisy. Obserwowanie odbywa się tam, na zasadach WhatsAppa i Facebooka; strona i aplikacja niczego im nie przekazują i nie sprawdzają, czy obserwujesz. Kod QR kanału jest generowany przy budowie strony, bez zewnętrznych usług.",
         ]),
         ("Podstawy i Twoje prawa", [
             "Dane z aplikacji przechowujesz i przetwarzasz wyłącznie Ty, na swoim telefonie; wydawca nie ma do nich dostępu.",
@@ -1017,6 +1018,7 @@ PRIVACY = {
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
             "APK files are downloaded from GitHub releases (GitHub, Inc.) of this site's public repository, the official location of the app files. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
             "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it.",
+            "Links to the Vitalio WhatsApp channel and Facebook page (on the site and in the app) open those services. Following happens there, under WhatsApp and Facebook terms; the site and app pass nothing to them and do not check whether you follow. The channel QR code is generated when the site is built, with no external service.",
         ]),
         ("Legal basis and your rights", [
             "App data is stored and processed only by you, on your phone; the publisher has no access to it.",
@@ -1112,7 +1114,7 @@ def tutorial(lang):
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-27"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
+PRIVACY_DATE = "2026-12-28"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
