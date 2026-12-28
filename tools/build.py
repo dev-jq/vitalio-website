@@ -911,7 +911,7 @@ def home(lang):
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
-<p class="stay-hint-dl">{icon('bell')}<span>{e(STAY[lang]["dl_q"])} <a href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{e(STAY[lang]["wa"])}</a> · <a href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{e(STAY[lang]["fb"])}</a></span></p>
+<p class="stay-hint-dl">{icon('bell')}<span>{e(STAY[lang]["dl_q"])} <a href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{icon('message-circle')}{e(STAY[lang]["wa"])}</a> · <a href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{icon('users')}{e(STAY[lang]["fb"])}</a></span></p>
 </article>
 </div></section>""")
 
