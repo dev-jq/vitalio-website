@@ -128,7 +128,7 @@ TUTORIAL = {
             ("wyniki", "Wyniki i wykresy", [
                 ("kolory", "Normy, kolory i własny cel", "parametr", [
                     "Zielony wynik mieści się w zakresie, czerwony jest poza normą laboratoryjną. Żółty „Poza optimum” zobaczysz tylko w trybie optimum.",
-                    "Zakresy pochodzą z katalogu Vitalio (normy z badań, zależne od płci). Tryb wybierzesz w <strong>Ustawienia &gt; Wyniki: zakresy i grupy</strong>: <strong>Norma laboratoryjna</strong> albo <strong>Cel orientacyjny (optimum)</strong>.",
+                    "Zakresy pochodzą z katalogu Vitalio (normy z badań, zależne od płci). Tryb wybierzesz w <strong>Ustawienia &gt; Wyniki: zakresy i grupy</strong>: norma laboratoryjna albo optimum.",
                     "Własny cel ustawisz w szczegółach wyniku: <strong>Zakresy odniesienia &gt; Ustaw cel</strong>, na przykład zalecony przez lekarza.",
                 ], "„Bez oceny” albo „Bez zakresu” oznacza, że dla tego parametru nie ma zakresu albo jest to wskaźnik wyliczany. Vitalio nie stawia diagnoz.",
                  "normy norma zakres skąd normy kolory czerwony żółty zielony optimum cel własny bez oceny"),
@@ -229,7 +229,7 @@ TUTORIAL = {
                 ], "Zaszyfrowana kopia wymaga hasła także na nowym telefonie. Blokadę aplikacji włącz na nowym telefonie od nowa.",
                  "nowy telefon przenieść przeniesienie zmiana telefonu przywrócić kopia wczytać"),
                 ("usuwanie", "Usunięcie danych lub aplikacji", None, [
-                    "Wszystkie dane usuniesz w <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport &gt; Usuń wszystkie dane</strong>.",
+                    "Od wersji 1.14.0 wszystkie dane usuniesz w <strong>Ustawienia &gt; Bezpieczeństwo i dane &gt; Kopia zapasowa i import/eksport &gt; Usuń wszystkie dane</strong>.",
                     "To usuwa trwale wpisy, ustawienia i punkty przywracania. Aplikacja zostaje, pusta jak po instalacji.",
                     "Odinstalowanie aplikacji też usuwa wszystkie dane z telefonu.",
                     "Pliki zapisane poza aplikacją (kopie zapasowe, raporty PDF, eksporty na Dysku Google albo w komputerze) zostają. Usuń je osobno, jeśli chcesz.",
@@ -340,7 +340,7 @@ TUTORIAL = {
             ("results", "Results and charts", [
                 ("ranges", "Ranges, colours and your own target", "parametr", [
                     "A green result is within range, red is outside the lab range. Yellow “Outside optimum” appears only in optimum mode.",
-                    "Ranges come from the Vitalio catalogue (lab ranges, sex dependent). Choose the mode in <strong>Settings &gt; Results: ranges and groups</strong> (Wyniki: zakresy i grupy): lab range (Norma laboratoryjna) or optimum (Cel orientacyjny).",
+                    "Ranges come from the Vitalio catalogue (lab ranges, sex dependent). Choose the mode in <strong>Settings &gt; Results: ranges and groups</strong> (Wyniki: zakresy i grupy): lab range or optimum.",
                     "Set your own target in the result details: <strong>Reference ranges &gt; Set target</strong> (Zakresy odniesienia &gt; Ustaw cel), e.g. one your doctor recommended.",
                 ], "“No rating” or “No range” means there is no range for this parameter or it is a calculated indicator. Vitalio does not diagnose.",
                  "ranges range normal where from colours red yellow green optimum target no rating"),
@@ -441,7 +441,7 @@ TUTORIAL = {
                 ], "An encrypted backup needs its password on the new phone too. Turn the app lock on again on the new phone.",
                  "new phone move transfer change phone restore backup load"),
                 ("delete", "Deleting data or the app", None, [
-                    "Delete all data in <strong>Settings &gt; Security and data &gt; Backup and import/export &gt; Delete all data</strong> (Usuń wszystkie dane).",
+                    "From version 1.14.0, delete all data in <strong>Settings &gt; Security and data &gt; Backup and import/export &gt; Delete all data</strong> (Usuń wszystkie dane).",
                     "This permanently removes entries, settings and restore points. The app stays, empty as after installation.",
                     "Uninstalling the app also deletes all data from the phone.",
                     "Files saved outside the app (backups, PDF reports, exports on Google Drive or a computer) stay. Delete them separately if you want.",
