@@ -534,6 +534,9 @@ def header(lang, here):
     p = t["prefix"]
     # Pozycje z "m" tylko w mobilnym pasku sekcji (desktop bez zmian).
     links = "".join(f'<a href="{p}/{n[0]}" data-sec="{n[0][1:]}"{" class=\"m-only\"" if len(n) > 2 else ""}>{e(n[1])}</a>' for n in t["nav"])
+    # Strona główna: link do samouczka na końcu menu (Janek 28.12.2026), bez data-sec, bo to osobna podstrona.
+    if here == "home":
+        links += f'<a href="{TUTORIAL[lang]["path"]}" data-umami-event="samouczek-link" data-umami-event-miejsce="menu">{e(TUTORIAL[lang]["crumb"])}</a>'
     if here == "start":
         # Samouczek (UX Kropki 28.12.2026): zamiast 8 kotwic strony głównej krótkie menu z aktywnym „Samouczek”.
         sub = TUTORIAL[lang]["nav"]
@@ -728,13 +731,13 @@ DL_HELP = {
            "lead": "Vitalio jest spoza Sklepu Play, więc Android zada kilka standardowych pytań. To normalne.",
            "steps": ["Przeglądarka może ostrzec, że plik może być szkodliwy. Wybierz <strong>Pobierz mimo to</strong>.",
                      "Otwórz pobrany plik. Za pierwszym razem Android poprosi o zgodę: stuknij <strong>Ustawienia</strong>, włącz <strong>Zezwalaj z tego źródła</strong> i wróć.",
-                     "Stuknij <strong>Zainstaluj</strong>. Jeśli zapyta Play Protect, wybierz <strong>Zainstaluj mimo to</strong> albo zgódź się na skanowanie."],
+                     "Stuknij <strong>Zainstaluj</strong>. Jeśli Play Protect zaproponuje skanowanie, wybierz <strong>Skanuj aplikację</strong>, a potem <strong>Zainstaluj</strong>."],
            "more": "Więcej o instalacji", "ok": "Rozumiem"},
     "en": {"h": "Download started. What your phone will show next",
            "lead": "Vitalio is outside the Play Store, so Android asks a few standard questions. That is normal.",
            "steps": ["Your browser may warn that the file could be harmful. Choose <strong>Download anyway</strong>.",
                      "Open the downloaded file. The first time, Android asks for permission: tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> and go back.",
-                     "Tap <strong>Install</strong>. If Play Protect asks, choose <strong>Install anyway</strong> or allow the scan."],
+                     "Tap <strong>Install</strong>. If Play Protect suggests a scan, choose <strong>Scan app</strong>, then <strong>Install</strong>."],
            "more": "More about installation", "ok": "Got it"},
 }
 
@@ -880,7 +883,8 @@ def home(lang):
     out.append(f"""<section class="cv" id="{ids['install']}" aria-labelledby="i-h"><div class="wrap">
 <p class="eyebrow">{e(t['i_eyebrow'])}</p><h2 id="i-h">{e(t['i_h'])}</h2><p class="sub">{e(t['i_sub'])}</p>
 {install_visual(lang)}
-<div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol></div>
+<div class="two"><div><h3 class="mb">{e(t['install_h'])}</h3><ol class="steps">{steps(t['install'])}</ol>
+<p class="tut-more">{icon('book-open')}<span>{e(HOME_TUT[lang]["install"])} <a href="{TUTORIAL[lang]["path"]}#{HOME_TUT[lang]["install_id"]}" data-umami-event="samouczek-link" data-umami-event-miejsce="instalacja">{e(HOME_TUT[lang]["install_link"])}</a></span></p></div>
 <div id="{'aktualizacja' if lang == 'pl' else 'updating'}"><h3 class="mb">{e(t['update_h'])}</h3><ol class="steps">{steps_upd}</ol>
 <p class="note">{icon('refresh-cw')}<span>{e(t['update_note'])}</span></p></div></div>
 </div></section>""")
@@ -896,7 +900,8 @@ def home(lang):
             for (n, hgt), al in zip(shots, alts)) + '</div>'
     faqs = "".join(f'<details class="acc{" faq-hl" if i == 0 else ""}"><summary>{e(q)}{icon("chevron-down", "ico chev")}</summary><div class="body">{"".join(f"<p>{e(p)}</p>" for p in a)}{faq_shots(q)}</div></details>' for i, (q, a) in enumerate(faq_items(t)))
     out.append(f"""<section class="alt cv" id="{ids['faq']}" aria-labelledby="q-h"><div class="wrap">
-<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div></div></section>""")
+<p class="eyebrow">{e(t['faq_eyebrow'])}</p><h2 id="q-h">{e(t['faq_h'])}</h2><div class="faq">{faqs}</div>
+<p class="tut-more faq-more">{icon('book-open')}<span>{e(HOME_TUT[lang]["faq"])} <a href="{TUTORIAL[lang]["path"]}" data-umami-event="samouczek-link" data-umami-event-miejsce="faq">{e(HOME_TUT[lang]["faq_link"])}</a></span></p></div></section>""")
 
     out.append(f"""<section id="{ids['reviews']}" aria-labelledby="r-h"><div class="wrap">
 <p class="eyebrow">{e(t['r_eyebrow'])}</p><h2 id="r-h">{e(t['r_h'] if any(not r.get("creator") for r in REVIEWS) else t['r_h_creator'])}</h2>
@@ -1001,6 +1006,15 @@ def privacy(lang):
 
 # Samouczek (27–28.12.2026, Janek): treść w tools/tutorial.py, grupy tematyczne i wyszukiwarka na żywo (app.js).
 from tutorial import TUTORIAL, TUTORIAL_DATE, AI_CHATS, AI_CHATS_LABEL, AI_CHATS_NOTE, GROUP_ICONS, WARN_IDS  # noqa: E402
+
+
+# Linki do samouczka na stronie głównej (Janek 28.12.2026): instalacja i pod FAQ.
+HOME_TUT = {
+    "pl": {"install": "Pierwszy raz instalujesz aplikację z pliku?", "install_link": "Zobacz poradnik krok po kroku", "install_id": "instalacja",
+           "faq": "Nie ma tu Twojego pytania?", "faq_link": "Zajrzyj do samouczka: krótkie poradniki krok po kroku"},
+    "en": {"install": "Installing an app from a file for the first time?", "install_link": "See the step-by-step guide", "install_id": "install",
+           "faq": "Your question is not here?", "faq_link": "Check the tutorial: short step-by-step guides"},
+}
 
 
 def _norm(txt):

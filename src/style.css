@@ -485,6 +485,11 @@ nav.main a.m-only { display: none; }
 .tut-chats .meta { margin: 8px 0 0; }
 @media (max-width: 640px) { .tut-grid { grid-template-columns: 1fr; } .tut-shot { width: 100%; max-width: 260px; margin: 0 auto; } .tut-index { grid-template-columns: 1fr; } }
 
+/* Linki do samouczka na stronie głównej (28.12.2026). */
+.tut-more { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; color: var(--muted); }
+.tut-more .ico { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red); }
+.tut-more a { font-weight: 600; } .faq-more { margin-top: 24px; justify-content: center; text-align: left; }
+
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .dl-help::backdrop { background: rgba(10, 12, 20, .55); }

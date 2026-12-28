@@ -109,7 +109,7 @@ TUTORIAL = {
                     "Na telefonie z Androidem otwórz vitalio-app.com i stuknij <strong>Pobierz</strong>.",
                     "Przeglądarka może ostrzec, że plik może być szkodliwy. Wybierz <strong>Pobierz mimo to</strong>: tak wygląda każdy plik spoza Sklepu Play.",
                     "Otwórz pobrany plik (z powiadomienia albo z folderu Pobrane). Android zapyta o zgodę: stuknij <strong>Ustawienia</strong>, włącz <strong>Zezwalaj z tego źródła</strong> i wróć.",
-                    "Stuknij <strong>Zainstaluj</strong>. Jeśli pojawi się Play Protect, wybierz <strong>Zainstaluj mimo to</strong> albo zgódź się na skanowanie.",
+                    "Stuknij <strong>Zainstaluj</strong>. Jeśli Play Protect zaproponuje skanowanie, wybierz <strong>Skanuj aplikację</strong>, a potem <strong>Zainstaluj</strong>. Gdyby ostrzegł, że aplikacja jest szkodliwa, przerwij instalację i napisz do nas.",
                 ], "Na iPhonie Vitalio na razie nie działa. Jeśli otwierasz stronę w aplikacji Facebooka, przy pobieraniu wybierz <strong>Kontynuuj</strong> albo otwórz stronę w Chrome.",
                  "instalacja zainstalować apk pobrać plik ostrzeżenie szkodliwy nieznane źródła play protect"),
                 ("aktualizacja", "Aktualizacja bez utraty danych", None, [
@@ -321,7 +321,7 @@ TUTORIAL = {
                     "On an Android phone open vitalio-app.com and tap <strong>Download</strong>.",
                     "Your browser may warn that the file could be harmful. Choose <strong>Download anyway</strong>: every file from outside the Play Store looks like this.",
                     "Open the downloaded file (from the notification or the Downloads folder). Android asks for permission: tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> and go back.",
-                    "Tap <strong>Install</strong>. If Play Protect appears, choose <strong>Install anyway</strong> or allow the scan.",
+                    "Tap <strong>Install</strong>. If Play Protect suggests a scan, choose <strong>Scan app</strong>, then <strong>Install</strong>. If it warns that the app is harmful, stop the installation and contact us.",
                 ], "Vitalio does not run on iPhone yet. If you open the page inside the Facebook app, choose <strong>Continue</strong> when downloading or open the page in Chrome.",
                  "install apk download file warning harmful unknown sources play protect"),
                 ("update", "Updating without losing data", None, [
