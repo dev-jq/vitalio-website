@@ -476,10 +476,12 @@ def umami_tag() -> str:
     return f'<script defer src="{UMAMI_SRC}" data-website-id="{UMAMI_ID}" data-domains="{UMAMI_DOMAIN}"></script>'
 
 
-def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
+def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False, og=None):
     """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
     og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}?v=3"  # v=3 (20.12.2026, zrzut 1.13.2); v=2 (19.12.2026): nowy zrzut, komunikatory odświeżą podgląd
     og_alt = "Vitalio: Twoje zdrowie. Twoje dane." if lang == "pl" else "Vitalio: Your health. Your data."
+    if og:  # własny obraz podglądu podstrony, np. samouczka: (plik w assets/img, opis)
+        og_img, og_alt = f"{SITE}/assets/img/{og[0]}", og[1]
     lcp = ('<link rel="preload" as="image" href="/assets/img/shots/przeglad-360.webp" '
            'imagesrcset="/assets/img/shots/przeglad-240.webp 240w, /assets/img/shots/przeglad-360.webp 360w, /assets/img/shots/przeglad.webp 540w" imagesizes="(max-width: 900px) 168px, 230px" fetchpriority="high">') if preload_lcp else ""
     return f"""<!DOCTYPE html>
@@ -1065,7 +1067,8 @@ def tutorial(lang):
             {"@type": "ListItem", "position": 2, "name": d["crumb"], "item": f"{SITE}{path}"}]}]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     crumbs = "Ścieżka" if lang == "pl" else "Breadcrumb"
-    return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
+    return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra,
+             og=("og-start.png?v=1" if lang == "pl" else "og-start-en.png?v=1", "Vitalio: poznaj aplikację krok po kroku. Samouczek." if lang == "pl" else "Vitalio: get to know the app step by step. Tutorial.")), "<body>", "<!--SPRITE-->", header(lang, "start"),
         f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
         f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}{toc}{"".join(body)}'
         f'<div class="tut-cta"><p class="tut-cta-q">{e(d["dl_q"])}</p><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></div>'
