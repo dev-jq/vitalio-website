@@ -51,11 +51,11 @@ STAY = {
     "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio nie sprawdza aktualizacji. Obserwuj kanał wydań lub nasz profil, aby nie przegapić zmian.",
            "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale, aby dostawać powiadomienia.",
            "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
-           "footer": "Aktualizacje i społeczność"},
+           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio? Bądź na bieżąco:"},
     "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio does not check for updates. Follow our release channel or our page to stay informed.",
            "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Enable the channel bell to receive notifications.",
            "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
-           "footer": "Updates and community"},
+           "footer": "Updates and community", "dl_q": "Already have Vitalio? Stay up to date:"},
 }
 
 
@@ -911,6 +911,7 @@ def home(lang):
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
+<p class="stay-hint-dl">{icon('bell')}<span>{e(STAY[lang]["dl_q"])} <a href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{e(STAY[lang]["wa"])}</a> · <a href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{e(STAY[lang]["fb"])}</a></span></p>
 </article>
 </div></section>""")
 

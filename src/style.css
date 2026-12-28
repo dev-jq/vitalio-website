@@ -504,6 +504,9 @@ nav.main a.m-only { display: none; }
 .stay-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 @media (min-width: 900px) { .stay { grid-template-columns: 1fr auto; align-items: center; } .stay-qr { display: block; padding-left: 24px; border-left: 1px solid var(--line); } }
 
+.stay-hint-dl { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.stay-hint-dl .ico { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--red); } .stay-hint-dl a { font-weight: 600; }
+
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .dl-help::backdrop { background: rgba(10, 12, 20, .55); }
