@@ -1142,7 +1142,9 @@ def main():
     # zawsze zbudowały podgląd z og:image (Janek 15.12.2026). W statystykach (Umami) polecenia to wejścia na ścieżkę /polec.
     # Stary adres Netlify → własna domena (27.12.2026; Netlify nie przekierowuje sam, a „Zmiana adresu” w Search Console wymaga 301).
     # Podgląd staging--vitalio-android.netlify.app to inny host, więc działa dalej.
-    (DIST / "_redirects").write_text("https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat 301!\n"
+    # utm_source=stary-adres (Janek 29.12.2026): w Umami widać wejścia ze starego adresu, czyli głównie z aplikacji do 1.13.2
+    # (mają go wbudowanego i nie dopisują UTM) oraz ze starych linków; strony mają canonical, więc dla Google adres zostaje czysty.
+    (DIST / "_redirects").write_text("https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat?utm_source=stary-adres 301!\n"
                                      "/polec /index.html 200\n/polec/ /index.html 200\n"
         + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
