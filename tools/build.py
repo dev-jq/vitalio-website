@@ -48,14 +48,14 @@ FB_URL = "https://www.facebook.com/myVitalioApp"  # profil Vitalio na Facebooku 
 WA_URL = "https://whatsapp.com/channel/0029Vb9Q6juCXC3BGKDKEu0m"  # kanał „Vitalio | Aktualizacje aplikacji” (Janek 28.12.2026)
 STAY_ID = {"pl": "badz-na-biezaco", "en": "stay-up-to-date"}
 STAY = {
-    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio nie sprawdza aktualizacji. Obserwuj kanał wydań lub nasz profil, aby nie przegapić zmian.",
-           "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale, aby dostawać powiadomienia.",
+    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio działa offline. Obserwuj nas, aby nie przegapić nowych wersji.",
+           "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale.",
            "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
-           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio? Bądź na bieżąco:"},
-    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio does not check for updates. Follow our release channel or our page to stay informed.",
-           "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Enable the channel bell to receive notifications.",
+           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio?", "dl_sub": "Bądź na bieżąco z aktualizacjami.", "wa_short": "WhatsApp"},
+    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio works offline. Follow us so you don't miss new versions.",
+           "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Turn on the channel bell.",
            "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
-           "footer": "Updates and community", "dl_q": "Already have Vitalio? Stay up to date:"},
+           "footer": "Updates and community", "dl_q": "Already have Vitalio?", "dl_sub": "Stay up to date with new versions.", "wa_short": "WhatsApp"},
 }
 
 
@@ -72,9 +72,9 @@ def stay_block(lang):
     nt = f'<span class="sr"> {e(d["new_tab"])}</span>'
     qr = qr_svg(WA_URL).replace('role="img" ', f'role="img" aria-label="{e(d["qr_alt"])}" ', 1)
     return (f'<div class="stay" id="{STAY_ID[lang]}"><div class="stay-main"><h3>{icon("bell", "ico stay-bell")}{e(d["h"])}</h3><p>{e(d["p"])}</p>'
-            f'<a class="btn btn-primary stay-btn" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp">{icon("message-circle")}<span>{e(d["wa"])}</span>{icon("external-link", "ico ext")}{nt}</a>'
-            f'<p class="meta stay-hint">{e(d["bell"])}</p>'
-            f'<a class="btn btn-ghost stay-btn" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook">{icon("users")}<span>{e(d["fb"])}</span>{icon("external-link", "ico ext")}{nt}</a></div>'
+            f'<a class="btn stay-btn stay-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp">{brand("whatsapp")}<span>{e(d["wa"])}</span>{icon("external-link", "ico ext")}{nt}</a>'
+            f'<p class="meta stay-hint">{icon("bell")}{e(d["bell"])}</p>'
+            f'<a class="btn stay-btn stay-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook">{brand("facebook")}<span>{e(d["fb"])}</span>{icon("external-link", "ico ext")}{nt}</a></div>'
             f'<figure class="stay-qr">{qr}<figcaption>{e(d["qr"])}</figcaption></figure></div>')
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
@@ -908,7 +908,7 @@ def home(lang):
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
-<p class="stay-hint-dl">{icon('bell')}<span>{e(STAY[lang]["dl_q"])} <a href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{icon('message-circle')}{e(STAY[lang]["wa"])}</a> · <a href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{icon('users')}{e(STAY[lang]["fb"])}</a></span></p>
+<div class="stay-dl"><p class="stay-dl-q">{e(STAY[lang]["dl_q"])}</p><p class="stay-dl-sub">{e(STAY[lang]["dl_sub"])}</p><div class="stay-dl-btns"><a class="stay-chip stay-chip-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{brand("whatsapp")}<span>{e(STAY[lang]["wa_short"])}</span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a><a class="stay-chip stay-chip-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{brand("facebook")}<span>{e(STAY[lang]["fb"])}</span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a></div></div>
 </article>
 </div></section>""")
 

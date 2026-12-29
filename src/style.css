@@ -504,9 +504,26 @@ nav.main a.m-only { display: none; }
 .stay-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 @media (min-width: 900px) { .stay { grid-template-columns: 1fr auto; align-items: center; } .stay-qr { display: block; padding-left: 24px; border-left: 1px solid var(--line); } }
 
-.stay-hint-dl { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; color: var(--muted); font-size: 15px; }
-.stay-hint-dl > .ico { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--red); }
-.stay-hint-dl a { font-weight: 600; white-space: nowrap; } .stay-hint-dl a .ico { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
+/* Kanały w kolorach marek (korekta Kropki 29.12.2026): bez poświaty i gradientów, oryginalne ikony (Simple Icons, CC0). */
+:root { --wa: #25D366; --wa-ink: #0B1F14; --wa-text: #0B7A3E; --fb: #0866FF; --fb-text: #0757D6; }
+:root[data-theme="dark"] { --wa-text: #3DDC84; --fb-text: #6EA8FF; }
+.stay-btn.stay-wa, .stay-btn.stay-fb { box-shadow: none; background-image: none; border: 0; }
+.stay-btn.stay-wa { background: var(--wa); color: var(--wa-ink); }
+.stay-btn.stay-fb { background: var(--fb); color: #FFFFFF; }
+.stay-btn.stay-wa:hover { background: #20BD5A; } .stay-btn.stay-fb:hover { background: #0659D6; }
+.stay-btn.stay-wa:focus-visible, .stay-btn.stay-fb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.stay-btn .ico { width: 22px; height: 22px; }
+.stay-hint { display: flex; align-items: center; gap: 8px; } .stay-hint .ico { width: 18px; height: 18px; color: var(--red); }
+.stay-dl { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tutorial .stay-dl-q, .stay-dl-q { margin: 0; font-weight: 700; font-size: 18px; color: var(--ink); }
+.stay-dl-sub { margin: 2px 0 12px; color: var(--muted); font-size: 15px; }
+.stay-dl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stay-chip { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid; font-weight: 700; text-decoration: none; }
+.stay-chip .ico { width: 22px; height: 22px; }
+.stay-chip-wa { color: var(--wa-text); border-color: var(--wa); background: rgba(37, 211, 102, .10); } .stay-chip-wa .ico { color: var(--wa); }
+.stay-chip-fb { color: var(--fb-text); border-color: var(--fb); background: rgba(8, 102, 255, .08); } .stay-chip-fb .ico { color: var(--fb); }
+.stay-chip:hover { text-decoration: underline; } .stay-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 340px) { .stay-dl-btns { grid-template-columns: 1fr; } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
