@@ -89,6 +89,8 @@
     var id = decodeURIComponent((hash || "").slice(1));
     var el = id && document.getElementById(id);
     if (!el) return;
+    // Wpis wersji w historii (np. #v1-14-0 z paska „Zaktualizowano” w aplikacji) rozwijamy przed przewinięciem.
+    if (el.tagName === "DETAILS") el.open = true;
     root.classList.add("jump");
     var moved = false, mark = function () { moved = true; };
     window.addEventListener("wheel", mark, { passive: true, once: true });
