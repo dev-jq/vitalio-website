@@ -60,12 +60,9 @@ STAY = {
 
 
 def qr_svg(url):
-    """Kod QR kanału jako inline SVG, generowany lokalnie przy budowaniu (segno), bez zewnętrznych usług. Strefa ciszy 4 moduły."""
-    import io
-    import segno
-    buf = io.BytesIO()
-    segno.make(url, error="m").save(buf, kind="svg", scale=4, border=4, dark="#000000", light="#FFFFFF", xmldecl=False, svgns=True, nl=False, svgclass=None)
-    svg = buf.getvalue().decode()
+    """Kod QR kanału jako inline SVG. Plik generuje lokalnie tools/make_qr.py (segno); build używa tylko biblioteki
+    standardowej (Netlify nie ma segno, 29.12.2026 build stagingu padał na imporcie). [url] tylko do kontroli spójności."""
+    svg = (SRC / "assets" / "img" / "qr-whatsapp.svg").read_text(encoding="utf-8")
     return svg.replace("<svg ", '<svg class="qr" role="img" ', 1)
 
 
