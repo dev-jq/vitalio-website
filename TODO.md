@@ -171,7 +171,7 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [x] 29.12.2026: polityka prywatności: linki z aplikacji mają numer wersji (utm_campaign), publikacja z 1.14.0.
 - [x] 29.12.2026: przekierowanie ze starego adresu dopisuje utm_source=stary-adres (aplikacje do 1.13.2 i stare linki). Po publikacji sprawdzić: curl -sI https://vitalio-android.netlify.app/ pokazuje Location z ?utm_source=stary-adres. Publikacja z 1.14.0.
 
-## Kolejka: codzienny licznik pobrań APK (Janek 29.12.2026, czeka na „rób”)
+## Codzienny licznik pobrań APK (Janek 29.12.2026; ZROBIONE: workflow download-stats na main, wyniki na gałęzi `stats`, stats/README.md)
 - Workflow `schedule` (raz dziennie, np. 06:17 UTC) w tym publicznym repo: minuty Actions za darmo, nie dotyka limitu repo aplikacji.
 - Odczyt `download_count` wszystkich wydań przez API GitHub, dopisanie wiersza do `stats/downloads.csv` (data, wersja, liczba) i commit z `[skip ci]` na gałąź `stats` (nie na `main`/`staging`, żeby nie zużywać wdrożeń Netlify).
 - Podsumowanie (dziennie i suma) czytelne dla Janka; ewentualnie prosty wykres później.
