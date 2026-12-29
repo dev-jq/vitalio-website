@@ -13,14 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          path: src
-          sparse-checkout: tools/download_stats.py
+      # Repo używa obiektów SHA-256 (actions/checkout ich nie obsługuje), więc zwykły clone jak w releases.yml.
+      - name: Clone
+        run: git clone --depth 1 --branch main "https://github.com/${{ github.repository }}.git" src
       - name: Gałąź stats
         run: |
           git clone --branch stats --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
-            || { git init -q -b stats out && git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+            || { git init -q --object-format=sha256 -b stats out && git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
       - name: Odczyt
         env:
           GITHUB_TOKEN: ${{ github.token }}
