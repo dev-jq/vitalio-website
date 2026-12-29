@@ -1,0 +1,36 @@
+# Codzienny licznik pobrań APK (Janek 29.12.2026). Repo publiczne, więc minuty Actions są bezpłatne.
+# Wyniki trafiają na gałąź `stats` (stats/downloads.csv i stats/README.md), commit z [skip ci], więc Netlify nic nie wdraża.
+name: Download stats
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: download-stats
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: tools/download_stats.py
+      - name: Gałąź stats
+        run: |
+          git clone --branch stats --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
+            || { git init -q -b stats out && git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Odczyt
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 src/tools/download_stats.py out/stats
+      - name: Zapis
+        run: |
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet && exit 0
+          git commit -qm "Download stats $(date -u +%F) [skip ci]"
+          git push -q origin stats
