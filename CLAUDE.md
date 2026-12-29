@@ -16,6 +16,10 @@ Statyczna strona i centrum pobierania aplikacji Vitalio, budowana przez `tools/b
 - Pliki APK do pobrania: wydania GitHub tego (publicznego) repo, tworzone przez `.github/workflows/releases.yml` z `apk/` i `releases.json` (repo aplikacji jest prywatne). Sandbox Claude nie może sam tworzyć wydań: robi to workflow po pushu.
 - Wyjątek: CI repozytorium aplikacji (dev-jq/vitalio-android) przy wydaniu wysyła APK i `releases.json` prosto na `main`.
 
+## Build
+- `tools/build.py` na Netlify działa tylko na bibliotece standardowej Pythona (bez pip). Grafiki i pliki wymagające bibliotek (kod QR: `tools/make_qr.py` z segno, obrazy OG: `tools/og/`) generujemy lokalnie i commitujemy gotowe pliki. Lekcja 29.12.2026: import segno w build.py zablokował wdrożenia stagingu.
+- Przed pushem zbuduj z zablokowanymi bibliotekami zewnętrznymi (jak w Netlify), np. przez meta_path blokujący segno/PIL/fontTools.
+
 ## Zasady treści
 - Bez obietnicy „bez reklam”. Opinie tylko prawdziwe (`reviews.json`), za zgodą autora; wypowiedź twórcy z plakietką „Twórca aplikacji”, bez danych strukturalnych Review.
 - Teksty po polsku i angielsku, bez długich myślników. Daty dd.MM.yyyy.
