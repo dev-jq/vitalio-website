@@ -168,3 +168,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [ ] ZROBIONE na staging 28.12.2026 (zgoda Janka), publikacja z 1.14.0. W sekcji Pobierz krótka linia „Masz już Vitalio? Bądź na bieżąco: Kanał WhatsApp · Facebook” (link do bloku kanałów). Użytkownicy 1.13.2 trafiają na stronę z przypomnienia o aktualizacji (co 90 dni) i z Ustawień; blok w Wersjach jest dla nich za nisko.
 
 - [x] 29.12.2026: kotwica wpisu wersji (#v1-14-0) rozwija `<details>` (link z paska „Zaktualizowano” w aplikacji 1.14.0). Publikacja razem z 1.14.0.
+- [x] 29.12.2026: polityka prywatności: linki z aplikacji mają numer wersji (utm_campaign), publikacja z 1.14.0.

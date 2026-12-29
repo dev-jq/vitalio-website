@@ -979,7 +979,7 @@ PRIVACY = {
             "Usunięcie aplikacji usuwa jej dane z telefonu. Kopie zapisane poza aplikacją zostają tam, gdzie je zapisałeś.",
         ]),
         ("Ta strona", [
-            ("Strona nie używa ciasteczek ani narzędzi śledzących. Liczymy tylko anonimowe statystyki odwiedzin w Umami (Umami Software, Inc.): odsłony, źródło wejścia, kraj, rodzaj urządzenia i przeglądarki oraz kliknięcia „Pobierz”. Umami nie zapisuje adresu IP ani niczego, co pozwala Cię rozpoznać, i nie śledzi Cię na innych stronach. To jedyny zewnętrzny skrypt na stronie." if UMAMI_ID else
+            ("Strona nie używa ciasteczek ani narzędzi śledzących. Liczymy tylko anonimowe statystyki odwiedzin w Umami (Umami Software, Inc.): odsłony, źródło wejścia, kraj, rodzaj urządzenia i przeglądarki oraz kliknięcia „Pobierz”. Umami nie zapisuje adresu IP ani niczego, co pozwala Cię rozpoznać, i nie śledzi Cię na innych stronach. Linki z aplikacji mają stały dopisek z miejscem w aplikacji i numerem jej wersji (np. 1.14.0), żeby było widać, ile wejść przyszło z aplikacji i z których wersji; nie ma w nim nic o Tobie ani o Twoim zdrowiu. To jedyny zewnętrzny skrypt na stronie." if UMAMI_ID else
              "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów."),
             "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
@@ -1009,7 +1009,7 @@ PRIVACY = {
             "Uninstalling the app removes its data from the phone. Backups saved outside the app stay where you saved them.",
         ]),
         ("This website", [
-            ("This website uses no cookies or tracking tools. We only count anonymous visit statistics with Umami (Umami Software, Inc.): page views, referrer, country, device and browser type, and “Download” clicks. Umami stores no IP address or anything that could identify you and does not follow you across other sites. It is the only third-party script on the site." if UMAMI_ID else
+            ("This website uses no cookies or tracking tools. We only count anonymous visit statistics with Umami (Umami Software, Inc.): page views, referrer, country, device and browser type, and “Download” clicks. Umami stores no IP address or anything that could identify you and does not follow you across other sites. Links from the app carry a fixed tag with the place in the app and its version number (e.g. 1.14.0), so we can see how many visits come from the app and from which versions; it contains nothing about you or your health. It is the only third-party script on the site." if UMAMI_ID else
              "This website uses no cookies, analytics or tracking tools and loads no resources from other services."),
             "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
@@ -1112,7 +1112,7 @@ def tutorial(lang):
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-28"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
+PRIVACY_DATE = "2026-12-29"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
