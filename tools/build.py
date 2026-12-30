@@ -596,6 +596,10 @@ FOOT = {
 }
 
 
+# Etykieta w przycisku pobierania w banerze, zielona jak sukces (Janek 30.12.2026).
+FREE = {"pl": "Za darmo", "en": "Free"}
+
+
 def footer(lang):
     t = T[lang]
     links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{t["prefix"]}/#{STAY_ID[lang]}" data-umami-event="stopka-kanaly">{e(STAY[lang]["footer"])}</a>'
@@ -851,7 +855,7 @@ def home(lang):
 <div class="hero-intro"><span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p></div>
-<div class="hero-act"><div class="hero-pin"><ul class="perks">{perks}</ul><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a></div>
+<div class="hero-act"><div class="hero-pin"><ul class="perks">{perks}</ul><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}<span class="free">{e(FREE[lang])}</span></a></div>
 <div class="hero-rest"><a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a>{env_notes(t)}
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
 <p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div></div>

@@ -551,3 +551,12 @@ nav.main a.m-only { display: none; }
 @media (max-width: 640px) { .dl-help-act { flex-direction: column-reverse; align-items: stretch; } .dl-help-act .btn { width: 100%; justify-content: center; } }
 
 footer .f-contact a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* „Za darmo” w przycisku pobierania w banerze (Janek 30.12.2026): zielona pigułka jak „sukces”. */
+.btn .free { background: var(--green-bg); color: var(--green); font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 10px;
+  border-radius: 999px; white-space: nowrap; letter-spacing: .01em; }
+/* Telefon: pigułka na krawędzi przycisku, żeby tekst „Pobierz Vitalio X.Y.Z” się nie łamał. */
+@media (max-width: 900px) {
+  .hero-pin .btn { position: relative; }
+  .hero-pin .btn .free { position: absolute; top: -11px; right: 14px; box-shadow: 0 0 0 2px var(--bg); }
+}
