@@ -181,3 +181,8 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [x] 30.12.2026: etykieta „Za darmo” / „Free” (zielona, styl sukcesu) w przycisku pobierania w banerze; na telefonie na krawędzi przycisku. Publikacja z 1.14.0.
 - [x] 30.12.2026: strona zapowiedzi /profil-rodzinny/ i /en/family-profile/ (noindex, blok kanałów); otwiera ją „Chcę profil rodzinny” w aplikacji 1.14.0. W Umami: wejścia z utm_medium=profil-rodzinny = liczba chętnych. Publikacja z 1.14.0 (musi być na produkcji razem z aplikacją).
 - [x] 30.12.2026: zdarzenie Umami `wesprzyj` na przycisku „Postaw kawę” (cel w Umami do ustawienia przez Janka). Publikacja z 1.14.0.
+
+## Po publikacji 1.14.0: przypomnieć Jankowi o celach Umami (prośba Janka 30.12.2026)
+- Ma już: Pobranie APK (`pobierz-apk`), Pobierz z nagłówka (`naglowek-pobierz`), Przeczytał pomoc instalacji (`instalacja-rozumiem`).
+- Dodać: Kanały (`kanal`), Postaw kawę (`wesprzyj`), Profil rodzinny (obejrzana strona `/profil-rodzinny/`), Zainteresowanie iPhone (`iphone-zainteresowanie`, gdy pojawi się na liście), ewentualnie Pomoc instalacji „więcej” (`instalacja-wiecej`).
+- Stan 30.12 (7 dni): 127 odwiedzających, pobierz-apk 16 (13%), nagłówek 11 (9%), rozumiem 2 (2%); GitHub ok. 49 pobrań w tym czasie, czyli Umami widzi ok. 1/3 (blokery, przeglądarka Facebooka).
