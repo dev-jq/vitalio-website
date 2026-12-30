@@ -97,6 +97,12 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 
 /* Hero */
 .hero { padding: 48px 0 40px; overflow: hidden; position: relative; scroll-margin-top: 64px; }
+/* clip zamiast hidden: hidden tworzy kontener przewijania i psuje przyklejony przycisk pobierania (telefon). */
+@supports (overflow: clip) { .hero { overflow: clip; } }
+/* Pobieranie w banerze: desktop jak dotąd (zalety, potem „Pobierz” i „Dlaczego” w jednym rzędzie). */
+.hero-act { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.hero-pin, .hero-rest { display: contents; }
+.hero-act .perks, .hero-act .env-note, .hero-act .meta { flex: 0 0 100%; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
 .pill { display: inline-block; background: var(--chip); color: #FFFFFF; font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
 h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 18px 0 16px; font-weight: 800; }
@@ -128,7 +134,18 @@ h1 em { font-style: normal; color: var(--red); display: block; }
   .hero-text { display: contents; }
   .hero-intro { order: 1; } .phones { order: 2; } .hero-act { order: 3; }
   .hero-intro .lead { margin-bottom: 0; }
+  /* Zalety i „Pobierz” przyklejone do dołu ekranu po otwarciu strony (above the fold), a po przewinięciu do swojego
+     miejsca zostają w treści (position: sticky; Janek 30.12.2026). */
+  .hero-act { display: contents; }
+  .hero-pin { display: block; order: 3; position: sticky; bottom: 0; z-index: 5; background: var(--bg);
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(-24px -100vmax 0); }
+  .hero-pin::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: -24px; height: 24px;
+    background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+  .hero-pin .perks { margin-bottom: 14px; }
+  .hero-rest { display: block; order: 4; margin-top: -32px; }
+  .hero-rest .btn-ghost { margin-top: 12px; }
 }
+@media (max-width: 760px) { .hero-pin .btn, .hero-rest .btn-ghost { width: 100%; } }
 
 /* Sekcje */
 section { padding: 64px 0; background: var(--bg); }

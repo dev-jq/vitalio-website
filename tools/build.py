@@ -851,10 +851,10 @@ def home(lang):
 <div class="hero-intro"><span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p></div>
-<div class="hero-act"><ul class="perks">{perks}</ul><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
-<a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>{env_notes(t)}
+<div class="hero-act"><div class="hero-pin"><ul class="perks">{perks}</ul><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a></div>
+<div class="hero-rest"><a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a>{env_notes(t)}
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
-<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div>
+<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div></div>
 </div>
 <div class="phones">
 <div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>

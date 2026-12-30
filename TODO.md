@@ -177,3 +177,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - Podsumowanie (dziennie i suma) czytelne dla Janka; ewentualnie prosty wykres później.
 - Uwaga: liczba pobrań liczy też pobrania z sieci i powtórne, to orientacyjny trend, nie liczba użytkowników.
 - [x] 30.12.2026: stopka: podtytuł wg języka (PL „Twoje osobiste centrum zdrowia”), e-mail kontaktowy kontakt@vitalio-app.com widoczny w stopce (zdarzenie stopka-email). Publikacja z 1.14.0.
+- [x] 30.12.2026: telefon: zalety i „Pobierz” w banerze przyklejone do dołu ekranu po otwarciu (position: sticky), po przewinięciu wracają na swoje miejsce; desktop bez zmian. Publikacja z 1.14.0.
