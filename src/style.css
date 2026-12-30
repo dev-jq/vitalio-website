@@ -137,10 +137,13 @@ h1 em { font-style: normal; color: var(--red); display: block; }
   /* Zalety i „Pobierz” przyklejone do dołu ekranu po otwarciu strony (above the fold), a po przewinięciu do swojego
      miejsca zostają w treści (position: sticky; Janek 30.12.2026). */
   .hero-act { display: contents; }
-  .hero-pin { display: block; order: 3; position: sticky; bottom: 0; z-index: 5; background: var(--bg);
-    padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(-24px -100vmax 0); }
-  .hero-pin::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: -24px; height: 24px;
-    background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+  /* Półprzezroczyste tło z rozmyciem jak nagłówek (Janek 30.12.2026); pełna szerokość ekranu przez ujemny margines. */
+  .hero-pin { display: block; order: 3; position: sticky; bottom: 0; z-index: 5; margin: 0 -20px;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .hero-pin { background: color-mix(in srgb, var(--bg) 72%, transparent);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+  }
   .hero-pin .perks { margin-bottom: 14px; }
   .hero-rest { display: block; order: 4; margin-top: -32px; }
   .hero-rest .btn-ghost { margin-top: 12px; }
