@@ -996,7 +996,7 @@ def home(lang):
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
 <div class="support" id="{'wesprzyj' if lang == 'pl' else 'support'}"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])} <span class="opt">({e(t['sup_opt'])})</span></h3><p>{e(t['sup_t'])}</p></div>
-<a class="btn btn-ghost" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a>
+<a class="btn btn-ghost" data-umami-event="wesprzyj" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a>
 <p class="pay" role="img" aria-label="{e(t['pay_l'])}"><span class="blik">BLIK</span><span class="sep">·</span>{brand('visa')}{brand('mastercard')}<span class="sep">·</span>{brand('googlepay')}{brand('applepay')}<span class="sep">·</span><span>{e(t['pay_tr'])}</span></p></div>
 </div></section>""")
     out.append("</main>")

@@ -180,3 +180,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [x] 30.12.2026: telefon: zalety i „Pobierz” w banerze przyklejone do dołu ekranu po otwarciu (position: sticky), po przewinięciu wracają na swoje miejsce; desktop bez zmian. Publikacja z 1.14.0.
 - [x] 30.12.2026: etykieta „Za darmo” / „Free” (zielona, styl sukcesu) w przycisku pobierania w banerze; na telefonie na krawędzi przycisku. Publikacja z 1.14.0.
 - [x] 30.12.2026: strona zapowiedzi /profil-rodzinny/ i /en/family-profile/ (noindex, blok kanałów); otwiera ją „Chcę profil rodzinny” w aplikacji 1.14.0. W Umami: wejścia z utm_medium=profil-rodzinny = liczba chętnych. Publikacja z 1.14.0 (musi być na produkcji razem z aplikacją).
+- [x] 30.12.2026: zdarzenie Umami `wesprzyj` na przycisku „Postaw kawę” (cel w Umami do ustawienia przez Janka). Publikacja z 1.14.0.
