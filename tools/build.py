@@ -755,6 +755,35 @@ def thank_you(lang):
                       f'<p><a class="btn btn-primary" href="{t["prefix"]}/">{e(t["ty_back"])}</a></p></main>', footer(lang)])
 
 
+# Zapowiedź „Profil rodzinny” (Janek 30.12.2026): przycisk „Chcę profil rodzinny” w aplikacji 1.14.0 otwiera tę stronę
+# z utm_medium=profil-rodzinny; Umami liczy wejścia, czyli zainteresowanie funkcją. Bez indeksowania (to tylko zapowiedź).
+FAMILY = {
+    "pl": {"path": "/profil-rodzinny/", "title": "Profil rodzinny w planach: Vitalio", "h": "Profil rodzinny: dziękujemy, że dajesz znać!",
+           "p": "Każde wejście na tę stronę z aplikacji liczymy anonimowo, bez danych o Tobie. Im więcej osób czeka, tym wyżej profil rodzinny w naszych planach.",
+           "plan_h": "Co planujemy",
+           "plan": ["Dodatkowe profile w jednej aplikacji, np. dla dziecka, partnera albo rodzica.",
+                    "Każdy profil z własnymi wynikami, terminami, lekami i kartą ratunkową.",
+                    "Tak jak dziś: wszystko offline na Twoim telefonie, bez konta i bez chmury."],
+           "when": "Nie podajemy jeszcze terminu. Gdy funkcja będzie gotowa, napiszemy o tym na kanałach.", "back": "Strona główna Vitalio"},
+    "en": {"path": "/en/family-profile/", "title": "Family profile planned: Vitalio", "h": "Family profile: thanks for letting us know!",
+           "p": "We count visits to this page from the app anonymously, with no data about you. The more people wait, the higher the family profile goes in our plans.",
+           "plan_h": "What we plan",
+           "plan": ["Extra profiles in one app, e.g. for a child, partner or parent.",
+                    "Each profile with its own results, appointments, medicines and emergency card.",
+                    "Just like today: everything offline on your phone, no account and no cloud."],
+           "when": "No date yet. When it is ready, we will post about it on our channels.", "back": "Vitalio home page"},
+}
+
+
+def family(lang):
+    f = FAMILY[lang]
+    t = T[lang]
+    plan = "".join(f"<li>{e(x)}</li>" for x in f["plan"])
+    return "\n".join([head(lang, f["title"], t["desc"], f["path"], FAMILY["pl"]["path"], FAMILY["en"]["path"], robots="noindex"), "<body>", "<!--SPRITE-->", header(lang, "doc"),
+                      f'<main id="main" class="doc"><h1>{e(f["h"])}</h1><p>{e(f["p"])}</p><h2>{e(f["plan_h"])}</h2><ul>{plan}</ul><p>{e(f["when"])}</p>'
+                      f'{stay_block(lang)}<p><a class="btn btn-ghost" href="{t["prefix"]}/">{e(f["back"])}</a></p></main>', footer(lang)])
+
+
 def made_block(lang):
     """„AI + automatyzacja + nadzór człowieka”: narzędzia z rolą w dymku (najechanie, stuknięcie, fokus klawiatury)."""
     t = T[lang]
@@ -1166,6 +1195,8 @@ def main():
     pages["en/start/index.html"] = tutorial("en")
     pages["dziekujemy/index.html"] = thank_you("pl")
     pages["en/thank-you/index.html"] = thank_you("en")
+    pages["profil-rodzinny/index.html"] = family("pl")
+    pages["en/family-profile/index.html"] = family("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
                     '<a href="/">Wróć na stronę główną</a> albo <a href="/#pobierz">pobierz najnowszą wersję</a>.</p>'
@@ -1186,7 +1217,7 @@ def main():
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\nDisallow: /profil-rodzinny/\nDisallow: /en/family-profile/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE,
                "/start/": TUTORIAL_DATE, "/en/start/": TUTORIAL_DATE}
     items = []
