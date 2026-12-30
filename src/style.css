@@ -532,3 +532,5 @@ nav.main a.m-only { display: none; }
 .dl-help li strong { color: var(--ink); } .dl-help ol { padding-left: 22px; margin: 12px 0 20px; } .dl-help li { margin-bottom: 10px; }
 .dl-help-act { display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
 @media (max-width: 640px) { .dl-help-act { flex-direction: column-reverse; align-items: stretch; } .dl-help-act .btn { width: 100%; justify-content: center; } }
+
+footer .f-contact a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

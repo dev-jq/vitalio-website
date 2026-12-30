@@ -588,14 +588,23 @@ def header(lang, here):
 </div></div></header>"""
 
 
+# Podtytuł w stopce wg języka (marka: PL „Twoje osobiste centrum zdrowia”, EN „Personal Health Manager”) i e-mail kontaktowy
+# widoczny bez szukania w polityce (Janek 30.12.2026).
+FOOT = {
+    "pl": {"sub": "Twoje osobiste centrum zdrowia", "contact": "Kontakt:", "nav": "Stopka"},
+    "en": {"sub": "Personal Health Manager", "contact": "Contact:", "nav": "Footer"},
+}
+
+
 def footer(lang):
     t = T[lang]
     links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{t["prefix"]}/#{STAY_ID[lang]}" data-umami-event="stopka-kanaly">{e(STAY[lang]["footer"])}</a>'
     return f"""<footer><div class="wrap">
 <img class="fl" src="/assets/img/logo-dark-112.webp" alt="" width="56" height="56" loading="lazy">
 <p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
-<p>© {dt.date.today().year} Vitalio · Personal Health Manager</p>
-<nav aria-label="Stopka">{links}</nav>
+<p>© {dt.date.today().year} Vitalio · {e(FOOT[lang]["sub"])}</p>
+<p class="f-contact">{e(FOOT[lang]["contact"])} <a href="mailto:{CONTACT}" data-umami-event="stopka-email">{CONTACT}</a></p>
+<nav aria-label="{e(FOOT[lang]["nav"])}">{links}</nav>
 <small>{e(t['f_disc'])}</small>
 </div></footer>
 <script src="/assets/app.js?v={STAMP}" defer></script>

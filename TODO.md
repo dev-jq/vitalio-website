@@ -176,3 +176,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - Odczyt `download_count` wszystkich wydań przez API GitHub, dopisanie wiersza do `stats/downloads.csv` (data, wersja, liczba) i commit z `[skip ci]` na gałąź `stats` (nie na `main`/`staging`, żeby nie zużywać wdrożeń Netlify).
 - Podsumowanie (dziennie i suma) czytelne dla Janka; ewentualnie prosty wykres później.
 - Uwaga: liczba pobrań liczy też pobrania z sieci i powtórne, to orientacyjny trend, nie liczba użytkowników.
+- [x] 30.12.2026: stopka: podtytuł wg języka (PL „Twoje osobiste centrum zdrowia”), e-mail kontaktowy kontakt@vitalio-app.com widoczny w stopce (zdarzenie stopka-email). Publikacja z 1.14.0.
