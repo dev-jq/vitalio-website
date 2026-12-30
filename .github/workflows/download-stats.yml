@@ -1,4 +1,6 @@
 # Codzienny licznik pobrań APK (Janek 29.12.2026). Repo publiczne, więc minuty Actions są bezpłatne.
+# Uwaga: commit z [skip ci] na main nie rejestruje harmonogramu; zmiany tego pliku na main pushujemy z [skip netlify]
+# (GitHub widzi push, Netlify nie wdraża, releases.yml nie rusza przez filtr ścieżek).
 # Wyniki trafiają na gałąź `stats` (stats/downloads.csv i stats/README.md), commit z [skip ci], więc Netlify nic nie wdraża.
 name: Download stats
 on:
