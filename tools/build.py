@@ -48,11 +48,11 @@ FB_URL = "https://www.facebook.com/myVitalioApp"  # profil Vitalio na Facebooku 
 WA_URL = "https://whatsapp.com/channel/0029Vb9Q6juCXC3BGKDKEu0m"  # kanał „Vitalio | Aktualizacje aplikacji” (Janek 28.12.2026)
 STAY_ID = {"pl": "badz-na-biezaco", "en": "stay-up-to-date"}
 STAY = {
-    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio działa offline. Obserwuj nas, aby nie przegapić nowych wersji.",
+    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio działa offline (dlatego nawet samo się nie zaktualizuje). Obserwuj nas, aby nie przegapić nowych wersji.",
            "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale.",
            "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
            "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio?", "dl_sub": "Bądź na bieżąco z aktualizacjami.", "wa_short": "WhatsApp"},
-    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio works offline. Follow us so you don't miss new versions.",
+    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio works offline (so it won't even update itself). Follow us so you don't miss new versions.",
            "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Turn on the channel bell.",
            "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
            "footer": "Updates and community", "dl_q": "Already have Vitalio?", "dl_sub": "Stay up to date with new versions.", "wa_short": "WhatsApp"},
