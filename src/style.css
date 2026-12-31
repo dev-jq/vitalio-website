@@ -511,7 +511,7 @@ nav.main a.m-only { display: none; }
 .tut-more { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; color: var(--muted); }
 .tut-more .ico { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red); }
 /* Link do samouczka zawsze w nowej linii, żeby się nie łamał (Janek 31.12.2026). */
-.tut-more a { font-weight: 600; display: block; width: fit-content; margin-top: 2px; } .faq-more { margin-top: 24px; justify-content: center; text-align: left; }
+.tut-more a { font-weight: 600; display: block; width: fit-content; margin-top: 2px; } .faq-more { margin-top: 24px; justify-content: flex-start; text-align: left; padding-left: 20px; }
 
 /* Blok „Bądź na bieżąco” w sekcji Wersje (projekt UX Kropki 28.12.2026). */
 .stay { display: grid; gap: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; scroll-margin-top: 90px; }
