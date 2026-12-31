@@ -51,11 +51,11 @@ STAY = {
     "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio działa offline (dlatego nawet samo się nie zaktualizuje). Obserwuj nas, aby nie przegapić nowych wersji.",
            "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale.",
            "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
-           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio?", "dl_sub": "Bądź na bieżąco z aktualizacjami.", "wa_short": "WhatsApp"},
+           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio?", "dl_sub": "Bądź na bieżąco z aktualizacjami.", "wa_short": "WhatsApp", "wa_cap": "Kanał o nowych wersjach", "fb_cap": "Profil: porady i nowości"},
     "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio works offline (so it won't even update itself). Follow us so you don't miss new versions.",
            "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Turn on the channel bell.",
            "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
-           "footer": "Updates and community", "dl_q": "Already have Vitalio?", "dl_sub": "Stay up to date with new versions.", "wa_short": "WhatsApp"},
+           "footer": "Updates and community", "dl_q": "Already have Vitalio?", "dl_sub": "Stay up to date with new versions.", "wa_short": "WhatsApp", "wa_cap": "Channel for new versions", "fb_cap": "Page: tips and news"},
 }
 
 
@@ -961,7 +961,7 @@ def home(lang):
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
-<div class="stay-dl"><p class="stay-dl-q">{e(STAY[lang]["dl_q"])}</p><p class="stay-dl-sub">{e(STAY[lang]["dl_sub"])}</p><div class="stay-dl-btns"><a class="stay-chip stay-chip-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{brand("whatsapp")}<span>{e(STAY[lang]["wa_short"])}</span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a><a class="stay-chip stay-chip-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{brand("facebook")}<span>{e(STAY[lang]["fb"])}</span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a></div></div>
+<div class="stay-dl"><p class="stay-dl-q">{e(STAY[lang]["dl_q"])}</p><p class="stay-dl-sub">{e(STAY[lang]["dl_sub"])}</p><div class="stay-dl-btns"><a class="stay-chip stay-chip-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{brand("whatsapp")}<span class="stay-chip-t"><b>{e(STAY[lang]["wa_short"])}</b><small>{e(STAY[lang]["wa_cap"])}</small></span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a><a class="stay-chip stay-chip-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{brand("facebook")}<span class="stay-chip-t"><b>{e(STAY[lang]["fb"])}</b><small>{e(STAY[lang]["fb_cap"])}</small></span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a></div></div>
 </article>
 </div></section>""")
 

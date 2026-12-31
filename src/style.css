@@ -543,8 +543,15 @@ nav.main a.m-only { display: none; }
 .stay-chip .ico { width: 22px; height: 22px; }
 .stay-chip-wa { color: var(--wa-text); border-color: var(--wa); background: rgba(37, 211, 102, .10); } .stay-chip-wa .ico { color: var(--wa); }
 .stay-chip-fb { color: var(--fb-text); border-color: var(--fb); background: rgba(8, 102, 255, .08); } .stay-chip-fb .ico { color: var(--fb); }
-.stay-chip:hover { text-decoration: underline; } .stay-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (max-width: 340px) { .stay-dl-btns { grid-template-columns: 1fr; } }
+/* Podpis pod nazwą: czym jest kanał, a czym profil (Janek 31.12.2026). Hover: mocniejsze tło w kolorze marki, bez
+   podkreślenia i bez czerwieni z ogólnego a:hover. */
+.stay-chip { justify-content: flex-start; text-align: left; padding: 8px 14px; transition: background-color .15s ease; }
+.stay-chip-t { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.stay-chip-t small { font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.stay-chip-wa:hover { color: var(--wa-text); background: rgba(37, 211, 102, .22); }
+.stay-chip-fb:hover { color: var(--fb-text); background: rgba(8, 102, 255, .18); }
+.stay-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 480px) { .stay-dl-btns { grid-template-columns: 1fr; } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
