@@ -269,3 +269,35 @@
   }, 50);
 })();
 
+// Przewijanie strony głównej (Janek 31.12.2026, ostatni dodany pomiar): „przewiniecie” z nazwą sekcji, gdy sekcja pierwszy
+// raz wejdzie w górne 60% ekranu (każda raz na wizytę), i „koniec-strony” przy stopce. Nazwy wspólne dla PL i EN.
+(function () {
+  if (!("IntersectionObserver" in window) || !document.getElementById("galeria") && !document.getElementById("gallery")) return;
+  var names = { galeria: "wyglad", gallery: "wyglad", funkcje: "funkcje", features: "funkcje", prywatnosc: "prywatnosc", privacy: "prywatnosc",
+    bezpieczenstwo: "bezpieczenstwo", security: "bezpieczenstwo", pobierz: "pobierz", download: "pobierz", instalacja: "instalacja", install: "instalacja",
+    faq: "faq", opinie: "opinie", reviews: "opinie", wersje: "wersje", versions: "wersje", "o-projekcie": "o-projekcie", about: "o-projekcie" };
+  var sent = {};
+  var send = function (name, data) { try { if (window.umami && umami.track) { umami.track(name, data); return true; } } catch (e) {} return false; };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target, key = names[el.id];
+      if (!key || sent[key]) return;
+      if (send("przewiniecie", { sekcja: key })) { sent[key] = true; io.unobserve(el); }
+    });
+  }, { rootMargin: "0px 0px -40% 0px" });
+  var secs = Array.prototype.filter.call(document.querySelectorAll("main section[id]"), function (sec) { return names[sec.id]; });
+  secs.forEach(function (sec) { io.observe(sec); });
+  // Stopka i ostatnie krótkie sekcje nie dojdą do górnych 60% ekranu (strona się kończy), więc przy widocznej stopce
+  // liczymy koniec i wszystkie widoczne jeszcze nieliczone sekcje.
+  var f = document.querySelector("footer");
+  if (f) new IntersectionObserver(function (entries, obs) {
+    if (!entries.some(function (en) { return en.isIntersecting; })) return;
+    secs.forEach(function (sec) {
+      var k = names[sec.id];
+      if (!sent[k] && sec.getBoundingClientRect().top < innerHeight && send("przewiniecie", { sekcja: k })) { sent[k] = true; io.unobserve(sec); }
+    });
+    if (!sent.koniec && send("koniec-strony")) { sent.koniec = true; obs.disconnect(); }
+  }, { threshold: 0.2 }).observe(f);
+})();
+
