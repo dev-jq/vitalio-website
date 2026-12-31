@@ -784,6 +784,17 @@ def family(lang):
                       f'{stay_block(lang)}<p><a class="btn btn-ghost" href="{t["prefix"]}/">{e(f["back"])}</a></p></main>', footer(lang)])
 
 
+def coffee_redirect():
+    """/kawa/: „Postaw kawę” z aplikacji (1.14.0, Janek 31.12.2026). Umami liczy wejście (UTM: miejsce i wersja),
+    app.js przekierowuje na buycoffee.to najpóźniej po ok. 1 s (także przy zablokowanym Umami). Bez indeksowania."""
+    t = T["pl"]
+    return "\n".join([head("pl", "Postaw kawę: Vitalio", t["desc"], "/kawa/", "/kawa/", "/kawa/", robots="noindex"), "<body>", "<!--SPRITE-->",
+                      f'<main id="main" class="doc kawa" data-redirect="{SUPPORT_URL}"><h1>Dziękujemy, że chcesz wesprzeć Vitalio!</h1>'
+                      f'<p>Przechodzimy do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie.</p>'
+                      f'<p><a class="btn btn-primary" href="{SUPPORT_URL}" rel="noopener">Przejdź do buycoffee.to</a></p></main>',
+                      '<script src="/assets/app.js?v=' + STAMP + '" defer></script></body></html>'])
+
+
 def made_block(lang):
     """„AI + automatyzacja + nadzór człowieka”: narzędzia z rolą w dymku (najechanie, stuknięcie, fokus klawiatury)."""
     t = T[lang]
@@ -1027,7 +1038,7 @@ PRIVACY = {
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
             "Pliki APK pobierasz z wydań GitHub (GitHub, Inc.) publicznego repozytorium tej strony, oficjalnego miejsca plików aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
-            "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych.",
+            "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych. W aplikacji ten przycisk przechodzi przez krótką stronę vitalio-app.com/kawa/, która liczy wejście w statystykach (miejsce w aplikacji i numer wersji) i od razu przekierowuje na buycoffee.to.",
             "Linki do kanału Vitalio w WhatsAppie i profilu na Facebooku (na stronie i w aplikacji) otwierają te serwisy. Obserwowanie odbywa się tam, na zasadach WhatsAppa i Facebooka; strona i aplikacja niczego im nie przekazują i nie sprawdzają, czy obserwujesz. Kod QR kanału jest generowany przy budowie strony, bez zewnętrznych usług.",
         ]),
         ("Podstawy i Twoje prawa", [
@@ -1057,7 +1068,7 @@ PRIVACY = {
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
             "APK files are downloaded from GitHub releases (GitHub, Inc.) of this site's public repository, the official location of the app files. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
-            "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it.",
+            "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it. In the app, this button goes through a short page, vitalio-app.com/kawa/, which counts the visit in our statistics (place in the app and version number) and immediately redirects to buycoffee.to.",
             "Links to the Vitalio WhatsApp channel and Facebook page (on the site and in the app) open those services. Following happens there, under WhatsApp and Facebook terms; the site and app pass nothing to them and do not check whether you follow. The channel QR code is generated when the site is built, with no external service.",
         ]),
         ("Legal basis and your rights", [
@@ -1154,7 +1165,7 @@ def tutorial(lang):
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-29"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
+PRIVACY_DATE = "2026-12-31"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
@@ -1196,6 +1207,7 @@ def main():
     pages["dziekujemy/index.html"] = thank_you("pl")
     pages["en/thank-you/index.html"] = thank_you("en")
     pages["profil-rodzinny/index.html"] = family("pl")
+    pages["kawa/index.html"] = coffee_redirect()
     pages["en/family-profile/index.html"] = family("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
@@ -1217,7 +1229,7 @@ def main():
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\nDisallow: /profil-rodzinny/\nDisallow: /en/family-profile/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\nDisallow: /profil-rodzinny/\nDisallow: /kawa/\nDisallow: /en/family-profile/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE,
                "/start/": TUTORIAL_DATE, "/en/start/": TUTORIAL_DATE}
     items = []

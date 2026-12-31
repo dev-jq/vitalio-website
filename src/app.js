@@ -246,3 +246,26 @@
     });
   }
 })();
+
+// /kawa/ (Janek 31.12.2026): wejście z aplikacji liczy Umami (UTM i zdarzenie „kawa” z miejscem), potem przekierowanie na
+// buycoffee.to. Najpóźniej po 1 s, także gdy Umami jest zablokowane; link na stronie działa zawsze.
+(function () {
+  var m = document.querySelector("main[data-redirect]");
+  if (!m) return;
+  var to = m.getAttribute("data-redirect"), done = false;
+  var go = function () { if (!done) { done = true; location.replace(to); } };
+  setTimeout(go, 1000);
+  var place = (location.search.match(/[?&]utm_content=([^&]+)/) || [])[1] || "";
+  var tries = 0;
+  var wait = setInterval(function () {
+    tries++;
+    if (window.umami && umami.track) {
+      clearInterval(wait);
+      try {
+        var p = umami.track("kawa", { miejsce: decodeURIComponent(place) });
+        if (p && p.then) p.then(function () { setTimeout(go, 150); }, go); else setTimeout(go, 300);
+      } catch (e) { go(); }
+    } else if (tries > 18) clearInterval(wait);
+  }, 50);
+})();
+
