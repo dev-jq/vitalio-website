@@ -189,3 +189,4 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [x] 31.12.2026: strona /kawa/ (noindex) dla „Postaw kawę” z aplikacji 1.14.0: Umami liczy (UTM + zdarzenie `kawa`), przekierowanie na buycoffee.to; polityka prywatności PL/EN. Publikacja z 1.14.0 (konieczna razem z aplikacją).
 - [x] 31.12.2026: pomiar przewijania strony głównej (`przewiniecie` + `sekcja`, `koniec-strony`), polityka PL/EN. Ostatni dodany pomiar (decyzja Janka); po wydaniu 2–3 tygodnie zbieramy dane, potem wnioski dla strony.
 - [x] 31.12.2026: desktop: „Pobierz” w przyklejonym pasku po przewinięciu banera, ukryty w sekcji Pobierz (zdarzenie pobierz-apk, miejsce=pasek). Publikacja z 1.14.0.
+- [x] 31.12.2026: przeglądarki z navigator.webdriver (roboty) wyłączone z Umami (umami.disabled w theme-init). Publikacja z 1.14.0.
