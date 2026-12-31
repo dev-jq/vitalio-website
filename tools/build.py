@@ -575,6 +575,10 @@ def header(lang, here):
         sub = TUTORIAL[lang]["nav"]
         links = "".join(f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == TUTORIAL[lang]["path"] else ""}>{e(l)}</a>' for h, l in sub)
     other = t["other"] if here == "home" else ({"pl": "/en/start/", "en": "/start/"}[lang] if here == "start" else ("/prywatnosc/" if lang == "en" else "/en/privacy/"))
+    # Desktop, strona główna: przycisk pobierania w przyklejonym pasku, widoczny po przewinięciu banera i ukryty w sekcji
+    # Pobierz (Janek 31.12.2026; pokazuje go app.js). Pobiera od razu, z tym samym oknem pomocy instalacji.
+    hdr_direct = (f'<a class="hdr-get" href="{dl_url(LATEST)}" data-umami-event="pobierz-apk" data-umami-event-miejsce="pasek" tabindex="-1" aria-hidden="true" aria-label="{e(t["fab"])}">'
+                  f'{icon("download")}{e(t["fab"])}</a>') if here == "home" else ""
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
     return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
@@ -585,7 +589,7 @@ def header(lang, here):
 <a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" title="{e(t['lang_label'])}"><span{cur_pl}>PL</span> / <span{cur_en}>EN</span><span class="sr">: {e(t['lang_label'])}</span></a>
 <button class="icon-btn" id="theme-btn" type="button" aria-label="{e(t['theme'])}" aria-pressed="false"><span class="t-moon">{icon('moon')}</span><span class="t-sun" hidden>{icon('sun')}</span></button>
 <a class="hdr-dl" href="{p}/#{IDS[lang]['download']}" data-umami-event="naglowek-pobierz">{icon('download')}{e(t['fab'])}</a>
-</div></div></header>"""
+{hdr_direct}</div></div></header>"""
 
 
 # Podtytuł w stopce wg języka (marka: PL „Twoje osobiste centrum zdrowia”, EN „Personal Health Manager”) i e-mail kontaktowy

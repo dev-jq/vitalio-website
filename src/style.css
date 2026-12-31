@@ -52,13 +52,25 @@ nav.main a, .icon-btn { color: var(--muted); text-decoration: none; font-weight:
 nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .icon-btn { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; min-height: 44px; min-width: 44px; justify-content: center; }
 /* Przełącznik języka: aktywny czerwony i podkreślony, drugi neutralny (uwaga Janka 12.12.2026). */
-.lang { font-weight: 600 !important; color: var(--muted); text-decoration: none; }
+.lang { font-weight: 600 !important; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .lang span[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .hdr-tools { display: flex; align-items: center; gap: 4px; }
 .hdr-dl { display: none; }
+.hdr-get { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px 0 12px; margin-left: 6px; border-radius: 999px;
+  background: var(--red); color: var(--on-red); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.hdr-get .ico { width: 18px; height: 18px; }
+.hdr-get:hover, .hdr-get:focus-visible { color: var(--on-red); background: var(--red-hover); }
+body.show-hdr-get .hdr-get { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .hdr-get { transition: none; } }
+/* Węższy desktop: sama ikona i ciaśniejsze menu, żeby nic się nie łamało. */
+@media (min-width: 761px) and (max-width: 840px) { .hdr-get { display: none; } }
+@media (min-width: 761px) and (max-width: 960px) { nav.main { gap: 0; } nav.main a { padding-left: 7px; padding-right: 7px; font-size: 14px; } }
+@media (max-width: 1100px) { .hdr-get { font-size: 0; gap: 0; padding: 0 11px; } .hdr-get .ico { width: 20px; height: 20px; } }
 /* Telefon: Minimal Line + ScrollSpy (12.12.2026). Wiersz 1: logo, PL/EN, motyw, „Pobierz”; wiersz 2: przewijane sekcje.
    Przy przewijaniu w dół chowa się wiersz 1 (nagłówek przesuwa się o jego wysokość), pasek sekcji zostaje. Desktop bez zmian. */
 @media (max-width: 760px) {
+  .hdr-get { display: none; }
   html { scroll-padding-top: 58px; }
   header.top { transition: transform .22s ease; }
   header.top.compact { transform: translateY(calc(-1 * var(--row1, 56px))); }

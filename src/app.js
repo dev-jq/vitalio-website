@@ -301,3 +301,20 @@
   }, { threshold: 0.2 }).observe(f);
 })();
 
+// Desktop: „Pobierz” w pasku, gdy nie widać ani przycisku w banerze, ani sekcji Pobierz (Janek 31.12.2026).
+(function () {
+  var btn = document.querySelector(".hdr-get"), hero = document.querySelector(".hero-pin .btn-primary"),
+    dl = document.getElementById("pobierz") || document.getElementById("download");
+  if (!btn || !hero || !dl || !("IntersectionObserver" in window)) return;
+  var vis = { hero: true, dl: false };
+  var upd = function () {
+    var on = !vis.hero && !vis.dl;
+    document.body.classList.toggle("show-hdr-get", on);
+    if (on) { btn.removeAttribute("tabindex"); btn.removeAttribute("aria-hidden"); }
+    else { btn.setAttribute("tabindex", "-1"); btn.setAttribute("aria-hidden", "true"); }
+  };
+  new IntersectionObserver(function (es) { es.forEach(function (en) { vis[en.target === hero ? "hero" : "dl"] = en.isIntersecting; }); upd(); }, { rootMargin: "-64px 0px 0px 0px" })
+    .observe(hero);
+  new IntersectionObserver(function (es) { es.forEach(function (en) { vis.dl = en.isIntersecting; }); upd(); }, { rootMargin: "-64px 0px -30% 0px" }).observe(dl);
+})();
+
