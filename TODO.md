@@ -184,5 +184,5 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 
 ## Po publikacji 1.14.0: przypomnieć Jankowi o celach Umami (prośba Janka 30.12.2026)
 - Ma już: Pobranie APK (`pobierz-apk`), Pobierz z nagłówka (`naglowek-pobierz`), Przeczytał pomoc instalacji (`instalacja-rozumiem`).
-- Dodać: Kanały (`kanal`), Postaw kawę (`wesprzyj`), Profil rodzinny (obejrzana strona `/profil-rodzinny/`), Zainteresowanie iPhone (`iphone-zainteresowanie`, gdy pojawi się na liście), ewentualnie Pomoc instalacji „więcej” (`instalacja-wiecej`).
+- Dodać: Kanały (`kanal`), Postaw kawę (`wesprzyj`), Profil rodzinny (obejrzana strona `/profil-rodzinny/`), Zainteresowanie iPhone (`iphone-zainteresowanie`, gdy pojawi się na liście), lejek instalacji: `pobierz-apk` → `instalacja-okno` → `instalacja-rozumiem` (plus osobno `instalacja-wiecej`, `instalacja-zamknij`).
 - Stan 30.12 (7 dni): 127 odwiedzających, pobierz-apk 16 (13%), nagłówek 11 (9%), rozumiem 2 (2%); GitHub ok. 49 pobrań w tym czasie, czyli Umami widzi ok. 1/3 (blokery, przeglądarka Facebooka).

@@ -164,11 +164,15 @@
   if (help && typeof help.showModal === "function") {
     var seenKey = "vitalio-dl-help";
     var seen = function () { try { return localStorage.getItem(seenKey) === "1"; } catch (e) { return false; } };
-    var openHelp = function () { if (!help.open) help.showModal(); };
-    help.querySelectorAll("button, a").forEach(function (b) { b.addEventListener("click", function () { help.close(); }); });
+    // Lejek instalacji w Umami (Janek 31.12.2026): „instalacja-okno” gdy okno się pokazało, „instalacja-zamknij” gdy
+    // zamknięto je bez przycisku (stuknięcie obok, Wstecz, Esc). Przyciski mają własne zdarzenia (rozumiem, więcej).
+    var track = function (n) { try { if (window.umami && umami.track) umami.track(n, { srodowisko: srodowisko }); } catch (e) {} };
+    var viaButton = false;
+    var openHelp = function (preview) { if (!help.open) { viaButton = false; help.showModal(); if (!preview) track("instalacja-okno"); } };
+    help.querySelectorAll("button, a").forEach(function (b) { b.addEventListener("click", function () { viaButton = true; help.close(); }); });
     help.addEventListener("click", function (ev) { if (ev.target === help) help.close(); });
-    help.addEventListener("close", function () { try { localStorage.setItem(seenKey, "1"); } catch (e) {} });
-    if (/[?&]pomoc-instalacji\b/.test(location.search)) openHelp();
+    help.addEventListener("close", function () { if (!viaButton) track("instalacja-zamknij"); try { localStorage.setItem(seenKey, "1"); } catch (e) {} });
+    if (/[?&]pomoc-instalacji\b/.test(location.search)) openHelp(true);
     if (srodowisko === "android") {
       document.querySelectorAll('[data-umami-event="pobierz-apk"]').forEach(function (a) {
         a.addEventListener("click", function () { if (!seen()) setTimeout(openHelp, 300); });
