@@ -190,3 +190,6 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [x] 31.12.2026: pomiar przewijania strony głównej (`przewiniecie` + `sekcja`, `koniec-strony`), polityka PL/EN. Ostatni dodany pomiar (decyzja Janka); po wydaniu 2–3 tygodnie zbieramy dane, potem wnioski dla strony.
 - [x] 31.12.2026: desktop: „Pobierz” w przyklejonym pasku po przewinięciu banera, ukryty w sekcji Pobierz (zdarzenie pobierz-apk, miejsce=pasek). Publikacja z 1.14.0.
 - [x] 31.12.2026: przeglądarki z navigator.webdriver (roboty) wyłączone z Umami (umami.disabled w theme-init). Publikacja z 1.14.0.
+
+## Kolejka: krótkie linki z oznaczeniem źródła (pomysł 01.01.2027, do najbliższej publikacji strony)
+- `vitalio-app.com/wa` i `/fb` w `_redirects` (302) na `/?utm_source=whatsapp&utm_medium=kanal` i `/?utm_source=facebook&utm_medium=post`: czytelny adres w postach, a Umami zna źródło. Janek: WhatsApp na razie z pełnym linkiem UTM, Facebook z czystym.
