@@ -196,3 +196,8 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 
 ## Kolejka: informacja o języku aplikacji na stronie EN (Claude 01.01.2027, do najbliższej publikacji)
 - Dziś „The interface is currently in Polish.” jest tylko w jednej odpowiedzi. Dodać krótką notkę przy przycisku pobierania na /en/ (np. „App interface in Polish. English version planned.”), żeby osoba z zagranicy nie była zaskoczona po instalacji.
+
+## Kolejka: ostrzeżenie o nieaktualnej wersji dla wejść z aplikacji (pomysł Janka 01.01.2027, do najbliższej publikacji)
+- W app.js: gdy `utm_source=aplikacja`, porównać `utm_campaign` (wersja, od 1.14.0) z najnowszą wersją znaną stronie (releases.json przy buildzie). Brak `utm_campaign` przy `utm_source=aplikacja` = wersja sprzed 1.14.0, czyli też nieaktualna.
+- Komunikat nad treścią (PL/EN): „Wygląda na to, że masz Vitalio X. Dostępna jest wersja Y.” + przycisk pobierania i zdanie, że aktualizacja zachowuje dane (instalacja na starą wersję). Zamykany; bez komunikatu, gdy wersja równa lub nowsza (np. ze stagingu). Nie na /kawa/.
+- Wszystko w przeglądarce, nic nie jest wysyłane poza ewentualnym zdarzeniem Umami `stara-wersja` {wersja}; jedno zdanie w polityce prywatności, jeśli dodamy zdarzenie. Test na stagingu z parametrami.
