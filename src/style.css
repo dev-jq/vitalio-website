@@ -584,3 +584,18 @@ footer .f-contact a { color: inherit; text-decoration: underline; text-underline
   .hero-pin .btn { position: relative; }
   .hero-pin .btn .free { position: absolute; top: -11px; right: 14px; box-shadow: 0 0 0 2px var(--bg); }
 }
+
+/* Nieaktualna wersja aplikacji (Janek 01.01.2027): pasek pod nagłówkiem dla wejść z linku w starszej aplikacji. */
+.old-ver { background: color-mix(in srgb, var(--red) 9%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--red) 25%, var(--line)); }
+.old-ver[hidden] { display: none; }
+.old-ver .wrap { display: flex; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+.old-ver p { margin: 0; flex: 1; font-size: 15px; line-height: 1.45; }
+.old-ver .ibox { flex: none; }
+.old-ver .ov-get { flex: none; min-height: 44px; }
+.old-ver .ov-x { flex: none; }
+@media (max-width: 640px) {
+  .old-ver .wrap { flex-wrap: wrap; gap: 10px; position: relative; }
+  .old-ver p { flex: 1 1 calc(100% - 60px); padding-right: 34px; font-size: 14.5px; }
+  .old-ver .ov-get { width: 100%; justify-content: center; }
+  .old-ver .ov-x { position: absolute; top: 4px; right: 8px; }
+}

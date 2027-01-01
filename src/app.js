@@ -318,3 +318,35 @@
   new IntersectionObserver(function (es) { es.forEach(function (en) { vis.dl = en.isIntersecting; }); upd(); }, { rootMargin: "-64px 0px -30% 0px" }).observe(dl);
 })();
 
+
+// Nieaktualna wersja (Janek 01.01.2027): wejście z linku w aplikacji (utm_source=aplikacja) z numerem wersji w utm_campaign
+// (od 1.14.0) starszym niż najnowsza albo bez numeru (wersja sprzed 1.14.0) pokazuje informację o aktualizacji.
+// Wszystko w przeglądarce; Umami liczy tylko zdarzenie „stara-wersja” z numerem wersji. Zamknięcie pamiętane dla danej najnowszej wersji.
+(function () {
+  var box = document.getElementById("old-ver");
+  if (!box) return;
+  var q = location.search + "&" + (location.hash.split("?")[1] || "");
+  var par = function (k) { var m = q.match(new RegExp("[?&]" + k + "=([^&#]*)")); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null; };
+  if (par("utm_source") !== "aplikacja") return;
+  var latest = box.getAttribute("data-latest"), cur = par("utm_campaign"), key = "vitalio-old-ver";
+  var ver = /^\d+(\.\d+){1,2}$/;
+  if (cur !== null && !ver.test(cur)) return;
+  var older = function (a, b) {
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 3; i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d < 0; }
+    return false;
+  };
+  if (cur !== null && !older(cur, latest)) return;
+  try { if (localStorage.getItem(key) === latest) return; } catch (e) {}
+  box.querySelector(".ov-msg").textContent = cur ? box.getAttribute("data-known").replace("{cur}", cur) : box.getAttribute("data-unknown");
+  box.hidden = false;
+  box.querySelector(".ov-x").addEventListener("click", function () {
+    box.hidden = true;
+    try { localStorage.setItem(key, latest); } catch (e) {}
+  });
+  var tries = 0, wait = setInterval(function () {
+    tries++;
+    try { if (window.umami && umami.track) { clearInterval(wait); umami.track("stara-wersja", { wersja: cur || "przed-1.14.0" }); return; } } catch (e) {}
+    if (tries > 30) clearInterval(wait);
+  }, 100);
+})();
