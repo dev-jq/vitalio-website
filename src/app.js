@@ -89,6 +89,8 @@
     var id = decodeURIComponent((hash || "").slice(1));
     var el = id && document.getElementById(id);
     if (!el) return;
+    // Wpis wersji w historii (np. #v1-14-0 z paska „Zaktualizowano” w aplikacji) rozwijamy przed przewinięciem.
+    if (el.tagName === "DETAILS") el.open = true;
     root.classList.add("jump");
     var moved = false, mark = function () { moved = true; };
     window.addEventListener("wheel", mark, { passive: true, once: true });
@@ -162,11 +164,15 @@
   if (help && typeof help.showModal === "function") {
     var seenKey = "vitalio-dl-help";
     var seen = function () { try { return localStorage.getItem(seenKey) === "1"; } catch (e) { return false; } };
-    var openHelp = function () { if (!help.open) help.showModal(); };
-    help.querySelectorAll("button, a").forEach(function (b) { b.addEventListener("click", function () { help.close(); }); });
+    // Lejek instalacji w Umami (Janek 31.12.2026): „instalacja-okno” gdy okno się pokazało, „instalacja-zamknij” gdy
+    // zamknięto je bez przycisku (stuknięcie obok, Wstecz, Esc). Przyciski mają własne zdarzenia (rozumiem, więcej).
+    var track = function (n) { try { if (window.umami && umami.track) umami.track(n, { srodowisko: srodowisko }); } catch (e) {} };
+    var viaButton = false;
+    var openHelp = function (preview) { if (!help.open) { viaButton = false; help.showModal(); if (!preview) track("instalacja-okno"); } };
+    help.querySelectorAll("button, a").forEach(function (b) { b.addEventListener("click", function () { viaButton = true; help.close(); }); });
     help.addEventListener("click", function (ev) { if (ev.target === help) help.close(); });
-    help.addEventListener("close", function () { try { localStorage.setItem(seenKey, "1"); } catch (e) {} });
-    if (/[?&]pomoc-instalacji\b/.test(location.search)) openHelp();
+    help.addEventListener("close", function () { if (!viaButton) track("instalacja-zamknij"); try { localStorage.setItem(seenKey, "1"); } catch (e) {} });
+    if (/[?&]pomoc-instalacji\b/.test(location.search)) openHelp(true);
     if (srodowisko === "android") {
       document.querySelectorAll('[data-umami-event="pobierz-apk"]').forEach(function (a) {
         a.addEventListener("click", function () { if (!seen()) setTimeout(openHelp, 300); });
@@ -240,3 +246,75 @@
     });
   }
 })();
+
+// /kawa/ (Janek 31.12.2026): wejście z aplikacji liczy Umami (UTM i zdarzenie „kawa” z miejscem), potem przekierowanie na
+// buycoffee.to. Najpóźniej po 1 s, także gdy Umami jest zablokowane; link na stronie działa zawsze.
+(function () {
+  var m = document.querySelector("main[data-redirect]");
+  if (!m) return;
+  var to = m.getAttribute("data-redirect"), done = false;
+  var go = function () { if (!done) { done = true; location.replace(to); } };
+  setTimeout(go, 1000);
+  var place = (location.search.match(/[?&]utm_content=([^&]+)/) || [])[1] || "";
+  var tries = 0;
+  var wait = setInterval(function () {
+    tries++;
+    if (window.umami && umami.track) {
+      clearInterval(wait);
+      try {
+        var p = umami.track("kawa", { miejsce: decodeURIComponent(place) });
+        if (p && p.then) p.then(function () { setTimeout(go, 150); }, go); else setTimeout(go, 300);
+      } catch (e) { go(); }
+    } else if (tries > 18) clearInterval(wait);
+  }, 50);
+})();
+
+// Przewijanie strony głównej (Janek 31.12.2026, ostatni dodany pomiar): „przewiniecie” z nazwą sekcji, gdy sekcja pierwszy
+// raz wejdzie w górne 60% ekranu (każda raz na wizytę), i „koniec-strony” przy stopce. Nazwy wspólne dla PL i EN.
+(function () {
+  if (!("IntersectionObserver" in window) || !document.getElementById("galeria") && !document.getElementById("gallery")) return;
+  var names = { galeria: "wyglad", gallery: "wyglad", funkcje: "funkcje", features: "funkcje", prywatnosc: "prywatnosc", privacy: "prywatnosc",
+    bezpieczenstwo: "bezpieczenstwo", security: "bezpieczenstwo", pobierz: "pobierz", download: "pobierz", instalacja: "instalacja", install: "instalacja",
+    faq: "faq", opinie: "opinie", reviews: "opinie", wersje: "wersje", versions: "wersje", "o-projekcie": "o-projekcie", about: "o-projekcie" };
+  var sent = {};
+  var send = function (name, data) { try { if (window.umami && umami.track) { umami.track(name, data); return true; } } catch (e) {} return false; };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target, key = names[el.id];
+      if (!key || sent[key]) return;
+      if (send("przewiniecie", { sekcja: key })) { sent[key] = true; io.unobserve(el); }
+    });
+  }, { rootMargin: "0px 0px -40% 0px" });
+  var secs = Array.prototype.filter.call(document.querySelectorAll("main section[id]"), function (sec) { return names[sec.id]; });
+  secs.forEach(function (sec) { io.observe(sec); });
+  // Stopka i ostatnie krótkie sekcje nie dojdą do górnych 60% ekranu (strona się kończy), więc przy widocznej stopce
+  // liczymy koniec i wszystkie widoczne jeszcze nieliczone sekcje.
+  var f = document.querySelector("footer");
+  if (f) new IntersectionObserver(function (entries, obs) {
+    if (!entries.some(function (en) { return en.isIntersecting; })) return;
+    secs.forEach(function (sec) {
+      var k = names[sec.id];
+      if (!sent[k] && sec.getBoundingClientRect().top < innerHeight && send("przewiniecie", { sekcja: k })) { sent[k] = true; io.unobserve(sec); }
+    });
+    if (!sent.koniec && send("koniec-strony")) { sent.koniec = true; obs.disconnect(); }
+  }, { threshold: 0.2 }).observe(f);
+})();
+
+// Desktop: „Pobierz” w pasku, gdy nie widać ani przycisku w banerze, ani sekcji Pobierz (Janek 31.12.2026).
+(function () {
+  var btn = document.querySelector(".hdr-get"), hero = document.querySelector(".hero-pin .btn-primary"),
+    dl = document.getElementById("pobierz") || document.getElementById("download");
+  if (!btn || !hero || !dl || !("IntersectionObserver" in window)) return;
+  var vis = { hero: true, dl: false };
+  var upd = function () {
+    var on = !vis.hero && !vis.dl;
+    document.body.classList.toggle("show-hdr-get", on);
+    if (on) { btn.removeAttribute("tabindex"); btn.removeAttribute("aria-hidden"); }
+    else { btn.setAttribute("tabindex", "-1"); btn.setAttribute("aria-hidden", "true"); }
+  };
+  new IntersectionObserver(function (es) { es.forEach(function (en) { vis[en.target === hero ? "hero" : "dl"] = en.isIntersecting; }); upd(); }, { rootMargin: "-64px 0px 0px 0px" })
+    .observe(hero);
+  new IntersectionObserver(function (es) { es.forEach(function (en) { vis.dl = en.isIntersecting; }); upd(); }, { rootMargin: "-64px 0px -30% 0px" }).observe(dl);
+})();
+

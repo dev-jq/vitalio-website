@@ -2,6 +2,54 @@
   "certificateSha256": "32:EC:76:66:23:A0:9F:C9:1D:BD:40:48:85:EE:F9:8B:A8:F4:EC:AB:E6:62:6A:25:A6:8E:C7:48:44:BB:F5:B2",
   "releases": [
     {
+      "version": "1.14.0",
+      "date": "2027-01-01",
+      "file": "apk/vitalio-1.14.0.apk",
+      "size": 3882042,
+      "sha256": "0bde80827d32f68ed0cf2d9bf9cb49779e00fb6ff1c394f8bb8ade45488a2edb",
+      "minAndroid": "8.0",
+      "notes": {
+        "pl": {
+          "title": "Łatwiejszy start i więcej kontroli nad danymi",
+          "items": [
+            "Nowe osoby dostają „Pierwsze kroki” na Przeglądzie i wybór, od czego zacząć",
+            "Przypomnienie o pierwszym kroku prowadzi prosto do importu wyników przez czat AI",
+            "Samouczek krok po kroku: link „Jak to zrobić?” w pustych ekranach i w menu „Więcej”",
+            "Bądź na bieżąco: kanał Vitalio w WhatsAppie i profil na Facebooku w Ustawieniach",
+            "Po aktualizacji pasek z linkiem „Zobacz, co nowego”",
+            "Po przerwie podpowiedzi „Czy wiesz, że…?” o przydatnych funkcjach i przypomnienie o kontrolnych badaniach po roku",
+            "Zapowiedź profilu rodzinnego: daj znać, że na niego czekasz",
+            "Stuknięcie w przypomnienie otwiera od razu właściwy ekran, np. kartę wizyty albo leki",
+            "Usuniesz wszystkie dane jednym przyciskiem w Ustawieniach",
+            "Polityka prywatności dostępna w aplikacji, także bez internetu",
+            "Wspólny nagłówek ekranów: zawsze widać, gdzie jesteś, i jest szybki dostęp do ustawień",
+            "Wskaźniki wyliczane pokazują samą wartość, bez oceny",
+            "Prostszy ekran kopii zapasowej (tabelę z Excela wczytasz przez import z AI)",
+            "Poprawki dat po długim rozładowaniu telefonu i jaśniejsze powiadomienie o zapasie"
+          ]
+        },
+        "en": {
+          "title": "Easier start and more control over your data",
+          "items": [
+            "New users get “First steps” on the Overview and a choice of where to start",
+            "The first step reminder takes you straight to importing results via an AI chat",
+            "Step-by-step tutorial: a “How to do it?” link on empty screens and in the “More” menu",
+            "Stay up to date: the Vitalio WhatsApp channel and Facebook page in Settings",
+            "After an update, a banner with a “See what’s new” link",
+            "After a break, “Did you know…?” tips about useful features and a reminder about check-up tests after a year",
+            "Family profile preview: let us know you are waiting for it",
+            "Tapping a reminder opens the right screen, e.g. the appointment card or medicines",
+            "Delete all data with one button in Settings",
+            "Privacy policy available in the app, also offline",
+            "Shared screen header: you always see where you are, with quick access to settings",
+            "Calculated indicators show the value only, without a rating",
+            "Simpler backup screen (import a spreadsheet table via AI import)",
+            "Date fixes after a long battery drain and a clearer stock notification"
+          ]
+        }
+      }
+    },
+    {
       "version": "1.13.2",
       "date": "2026-12-20",
       "file": "apk/vitalio-1.13.2.apk",

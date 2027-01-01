@@ -52,13 +52,25 @@ nav.main a, .icon-btn { color: var(--muted); text-decoration: none; font-weight:
 nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 .icon-btn { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; min-height: 44px; min-width: 44px; justify-content: center; }
 /* Przełącznik języka: aktywny czerwony i podkreślony, drugi neutralny (uwaga Janka 12.12.2026). */
-.lang { font-weight: 600 !important; color: var(--muted); text-decoration: none; }
+.lang { font-weight: 600 !important; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .lang span[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .hdr-tools { display: flex; align-items: center; gap: 4px; }
 .hdr-dl { display: none; }
+.hdr-get { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px 0 12px; margin-left: 6px; border-radius: 999px;
+  background: var(--red); color: var(--on-red); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.hdr-get .ico { width: 18px; height: 18px; }
+.hdr-get:hover, .hdr-get:focus-visible { color: var(--on-red); background: var(--red-hover); }
+body.show-hdr-get .hdr-get { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .hdr-get { transition: none; } }
+/* Węższy desktop: sama ikona i ciaśniejsze menu, żeby nic się nie łamało. */
+@media (min-width: 761px) and (max-width: 840px) { .hdr-get { display: none; } }
+@media (min-width: 761px) and (max-width: 960px) { nav.main { gap: 0; } nav.main a { padding-left: 7px; padding-right: 7px; font-size: 14px; } }
+@media (max-width: 1100px) { .hdr-get { font-size: 0; gap: 0; padding: 0 11px; } .hdr-get .ico { width: 20px; height: 20px; } }
 /* Telefon: Minimal Line + ScrollSpy (12.12.2026). Wiersz 1: logo, PL/EN, motyw, „Pobierz”; wiersz 2: przewijane sekcje.
    Przy przewijaniu w dół chowa się wiersz 1 (nagłówek przesuwa się o jego wysokość), pasek sekcji zostaje. Desktop bez zmian. */
 @media (max-width: 760px) {
+  .hdr-get { display: none; }
   html { scroll-padding-top: 58px; }
   header.top { transition: transform .22s ease; }
   header.top.compact { transform: translateY(calc(-1 * var(--row1, 56px))); }
@@ -97,6 +109,13 @@ nav.main a:hover, .icon-btn:hover { color: var(--ink); background: var(--bg); }
 
 /* Hero */
 .hero { padding: 48px 0 40px; overflow: hidden; position: relative; scroll-margin-top: 64px; }
+/* clip zamiast hidden: hidden tworzy kontener przewijania i psuje przyklejony przycisk pobierania (telefon). */
+@supports (overflow: clip) { .hero { overflow: clip; } }
+/* Pobieranie w banerze: desktop jak dotąd (zalety, potem „Pobierz” i „Dlaczego” w jednym rzędzie). */
+.hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero-act .perks { margin-bottom: 8px; }
+.hero-pin, .hero-rest { display: contents; }
+.hero-act .perks, .hero-act .env-note, .hero-act .meta { flex: 0 0 100%; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
 .pill { display: inline-block; background: var(--chip); color: #FFFFFF; font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
 h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 18px 0 16px; font-weight: 800; }
@@ -128,7 +147,21 @@ h1 em { font-style: normal; color: var(--red); display: block; }
   .hero-text { display: contents; }
   .hero-intro { order: 1; } .phones { order: 2; } .hero-act { order: 3; }
   .hero-intro .lead { margin-bottom: 0; }
+  /* Zalety i „Pobierz” przyklejone do dołu ekranu po otwarciu strony (above the fold), a po przewinięciu do swojego
+     miejsca zostają w treści (position: sticky; Janek 30.12.2026). */
+  .hero-act { display: contents; }
+  /* Półprzezroczyste tło z rozmyciem jak nagłówek (Janek 30.12.2026); pełna szerokość ekranu przez ujemny margines. */
+  .hero-pin { display: block; order: 3; position: sticky; bottom: 0; z-index: 5; margin: 0 -20px;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .hero-pin { background: color-mix(in srgb, var(--bg) 72%, transparent);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+  }
+  .hero-pin .perks { margin-bottom: 14px; }
+  .hero-rest { display: block; order: 4; margin-top: -32px; }
+  .hero-rest .btn-ghost { margin-top: 12px; }
 }
+@media (max-width: 760px) { .hero-pin .btn, .hero-rest .btn-ghost { width: 100%; } }
 
 /* Sekcje */
 section { padding: 64px 0; background: var(--bg); }
@@ -167,7 +200,8 @@ details.acc > summary { list-style: none; cursor: pointer; display: flex; align-
 details.acc > summary::-webkit-details-marker { display: none; }
 details.acc > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
 details.acc[open] > summary .chev { transform: rotate(180deg); }
-.history { display: grid; gap: 12px; max-width: 760px; margin-top: 28px; }
+.history { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-top: 28px; }
+.history > * { min-width: 0; } @media (max-width: 359px) { .history details.acc > summary { flex-wrap: wrap; } } .history dd, .history code { overflow-wrap: anywhere; } /* 320 px: długie sumy SHA-256 rozpychały karty (28.12.2026) */
 .history h3 { font-size: 22px; margin-bottom: 4px; }
 .history details.acc { background: var(--surface); border: 1px solid var(--line); padding: 12px 18px; }
 section.alt .history details.acc { background: var(--bg); }
@@ -488,7 +522,49 @@ nav.main a.m-only { display: none; }
 /* Linki do samouczka na stronie głównej (28.12.2026). */
 .tut-more { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; color: var(--muted); }
 .tut-more .ico { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red); }
-.tut-more a { font-weight: 600; } .faq-more { margin-top: 24px; justify-content: center; text-align: left; }
+/* Link do samouczka zawsze w nowej linii, żeby się nie łamał (Janek 31.12.2026). */
+.tut-more a { font-weight: 600; display: block; width: fit-content; margin-top: 2px; } .faq-more { margin-top: 24px; justify-content: flex-start; text-align: left; padding-left: 20px; }
+
+/* Blok „Bądź na bieżąco” w sekcji Wersje (projekt UX Kropki 28.12.2026). */
+.stay { display: grid; gap: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; scroll-margin-top: 90px; }
+.stay h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 22px; }
+.stay-bell { width: 22px; height: 22px; color: var(--red); flex: none; }
+.stay-main > p { margin: 0 0 16px; color: var(--muted); }
+.stay-btn { display: flex; width: 100%; min-height: 52px; justify-content: flex-start; gap: 10px; }
+.stay-btn > span:not(.sr) { flex: 1; text-align: left; } .stay-btn .ext { width: 18px; height: 18px; }
+.stay-hint { margin: 8px 2px 14px; }
+.stay-qr { display: none; margin: 0; text-align: center; }
+.stay-qr .qr { width: 152px; height: 152px; display: block; margin: 0 auto; image-rendering: pixelated; }
+.stay-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+@media (min-width: 900px) { .stay { grid-template-columns: 1fr auto; align-items: center; } .stay-qr { display: block; padding-left: 24px; border-left: 1px solid var(--line); } }
+
+/* Kanały w kolorach marek (korekta Kropki 29.12.2026): bez poświaty i gradientów, oryginalne ikony (Simple Icons, CC0). */
+:root { --wa: #25D366; --wa-ink: #0B1F14; --wa-text: #0B7A3E; --fb: #0866FF; --fb-text: #0757D6; }
+:root[data-theme="dark"] { --wa-text: #3DDC84; --fb-text: #6EA8FF; }
+.stay-btn.stay-wa, .stay-btn.stay-fb { box-shadow: none; background-image: none; border: 0; }
+.stay-btn.stay-wa { background: var(--wa); color: var(--wa-ink); }
+.stay-btn.stay-fb { background: var(--fb); color: #FFFFFF; }
+.stay-btn.stay-wa:hover { background: #20BD5A; } .stay-btn.stay-fb:hover { background: #0659D6; }
+.stay-btn.stay-wa:focus-visible, .stay-btn.stay-fb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.stay-btn .ico { width: 22px; height: 22px; }
+.stay-hint { display: flex; align-items: center; gap: 8px; } .stay-hint .ico { width: 18px; height: 18px; color: var(--red); }
+.stay-dl { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tutorial .stay-dl-q, .stay-dl-q { margin: 0; font-weight: 700; font-size: 18px; color: var(--ink); }
+.stay-dl-sub { margin: 2px 0 12px; color: var(--muted); font-size: 15px; }
+.stay-dl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stay-chip { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid; font-weight: 700; text-decoration: none; }
+.stay-chip .ico { width: 22px; height: 22px; }
+.stay-chip-wa { color: var(--wa-text); border-color: var(--wa); background: rgba(37, 211, 102, .10); } .stay-chip-wa .ico { color: var(--wa); }
+.stay-chip-fb { color: var(--fb-text); border-color: var(--fb); background: rgba(8, 102, 255, .08); } .stay-chip-fb .ico { color: var(--fb); }
+/* Podpis pod nazwą: czym jest kanał, a czym profil (Janek 31.12.2026). Hover: mocniejsze tło w kolorze marki, bez
+   podkreślenia i bez czerwieni z ogólnego a:hover. */
+.stay-chip { justify-content: flex-start; text-align: left; padding: 8px 14px; transition: background-color .15s ease; }
+.stay-chip-t { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.stay-chip-t small { font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.stay-chip-wa:hover { color: var(--wa-text); background: rgba(37, 211, 102, .22); }
+.stay-chip-fb:hover { color: var(--fb-text); background: rgba(8, 102, 255, .18); }
+.stay-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 480px) { .stay-dl-btns { grid-template-columns: 1fr; } }
 
 /* Okno „Co pokaże telefon” po pobraniu APK (27.12.2026). */
 .dl-help { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
@@ -497,3 +573,14 @@ nav.main a.m-only { display: none; }
 .dl-help li strong { color: var(--ink); } .dl-help ol { padding-left: 22px; margin: 12px 0 20px; } .dl-help li { margin-bottom: 10px; }
 .dl-help-act { display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
 @media (max-width: 640px) { .dl-help-act { flex-direction: column-reverse; align-items: stretch; } .dl-help-act .btn { width: 100%; justify-content: center; } }
+
+footer .f-contact a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* „Za darmo” w przycisku pobierania w banerze (Janek 30.12.2026): zielona pigułka jak „sukces”. */
+.btn .free { background: var(--green-bg); color: var(--green); font-size: 10px; font-weight: 700; line-height: 1; padding: 4px 8px;
+  border-radius: 999px; white-space: nowrap; letter-spacing: .01em; }
+/* Telefon: pigułka na krawędzi przycisku, żeby tekst „Pobierz Vitalio X.Y.Z” się nie łamał. */
+@media (max-width: 900px) {
+  .hero-pin .btn { position: relative; }
+  .hero-pin .btn .free { position: absolute; top: -11px; right: 14px; box-shadow: 0 0 0 2px var(--bg); }
+}

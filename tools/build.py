@@ -45,6 +45,37 @@ SCAN_SHOTS = [("1-zalecane-skanowanie", 491), ("2-wyglada-bezpiecznie", 469), ("
 PERM_SHOTS = [("1-uprawnienia-aplikacji", 444), ("2-inne-uprawnienia-producenta", 225)]
 GALLERY_FIRST = 4  # widoczne zrzuty przed „Pokaż wszystkie”
 FB_URL = "https://www.facebook.com/myVitalioApp"  # profil Vitalio na Facebooku (Janek 27.12.2026)
+WA_URL = "https://whatsapp.com/channel/0029Vb9Q6juCXC3BGKDKEu0m"  # kanał „Vitalio | Aktualizacje aplikacji” (Janek 28.12.2026)
+STAY_ID = {"pl": "badz-na-biezaco", "en": "stay-up-to-date"}
+STAY = {
+    "pl": {"h": "Bądź na bieżąco z Vitalio", "p": "Vitalio działa offline (dlatego nawet samo się nie zaktualizuje). Obserwuj nas, aby nie przegapić nowych wersji.",
+           "wa": "Kanał WhatsApp", "fb": "Facebook", "bell": "Włącz dzwoneczek w kanale.",
+           "qr": "Zeskanuj telefonem", "qr_alt": "Kod QR kanału Vitalio w WhatsAppie", "new_tab": "(otwiera się w nowej karcie)",
+           "footer": "Aktualizacje i społeczność", "dl_q": "Masz już Vitalio?", "dl_sub": "Bądź na bieżąco z aktualizacjami.", "wa_short": "WhatsApp", "wa_cap": "Kanał o nowych wersjach", "fb_cap": "Profil: porady i nowości"},
+    "en": {"h": "Stay up to date with Vitalio", "p": "Vitalio works offline (so it won't even update itself). Follow us so you don't miss new versions.",
+           "wa": "WhatsApp channel", "fb": "Facebook", "bell": "Turn on the channel bell.",
+           "qr": "Scan with your phone", "qr_alt": "QR code of the Vitalio WhatsApp channel", "new_tab": "(opens in a new tab)",
+           "footer": "Updates and community", "dl_q": "Already have Vitalio?", "dl_sub": "Stay up to date with new versions.", "wa_short": "WhatsApp", "wa_cap": "Channel for new versions", "fb_cap": "Page: tips and news"},
+}
+
+
+def qr_svg(url):
+    """Kod QR kanału jako inline SVG. Plik generuje lokalnie tools/make_qr.py (segno); build używa tylko biblioteki
+    standardowej (Netlify nie ma segno, 29.12.2026 build stagingu padał na imporcie). [url] tylko do kontroli spójności."""
+    svg = (SRC / "assets" / "img" / "qr-whatsapp.svg").read_text(encoding="utf-8")
+    return svg.replace("<svg ", '<svg class="qr" role="img" ', 1)
+
+
+def stay_block(lang):
+    """Blok „Bądź na bieżąco” w sekcji Wersje (projekt UX Kropki 28.12.2026): po najnowszym wydaniu, przed starszymi."""
+    d = STAY[lang]
+    nt = f'<span class="sr"> {e(d["new_tab"])}</span>'
+    qr = qr_svg(WA_URL).replace('role="img" ', f'role="img" aria-label="{e(d["qr_alt"])}" ', 1)
+    return (f'<div class="stay" id="{STAY_ID[lang]}"><div class="stay-main"><h3>{icon("bell", "ico stay-bell")}{e(d["h"])}</h3><p>{e(d["p"])}</p>'
+            f'<a class="btn stay-btn stay-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp">{brand("whatsapp")}<span>{e(d["wa"])}</span>{icon("external-link", "ico ext")}{nt}</a>'
+            f'<p class="meta stay-hint">{icon("bell")}{e(d["bell"])}</p>'
+            f'<a class="btn stay-btn stay-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook">{brand("facebook")}<span>{e(d["fb"])}</span>{icon("external-link", "ico ext")}{nt}</a></div>'
+            f'<figure class="stay-qr">{qr}<figcaption>{e(d["qr"])}</figcaption></figure></div>')
 GH_RELEASES = "https://github.com/dev-jq/vitalio-website/releases"  # publiczne repo strony (repo aplikacji jest prywatne)
 
 
@@ -234,7 +265,7 @@ T = {
             ("Co z importem wyników przez czat AI?", ["To opcja: aplikacja podaje gotowe polecenie, a zdjęcie wydruku wysyłasz sam do wybranego czatu AI (np. ChatGPT, Claude, Gemini). Wtedy obowiązują zasady tego serwisu, a do Vitalio wklejasz gotowy wynik.", "Przed wysłaniem zakryj albo zamaż imię i nazwisko, PESEL, adres, numer zlecenia oraz kody kreskowe i QR. Najlepiej, żeby na zdjęciu była sama tabela wyników."]),
             ("Jak przenieść dane na nowy telefon?", ["Zrób kopię zapasową (Ustawienia > Bezpieczeństwo i dane > Kopia zapasowa i import/eksport), przenieś plik na nowy telefon, zainstaluj Vitalio i wybierz „Wczytaj kopię zapasową” albo później „Przywróć z kopii”. Kopię możesz zaszyfrować hasłem."]),
             ("Co, jeśli zgubię telefon albo się zepsuje?", ["Dane są tylko w telefonie, bez chmury i konta, więc odzyskasz je wyłącznie z kopii zapasowej zapisanej poza telefonem, np. na Dysku Google.", "Dlatego warto włączyć automatyczną kopię co miesiąc (Ustawienia > Kopia zapasowa i import/eksport > Wybierz folder). Na nowym telefonie wczytasz ją przy pierwszym uruchomieniu."]),
-            ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Nowe wersje publikujemy na tej stronie, w aplikacji jest odnośnik w Ustawienia > Aplikacja Vitalio > O aplikacji. Instalujesz je na obecną wersję, bez utraty danych."]),
+            ("Czy Vitalio aktualizuje się automatycznie?", ["Nie. Vitalio działa offline i nie sprawdza aktualizacji. Nowe wersje pobierzesz z vitalio-app.com i zainstalujesz na obecną, bez utraty danych.", "Żeby wiedzieć o nowej wersji, obserwuj kanał Vitalio w WhatsAppie albo profil na Facebooku (linki w sekcji Wersje i w aplikacji: Ustawienia > O aplikacji)."]),
             ("Dlaczego przypomnienia nie przychodzą?", ["Sprawdź, czy w Vitalio są włączone powiadomienia (Ustawienia > Zdrowie > Powiadomienia) i czy telefon na nie zezwala. Od wersji 1.13.0 przypomnienia przychodzą o stałych porach: wieczorem o jutrzejszych wizytach, rano o dzisiejszych i o kończących się zapasach, a także 2 godziny przed wizytą; w nocy (od 22:00 do pory porannej) nic nie przychodzi.", "Część telefonów mocno oszczędza baterię i wstrzymuje zadania w tle. Na Xiaomi, Redmi i POCO włącz dla Vitalio Autostart, a w oszczędzaniu baterii wybierz „Bez ograniczeń” (Ustawienia telefonu > Aplikacje > Vitalio). Na innych telefonach wyłącz dla Vitalio optymalizację baterii. Od wersji 1.13.1 Vitalio na takich telefonach sam to podpowiada i ma przycisk do ustawień aplikacji."]),
             ("Czy jest wersja na iPhone'a?", ["Na razie nie. Obecnie Vitalio działa tylko na Androidzie 8.0 lub nowszym.", "Jeśli czekasz na wersję na iPhone'a, napisz na kontakt@vitalio-app.com. Każdy taki głos pomaga zdecydować, czy ją zrobić."]),
             ("Czy mogę dodać wyniki innej osoby, np. dziecka?", ["Jeszcze nie. Profile rodzinne, w tym profil dziecka, są w planach.", "Śledź aktualizacje na tej stronie albo na profilu Vitalio na Facebooku: facebook.com/myVitalioApp."]),
@@ -395,7 +426,7 @@ T = {
             ("What about importing results via an AI chat?", ["It's optional: the app gives you a ready prompt and you send the photo of your printout to an AI chat of your choice (e.g. ChatGPT, Claude, Gemini). That service's terms apply, and you paste the finished result into Vitalio.", "Before sending, cover or blur your name, ID number, address, order number and any barcodes or QR codes. Ideally the photo shows only the results table."]),
             ("How do I move my data to a new phone?", ["Make a backup (Settings > Security and data > Backup and import/export), copy the file to the new phone, install Vitalio and choose “Load backup” (Wczytaj kopię zapasową), or later “Restore from backup” (Przywróć z kopii). You can encrypt the backup with a password."]),
             ("What if I lose my phone or it breaks?", ["Your data lives only on the phone, with no cloud or account, so you can only recover it from a backup saved off the phone, e.g. on Google Drive.", "That is why it is worth turning on the monthly automatic backup (Settings > Backup and import/export > Choose folder). On a new phone you load it on first launch."]),
-            ("Does Vitalio update automatically?", ["No. New versions are published on this page and the app links to it in Settings > Vitalio app > About. Install them over the current version without losing data."]),
+            ("Does Vitalio update automatically?", ["No. Vitalio works offline and does not check for updates. Download new releases from vitalio-app.com and install them over the current version without losing data.", "To hear about new versions, follow the Vitalio WhatsApp channel or Facebook page (links in the Versions section and in the app: Settings > About)."]),
             ("Why don't reminders arrive?", ["Check that notifications are on in Vitalio (Settings > Health > Notifications) and that your phone allows them. Since version 1.13.0 reminders arrive at fixed times: in the evening for tomorrow's visits, in the morning for today's and for running-out stock, plus 2 hours before a visit; nothing arrives at night (from 22:00 until the morning time).", "Some phones save battery aggressively and pause background tasks. On Xiaomi, Redmi and POCO turn on Autostart for Vitalio and set battery saver to “No restrictions” (phone Settings > Apps > Vitalio). On other phones turn off battery optimisation for Vitalio. Since version 1.13.1 Vitalio shows this tip on such phones, with a button to the app settings."]),
             ("Is there an iPhone version?", ["Not yet. Currently Vitalio runs only on Android 8.0 or newer.", "If you are waiting for an iPhone version, write to kontakt@vitalio-app.com. Every message helps decide whether to build it."]),
             ("Can I add results for another person, e.g. my child?", ["Not yet. Family profiles, including a child profile, are planned.", "Follow updates on this website or on the Vitalio Facebook page: facebook.com/myVitalioApp."]),
@@ -476,10 +507,12 @@ def umami_tag() -> str:
     return f'<script defer src="{UMAMI_SRC}" data-website-id="{UMAMI_ID}" data-domains="{UMAMI_DOMAIN}"></script>'
 
 
-def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False):
+def head(lang, title, desc, path, alternate_pl, alternate_en, extra="", robots="index,follow,max-image-preview:large", preload_lcp=False, og=None):
     """<head>: CSS i inicjalizacja motywu inline (bez zasobów blokujących), kanoniczny adres, hreflang, Open Graph, Twitter."""
     og_img = f"{SITE}/assets/img/{'og.png' if lang == 'pl' else 'og-en.png'}?v=3"  # v=3 (20.12.2026, zrzut 1.13.2); v=2 (19.12.2026): nowy zrzut, komunikatory odświeżą podgląd
     og_alt = "Vitalio: Twoje zdrowie. Twoje dane." if lang == "pl" else "Vitalio: Your health. Your data."
+    if og:  # własny obraz podglądu podstrony, np. samouczka: (plik w assets/img, opis)
+        og_img, og_alt = f"{SITE}/assets/img/{og[0]}", og[1]
     lcp = ('<link rel="preload" as="image" href="/assets/img/shots/przeglad-360.webp" '
            'imagesrcset="/assets/img/shots/przeglad-240.webp 240w, /assets/img/shots/przeglad-360.webp 360w, /assets/img/shots/przeglad.webp 540w" imagesizes="(max-width: 900px) 168px, 230px" fetchpriority="high">') if preload_lcp else ""
     return f"""<!DOCTYPE html>
@@ -542,6 +575,10 @@ def header(lang, here):
         sub = TUTORIAL[lang]["nav"]
         links = "".join(f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == TUTORIAL[lang]["path"] else ""}>{e(l)}</a>' for h, l in sub)
     other = t["other"] if here == "home" else ({"pl": "/en/start/", "en": "/start/"}[lang] if here == "start" else ("/prywatnosc/" if lang == "en" else "/en/privacy/"))
+    # Desktop, strona główna: przycisk pobierania w przyklejonym pasku, widoczny po przewinięciu banera i ukryty w sekcji
+    # Pobierz (Janek 31.12.2026; pokazuje go app.js). Pobiera od razu, z tym samym oknem pomocy instalacji.
+    hdr_direct = (f'<a class="hdr-get" href="{dl_url(LATEST)}" data-umami-event="pobierz-apk" data-umami-event-miejsce="pasek" tabindex="-1" aria-hidden="true" aria-label="{e(t["fab"])}">'
+                  f'{icon("download")}{e(t["fab"])}</a>') if here == "home" else ""
     cur_pl = ' aria-current="true"' if lang == "pl" else ""
     cur_en = ' aria-current="true"' if lang == "en" else ""
     return f"""<a class="skip" href="#main">{e(t['skip'])}</a>
@@ -552,17 +589,30 @@ def header(lang, here):
 <a class="lang" href="{other}" hreflang="{'en' if lang == 'pl' else 'pl'}" title="{e(t['lang_label'])}"><span{cur_pl}>PL</span> / <span{cur_en}>EN</span><span class="sr">: {e(t['lang_label'])}</span></a>
 <button class="icon-btn" id="theme-btn" type="button" aria-label="{e(t['theme'])}" aria-pressed="false"><span class="t-moon">{icon('moon')}</span><span class="t-sun" hidden>{icon('sun')}</span></button>
 <a class="hdr-dl" href="{p}/#{IDS[lang]['download']}" data-umami-event="naglowek-pobierz">{icon('download')}{e(t['fab'])}</a>
-</div></div></header>"""
+{hdr_direct}</div></div></header>"""
+
+
+# Podtytuł w stopce wg języka (marka: PL „Twoje osobiste centrum zdrowia”, EN „Personal Health Manager”) i e-mail kontaktowy
+# widoczny bez szukania w polityce (Janek 30.12.2026).
+FOOT = {
+    "pl": {"sub": "Twoje osobiste centrum zdrowia", "contact": "Kontakt:", "nav": "Stopka"},
+    "en": {"sub": "Personal Health Manager", "contact": "Contact:", "nav": "Footer"},
+}
+
+
+# Etykieta w przycisku pobierania w banerze, zielona jak sukces (Janek 30.12.2026).
+FREE = {"pl": "Za darmo", "en": "Free"}
 
 
 def footer(lang):
     t = T[lang]
-    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{FB_URL}" rel="me noopener" target="_blank" data-umami-event="facebook">Facebook</a>'
+    links = "".join(f'<a href="{h}">{e(l)}</a>' for h, l in t["f_links"]) + f'<a href="{t["prefix"]}/#{STAY_ID[lang]}" data-umami-event="stopka-kanaly">{e(STAY[lang]["footer"])}</a>'
     return f"""<footer><div class="wrap">
 <img class="fl" src="/assets/img/logo-dark-112.webp" alt="" width="56" height="56" loading="lazy">
 <p class="name">Vitalio</p><p class="slogan">{e(t['f_slogan'])}</p>
-<p>© {dt.date.today().year} Vitalio · Personal Health Manager</p>
-<nav aria-label="Stopka">{links}</nav>
+<p>© {dt.date.today().year} Vitalio · {e(FOOT[lang]["sub"])}</p>
+<p class="f-contact">{e(FOOT[lang]["contact"])} <a href="mailto:{CONTACT}" data-umami-event="stopka-email">{CONTACT}</a></p>
+<nav aria-label="{e(FOOT[lang]["nav"])}">{links}</nav>
 <small>{e(t['f_disc'])}</small>
 </div></footer>
 <script src="/assets/app.js?v={STAMP}" defer></script>
@@ -662,8 +712,11 @@ def review_cards(lang):
     return f'<ul class="reviews">{"".join(cards)}</ul>{note}'
 
 
-def history_list(hist, t, show=5):
-    """5 najnowszych wersji widocznych, starsze pod rozwijanym przyciskiem (bez JS i bez przewijanej ramki)."""
+def history_list(hist, t, show=5, after_first=""):
+    """5 najnowszych wersji widocznych, starsze pod rozwijanym przyciskiem (bez JS i bez przewijanej ramki).
+    [after_first]: blok wstawiany po najnowszym wydaniu (kanały aktualizacji)."""
+    hist = hist[:1] + ([after_first] if after_first else []) + hist[1:]
+    show += 1 if after_first else 0
     if len(hist) <= show:
         return "".join(hist)
     rest = hist[show:]
@@ -704,6 +757,46 @@ def thank_you(lang):
     return "\n".join([head(lang, t["ty_title"], t["desc"], path, "/dziekujemy/", "/en/thank-you/", robots="noindex"), "<body>", "<!--SPRITE-->", header(lang, "doc"),
                       f'<main id="main" class="doc"><h1>{e(t["ty_h"])}</h1><p>{e(t["ty_p"])}</p>'
                       f'<p><a class="btn btn-primary" href="{t["prefix"]}/">{e(t["ty_back"])}</a></p></main>', footer(lang)])
+
+
+# Zapowiedź „Profil rodzinny” (Janek 30.12.2026): przycisk „Chcę profil rodzinny” w aplikacji 1.14.0 otwiera tę stronę
+# z utm_medium=profil-rodzinny; Umami liczy wejścia, czyli zainteresowanie funkcją. Bez indeksowania (to tylko zapowiedź).
+FAMILY = {
+    "pl": {"path": "/profil-rodzinny/", "title": "Profil rodzinny w planach: Vitalio", "h": "Profil rodzinny: dziękujemy, że dajesz znać!",
+           "p": "Każde wejście na tę stronę z aplikacji liczymy anonimowo, bez danych o Tobie. Im więcej osób czeka, tym wyżej profil rodzinny w naszych planach.",
+           "plan_h": "Co planujemy",
+           "plan": ["Dodatkowe profile w jednej aplikacji, np. dla dziecka, partnera albo rodzica.",
+                    "Każdy profil z własnymi wynikami, terminami, lekami i kartą ratunkową.",
+                    "Tak jak dziś: wszystko offline na Twoim telefonie, bez konta i bez chmury."],
+           "when": "Nie podajemy jeszcze terminu. Gdy funkcja będzie gotowa, napiszemy o tym na kanałach.", "back": "Strona główna Vitalio"},
+    "en": {"path": "/en/family-profile/", "title": "Family profile planned: Vitalio", "h": "Family profile: thanks for letting us know!",
+           "p": "We count visits to this page from the app anonymously, with no data about you. The more people wait, the higher the family profile goes in our plans.",
+           "plan_h": "What we plan",
+           "plan": ["Extra profiles in one app, e.g. for a child, partner or parent.",
+                    "Each profile with its own results, appointments, medicines and emergency card.",
+                    "Just like today: everything offline on your phone, no account and no cloud."],
+           "when": "No date yet. When it is ready, we will post about it on our channels.", "back": "Vitalio home page"},
+}
+
+
+def family(lang):
+    f = FAMILY[lang]
+    t = T[lang]
+    plan = "".join(f"<li>{e(x)}</li>" for x in f["plan"])
+    return "\n".join([head(lang, f["title"], t["desc"], f["path"], FAMILY["pl"]["path"], FAMILY["en"]["path"], robots="noindex"), "<body>", "<!--SPRITE-->", header(lang, "doc"),
+                      f'<main id="main" class="doc"><h1>{e(f["h"])}</h1><p>{e(f["p"])}</p><h2>{e(f["plan_h"])}</h2><ul>{plan}</ul><p>{e(f["when"])}</p>'
+                      f'{stay_block(lang)}<p><a class="btn btn-ghost" href="{t["prefix"]}/">{e(f["back"])}</a></p></main>', footer(lang)])
+
+
+def coffee_redirect():
+    """/kawa/: „Postaw kawę” z aplikacji (1.14.0, Janek 31.12.2026). Umami liczy wejście (UTM: miejsce i wersja),
+    app.js przekierowuje na buycoffee.to najpóźniej po ok. 1 s (także przy zablokowanym Umami). Bez indeksowania."""
+    t = T["pl"]
+    return "\n".join([head("pl", "Postaw kawę: Vitalio", t["desc"], "/kawa/", "/kawa/", "/kawa/", robots="noindex"), "<body>", "<!--SPRITE-->",
+                      f'<main id="main" class="doc kawa" data-redirect="{SUPPORT_URL}"><h1>Dziękujemy, że chcesz wesprzeć Vitalio!</h1>'
+                      f'<p>Przechodzimy do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie.</p>'
+                      f'<p><a class="btn btn-primary" href="{SUPPORT_URL}" rel="noopener">Przejdź do buycoffee.to</a></p></main>',
+                      '<script src="/assets/app.js?v=' + STAMP + '" defer></script></body></html>'])
 
 
 def made_block(lang):
@@ -806,10 +899,10 @@ def home(lang):
 <div class="hero-intro"><span class="pill">{e(t['pill'])}</span>
 <h1>{e(t['h1a'])}<em>{e(t['h1b'])}</em></h1>
 <p class="lead">{e(t['lead'])}</p></div>
-<div class="hero-act"><ul class="perks">{perks}</ul><div class="cta-row"><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}</a>
-<a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a></div>{env_notes(t)}
+<div class="hero-act"><div class="hero-pin"><ul class="perks">{perks}</ul><a class="btn btn-primary" data-umami-event="pobierz-apk" data-umami-event-miejsce="hero" href="{dl_url(L)}">{icon('download')}{e(t['cta'].format(v=v))}<span class="free">{e(FREE[lang])}</span></a></div>
+<div class="hero-rest"><a class="btn btn-ghost" href="#{ids['gallery']}">{e(t['why'])}{icon('chevron-down')}</a>{env_notes(t)}
 <p class="meta">{e(t['cta_meta'].format(a=L['minAndroid'], s=mb(L['size'], lang)))}</p>
-<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div>
+<p class="meta meta-src">{brand('github')}<span>{e(t['cta_src'])}</span> <a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="hero">{e(t['how_install'])}</a></p></div></div>
 </div>
 <div class="phones">
 <div class="phone side left">{shot_img('wyniki', shots['wyniki'], '(max-width: 420px) 118px, (max-width: 900px) 140px, 200px', 'low')}</div>
@@ -872,6 +965,7 @@ def home(lang):
 <a class="btn btn-primary btn-block" data-umami-event="pobierz-apk" data-umami-event-miejsce="sekcja-pobierz" href="{dl_url(L)}">{icon('download')}{e(t['dl_apk'])}</a>{env_notes(t)}
 <details class="acc mt"><summary><strong>{e(t['whats_new'])}</strong>{icon('chevron-down', 'ico chev')}</summary>{notes_html(L, lang)}{facts_html(L, lang)}</details>
 <div class="links-row"><a href="#{ids['install']}" data-umami-event="jak-zainstalowac" data-umami-event-miejsce="sekcja-pobierz">{icon('info')}{e(t['install_link'])}</a><a href="#{ids['verify']}">{icon('shield-check')}{e(t['verify_link'])}</a><a href="#{ids['versions']}">{icon('book-open')}{e(t['history'])}</a></div>
+<div class="stay-dl"><p class="stay-dl-q">{e(STAY[lang]["dl_q"])}</p><p class="stay-dl-sub">{e(STAY[lang]["dl_sub"])}</p><div class="stay-dl-btns"><a class="stay-chip stay-chip-wa" href="{WA_URL}" target="_blank" rel="noopener" data-umami-event="kanal" data-umami-event-kanal="whatsapp" data-umami-event-miejsce="sekcja-pobierz">{brand("whatsapp")}<span class="stay-chip-t"><b>{e(STAY[lang]["wa_short"])}</b><small>{e(STAY[lang]["wa_cap"])}</small></span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a><a class="stay-chip stay-chip-fb" href="{FB_URL}" target="_blank" rel="me noopener" data-umami-event="kanal" data-umami-event-kanal="facebook" data-umami-event-miejsce="sekcja-pobierz">{brand("facebook")}<span class="stay-chip-t"><b>{e(STAY[lang]["fb"])}</b><small>{e(STAY[lang]["fb_cap"])}</small></span><span class="sr"> {e(STAY[lang]["new_tab"])}</span></a></div></div>
 </article>
 </div></section>""")
 
@@ -910,14 +1004,14 @@ def home(lang):
 </div></section>""")
     out.append(f"""<section class="alt" id="{ids['versions']}" aria-labelledby="vh-h"><div class="wrap">
 <p class="eyebrow">{e(t['vh_eyebrow'])}</p><h2 id="vh-h">{e(t['history'])}</h2><p class="sub">{e(t['vh_sub'])}</p>
-<div class="history">{history_list(hist, t)}<p class="meta">{e(t['older_note'])}</p></div>
+<div class="history">{history_list(hist, t, after_first=stay_block(lang))}<p class="meta">{e(t['older_note'])}</p></div>
 <p class="cta-end"><a class="btn btn-primary" href="#{ids['download']}">{icon('download')}{e(t['try'])}</a></p>
 </div></section>""")
     out.append(f"""<section id="{ids['about']}" aria-labelledby="a-h"><div class="wrap">
 <p class="eyebrow">{e(t['a_eyebrow'])}</p><h2 id="a-h">{e(t['a_h'])}</h2>{''.join(f'<p class="sub tight">{e(p)}</p>' for p in t['about'][:-1])}
 {made_block(lang)}
 <div class="support" id="{'wesprzyj' if lang == 'pl' else 'support'}"><span class="ibox">{icon('heart')}</span><div><h3>{e(t['sup_h'])} <span class="opt">({e(t['sup_opt'])})</span></h3><p>{e(t['sup_t'])}</p></div>
-<a class="btn btn-ghost" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a>
+<a class="btn btn-ghost" data-umami-event="wesprzyj" href="{SUPPORT_URL}" rel="noopener" target="_blank">{e(t['sup_btn'])}{icon('external-link')}</a>
 <p class="pay" role="img" aria-label="{e(t['pay_l'])}"><span class="blik">BLIK</span><span class="sep">·</span>{brand('visa')}{brand('mastercard')}<span class="sep">·</span>{brand('googlepay')}{brand('applepay')}<span class="sep">·</span><span>{e(t['pay_tr'])}</span></p></div>
 </div></section>""")
     out.append("</main>")
@@ -942,13 +1036,14 @@ PRIVACY = {
             "Usunięcie aplikacji usuwa jej dane z telefonu. Kopie zapisane poza aplikacją zostają tam, gdzie je zapisałeś.",
         ]),
         ("Ta strona", [
-            ("Strona nie używa ciasteczek ani narzędzi śledzących. Liczymy tylko anonimowe statystyki odwiedzin w Umami (Umami Software, Inc.): odsłony, źródło wejścia, kraj, rodzaj urządzenia i przeglądarki oraz kliknięcia „Pobierz”. Umami nie zapisuje adresu IP ani niczego, co pozwala Cię rozpoznać, i nie śledzi Cię na innych stronach. To jedyny zewnętrzny skrypt na stronie." if UMAMI_ID else
+            ("Strona nie używa ciasteczek ani narzędzi śledzących. Liczymy tylko anonimowe statystyki odwiedzin w Umami (Umami Software, Inc.): odsłony, źródło wejścia, kraj, rodzaj urządzenia i przeglądarki oraz kliknięcia „Pobierz”. Umami nie zapisuje adresu IP ani niczego, co pozwala Cię rozpoznać, i nie śledzi Cię na innych stronach. Na stronie głównej liczymy też zbiorczo, do których sekcji ludzie przewijają, żeby wiedzieć, co skrócić lub poprawić. Linki z aplikacji mają stały dopisek z miejscem w aplikacji i numerem jej wersji (np. 1.14.0), żeby było widać, ile wejść przyszło z aplikacji i z których wersji; nie ma w nim nic o Tobie ani o Twoim zdrowiu. To jedyny zewnętrzny skrypt na stronie." if UMAMI_ID else
              "Strona nie używa ciasteczek, analityki ani narzędzi śledzących i nie ładuje zasobów z innych serwisów."),
             "Wybór motywu jasnego lub ciemnego jest zapamiętywany tylko w Twojej przeglądarce (localStorage) i nigdzie nie jest wysyłany.",
             "Formularz opinii: wysyłasz ocenę, treść i opcjonalny podpis. Dane przechowuje Netlify (obsługa formularzy) i służą wyłącznie do publikacji opinii, jeśli wyrazisz na to zgodę. Opinię możesz poprosić o usunięcie w dowolnym momencie.",
             "Stronę hostuje Netlify, Inc. Jak każdy serwer, zapisuje on techniczne dzienniki połączeń (m.in. adres IP, czas, pobrany plik) w celu działania i ochrony usługi. Nie mamy do nich dostępu w celach marketingowych i nie łączymy ich z innymi danymi.",
             "Pliki APK pobierasz z wydań GitHub (GitHub, Inc.) publicznego repozytorium tej strony, oficjalnego miejsca plików aplikacji. GitHub, podobnie jak każdy serwer, widzi adres IP pobierającego i zlicza pobrania każdego pliku. Widzimy tylko łączną liczbę pobrań, bez informacji, kto pobrał.",
-            "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych.",
+            "Przycisk „Postaw kawę” prowadzi do serwisu buycoffee.to. Wpłata jest dobrowolna i odbywa się na tamtej stronie, na jej zasadach; ta strona nie przekazuje tam żadnych danych. W aplikacji ten przycisk przechodzi przez krótką stronę vitalio-app.com/kawa/, która liczy wejście w statystykach (miejsce w aplikacji i numer wersji) i od razu przekierowuje na buycoffee.to.",
+            "Linki do kanału Vitalio w WhatsAppie i profilu na Facebooku (na stronie i w aplikacji) otwierają te serwisy. Obserwowanie odbywa się tam, na zasadach WhatsAppa i Facebooka; strona i aplikacja niczego im nie przekazują i nie sprawdzają, czy obserwujesz. Kod QR kanału jest generowany przy budowie strony, bez zewnętrznych usług.",
         ]),
         ("Podstawy i Twoje prawa", [
             "Dane z aplikacji przechowujesz i przetwarzasz wyłącznie Ty, na swoim telefonie; wydawca nie ma do nich dostępu.",
@@ -971,13 +1066,14 @@ PRIVACY = {
             "Uninstalling the app removes its data from the phone. Backups saved outside the app stay where you saved them.",
         ]),
         ("This website", [
-            ("This website uses no cookies or tracking tools. We only count anonymous visit statistics with Umami (Umami Software, Inc.): page views, referrer, country, device and browser type, and “Download” clicks. Umami stores no IP address or anything that could identify you and does not follow you across other sites. It is the only third-party script on the site." if UMAMI_ID else
+            ("This website uses no cookies or tracking tools. We only count anonymous visit statistics with Umami (Umami Software, Inc.): page views, referrer, country, device and browser type, and “Download” clicks. Umami stores no IP address or anything that could identify you and does not follow you across other sites. On the home page we also count, in aggregate, which sections people scroll to, so we know what to shorten or improve. Links from the app carry a fixed tag with the place in the app and its version number (e.g. 1.14.0), so we can see how many visits come from the app and from which versions; it contains nothing about you or your health. It is the only third-party script on the site." if UMAMI_ID else
              "This website uses no cookies, analytics or tracking tools and loads no resources from other services."),
             "Your light or dark theme choice is remembered only in your browser (localStorage) and is never sent anywhere.",
             "Review form: you send a rating, text and an optional signature. The data is stored by Netlify (form handling) and is used only to publish the review if you consent. You can ask for your review to be removed at any time.",
             "The site is hosted by Netlify, Inc. Like any server, it keeps technical connection logs (e.g. IP address, time, downloaded file) to operate and protect the service. We don't use them for marketing or combine them with other data.",
             "APK files are downloaded from GitHub releases (GitHub, Inc.) of this site's public repository, the official location of the app files. Like any server, GitHub sees the downloader's IP address and counts downloads of each file. We only see the total number of downloads, not who downloaded.",
-            "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it.",
+            "The “Buy a coffee” button leads to buycoffee.to. Support is voluntary and happens on that site under its terms; this site does not pass any data to it. In the app, this button goes through a short page, vitalio-app.com/kawa/, which counts the visit in our statistics (place in the app and version number) and immediately redirects to buycoffee.to.",
+            "Links to the Vitalio WhatsApp channel and Facebook page (on the site and in the app) open those services. Following happens there, under WhatsApp and Facebook terms; the site and app pass nothing to them and do not check whether you follow. The channel QR code is generated when the site is built, with no external service.",
         ]),
         ("Legal basis and your rights", [
             "App data is stored and processed only by you, on your phone; the publisher has no access to it.",
@@ -1065,14 +1161,15 @@ def tutorial(lang):
             {"@type": "ListItem", "position": 2, "name": d["crumb"], "item": f"{SITE}{path}"}]}]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     crumbs = "Ścieżka" if lang == "pl" else "Breadcrumb"
-    return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra), "<body>", "<!--SPRITE-->", header(lang, "start"),
+    return "\n".join([head(lang, d["title"], d["desc"], path, "/start/", "/en/start/", extra,
+             og=("og-start.png?v=1" if lang == "pl" else "og-start-en.png?v=1", "Vitalio: poznaj aplikację krok po kroku. Samouczek." if lang == "pl" else "Vitalio: get to know the app step by step. Tutorial.")), "<body>", "<!--SPRITE-->", header(lang, "start"),
         f'<main id="main" class="doc tutorial"><nav class="crumbs" aria-label="{crumbs}"><a href="{t["prefix"]}/">Vitalio</a> / <span aria-current="page">{e(d["crumb"])}</span></nav>'
         f'<h1>{e(d["h1"])}</h1><p class="tut-lead">{e(d["lead"])}</p>{search}{toc}{"".join(body)}'
         f'<div class="tut-cta"><p class="tut-cta-q">{e(d["dl_q"])}</p><a class="btn btn-primary" href="{t["prefix"]}/#{IDS[lang]["download"]}" data-umami-event="samouczek-pobierz">{icon("download")}{e(d["dl"])}</a></div>'
         f'<p><a href="{t["prefix"]}/">{e(d["back"])}</a></p></main>', footer(lang)])
 
 
-PRIVACY_DATE = "2026-12-27"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
+PRIVACY_DATE = "2026-12-31"  # dane wydawcy, podstawy prawne i prawa (analiza prawna 19.12.2026)
 # Wersja pliku app.js w adresie = skrót jego treści: plik ma nagłówek „immutable”, więc data w adresie powodowała,
 # że telefon po kilku wdrożeniach jednego dnia trzymał starą wersję skryptu (zgłoszenie 12.12.2026).
 STAMP = LATEST["version"] + "-" + __import__("hashlib").sha256((SRC / "app.js").read_bytes()).hexdigest()[:10]
@@ -1102,7 +1199,9 @@ def main():
     # zawsze zbudowały podgląd z og:image (Janek 15.12.2026). W statystykach (Umami) polecenia to wejścia na ścieżkę /polec.
     # Stary adres Netlify → własna domena (27.12.2026; Netlify nie przekierowuje sam, a „Zmiana adresu” w Search Console wymaga 301).
     # Podgląd staging--vitalio-android.netlify.app to inny host, więc działa dalej.
-    (DIST / "_redirects").write_text("https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat 301!\n"
+    # utm_source=stary-adres (Janek 29.12.2026): w Umami widać wejścia ze starego adresu, czyli głównie z aplikacji do 1.13.2
+    # (mają go wbudowanego i nie dopisują UTM) oraz ze starych linków; strony mają canonical, więc dla Google adres zostaje czysty.
+    (DIST / "_redirects").write_text("https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat?utm_source=stary-adres 301!\n"
                                      "/polec /index.html 200\n/polec/ /index.html 200\n"
         + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
@@ -1111,6 +1210,9 @@ def main():
     pages["en/start/index.html"] = tutorial("en")
     pages["dziekujemy/index.html"] = thank_you("pl")
     pages["en/thank-you/index.html"] = thank_you("en")
+    pages["profil-rodzinny/index.html"] = family("pl")
+    pages["kawa/index.html"] = coffee_redirect()
+    pages["en/family-profile/index.html"] = family("en")
     pages["404.html"] = "\n".join([head("pl", "Nie znaleziono: Vitalio", T["pl"]["desc"], "/", "/", "/en/", robots="noindex"), "<body>", "<!--SPRITE-->", header("pl", "doc"),
                     '<main id="main" class="doc"><h1>Nie ma takiej strony</h1><p>Strona mogła zostać przeniesiona. '
                     '<a href="/">Wróć na stronę główną</a> albo <a href="/#pobierz">pobierz najnowszą wersję</a>.</p>'
@@ -1131,7 +1233,7 @@ def main():
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#B12E48", "background_color": "#F5F6FA", "display": "browser"}, ensure_ascii=False), encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /dziekujemy/\nDisallow: /en/thank-you/\nDisallow: /profil-rodzinny/\nDisallow: /kawa/\nDisallow: /en/family-profile/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     lastmod = {"/": LATEST["date"], "/en/": LATEST["date"], "/prywatnosc/": PRIVACY_DATE, "/en/privacy/": PRIVACY_DATE,
                "/start/": TUTORIAL_DATE, "/en/start/": TUTORIAL_DATE}
     items = []

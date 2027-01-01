@@ -163,3 +163,30 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - [ ] ZROBIONE na staging 27.12.2026 (profil FB: facebook.com/myVitalioApp, stopka i sameAs). FAQ: „Czy mogę dodać wyniki innej osoby, np. dziecka?” Odpowiedź: jeszcze nie, profile rodzinne są w planach; śledź aktualizacje na stronie lub na profilu Vitalio na Facebooku. Potrzebny adres profilu FB (strona nie ma go jeszcze nigdzie); przy okazji dodać go do stopki i do sameAs w danych strukturalnych. PL i EN.
 - [ ] Samouczek: po CI (po 01.01.2027) dodać zrzuty do poradników bez obrazka (znaczniki: 50_wykres_znaczniki, opisowe: 51_badanie_opisowe; instalacja: zrzuty ekranów z telefonu Janka).
 - [ ] Samouczek: zrzuty z CI po 01.01.2027 także dla nowych poradników bez obrazka (przygotowanie do wizyty, raport pomiarów, poprawianie wyników, import i błędy, kopie automatyczne, przywracanie); sprawdzić, czy zrzut „blokada” pokazuje ekran blokady aplikacji.
+- [ ] Obraz podglądu samouczka (og-start.png, og-start-en.png) jest na staging; publikacja razem z paczką 1.14.0 (decyzja Janka 28.12.2026). Skrypt: tools/og/make_og_start.py (zrzuty z Playwright, fonty Inter z woff2 przez fontTools).
+- [ ] ZROBIONE na staging 28.12.2026 (projekt UX Kropki), publikacja z 1.14.0. Kanały aktualizacji na stronie: blok „Bądź na bieżąco” w sekcji Wersje (przyciski Kanał WhatsApp i Facebook; kod QR kanału WhatsApp tylko na komputerze, generowany z linku jako SVG), stopka, odpowiedź FAQ o aktualizacjach. Kanał: https://whatsapp.com/channel/0029Vb9Q6juCXC3BGKDKEu0m. Publikacja z 1.14.0.
+- [ ] ZROBIONE na staging 28.12.2026 (zgoda Janka), publikacja z 1.14.0. W sekcji Pobierz krótka linia „Masz już Vitalio? Bądź na bieżąco: Kanał WhatsApp · Facebook” (link do bloku kanałów). Użytkownicy 1.13.2 trafiają na stronę z przypomnienia o aktualizacji (co 90 dni) i z Ustawień; blok w Wersjach jest dla nich za nisko.
+
+- [x] 29.12.2026: kotwica wpisu wersji (#v1-14-0) rozwija `<details>` (link z paska „Zaktualizowano” w aplikacji 1.14.0). Publikacja razem z 1.14.0.
+- [x] 29.12.2026: polityka prywatności: linki z aplikacji mają numer wersji (utm_campaign), publikacja z 1.14.0.
+- [x] 29.12.2026: przekierowanie ze starego adresu dopisuje utm_source=stary-adres (aplikacje do 1.13.2 i stare linki). Po publikacji sprawdzić: curl -sI https://vitalio-android.netlify.app/ pokazuje Location z ?utm_source=stary-adres. Publikacja z 1.14.0.
+
+## Codzienny licznik pobrań APK (Janek 29.12.2026; ZROBIONE: workflow download-stats na main, wyniki na gałęzi `stats`, stats/README.md)
+- Workflow `schedule` (raz dziennie, np. 06:17 UTC) w tym publicznym repo: minuty Actions za darmo, nie dotyka limitu repo aplikacji.
+- Odczyt `download_count` wszystkich wydań przez API GitHub, dopisanie wiersza do `stats/downloads.csv` (data, wersja, liczba) i commit z `[skip ci]` na gałąź `stats` (nie na `main`/`staging`, żeby nie zużywać wdrożeń Netlify).
+- Podsumowanie (dziennie i suma) czytelne dla Janka; ewentualnie prosty wykres później.
+- Uwaga: liczba pobrań liczy też pobrania z sieci i powtórne, to orientacyjny trend, nie liczba użytkowników.
+- [x] 30.12.2026: stopka: podtytuł wg języka (PL „Twoje osobiste centrum zdrowia”), e-mail kontaktowy kontakt@vitalio-app.com widoczny w stopce (zdarzenie stopka-email). Publikacja z 1.14.0.
+- [x] 30.12.2026: telefon: zalety i „Pobierz” w banerze przyklejone do dołu ekranu po otwarciu (position: sticky), po przewinięciu wracają na swoje miejsce; desktop bez zmian. Publikacja z 1.14.0.
+- [x] 30.12.2026: etykieta „Za darmo” / „Free” (zielona, styl sukcesu) w przycisku pobierania w banerze; na telefonie na krawędzi przycisku. Publikacja z 1.14.0.
+- [x] 30.12.2026: strona zapowiedzi /profil-rodzinny/ i /en/family-profile/ (noindex, blok kanałów); otwiera ją „Chcę profil rodzinny” w aplikacji 1.14.0. W Umami: wejścia z utm_medium=profil-rodzinny = liczba chętnych. Publikacja z 1.14.0 (musi być na produkcji razem z aplikacją).
+- [x] 30.12.2026: zdarzenie Umami `wesprzyj` na przycisku „Postaw kawę” (cel w Umami do ustawienia przez Janka). Publikacja z 1.14.0.
+
+## Po publikacji 1.14.0: przypomnieć Jankowi o celach Umami (prośba Janka 30.12.2026)
+- Ma już: Pobranie APK (`pobierz-apk`), Pobierz z nagłówka (`naglowek-pobierz`), Przeczytał pomoc instalacji (`instalacja-rozumiem`).
+- Dodać: Doczytał do końca (`koniec-strony`); raport sekcji: zdarzenie `przewiniecie`, właściwość `sekcja`; Kanały (`kanal`), Postaw kawę na stronie (`wesprzyj`) i w aplikacji (`kawa`, miejsce w szczegółach; też UTM utm_medium=kawa), Profil rodzinny (obejrzana strona `/profil-rodzinny/`), Zainteresowanie iPhone (`iphone-zainteresowanie`, gdy pojawi się na liście), lejek instalacji: `pobierz-apk` → `instalacja-okno` → `instalacja-rozumiem` (plus osobno `instalacja-wiecej`, `instalacja-zamknij`).
+- Stan 30.12 (7 dni): 127 odwiedzających, pobierz-apk 16 (13%), nagłówek 11 (9%), rozumiem 2 (2%); GitHub ok. 49 pobrań w tym czasie, czyli Umami widzi ok. 1/3 (blokery, przeglądarka Facebooka).
+- [x] 31.12.2026: strona /kawa/ (noindex) dla „Postaw kawę” z aplikacji 1.14.0: Umami liczy (UTM + zdarzenie `kawa`), przekierowanie na buycoffee.to; polityka prywatności PL/EN. Publikacja z 1.14.0 (konieczna razem z aplikacją).
+- [x] 31.12.2026: pomiar przewijania strony głównej (`przewiniecie` + `sekcja`, `koniec-strony`), polityka PL/EN. Ostatni dodany pomiar (decyzja Janka); po wydaniu 2–3 tygodnie zbieramy dane, potem wnioski dla strony.
+- [x] 31.12.2026: desktop: „Pobierz” w przyklejonym pasku po przewinięciu banera, ukryty w sekcji Pobierz (zdarzenie pobierz-apk, miejsce=pasek). Publikacja z 1.14.0.
+- [x] 31.12.2026: przeglądarki z navigator.webdriver (roboty) wyłączone z Umami (umami.disabled w theme-init). Publikacja z 1.14.0.
