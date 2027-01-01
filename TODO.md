@@ -193,3 +193,6 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 
 ## Kolejka: krótkie linki z oznaczeniem źródła (pomysł 01.01.2027, do najbliższej publikacji strony)
 - `vitalio-app.com/wa` i `/fb` w `_redirects` (302) na `/?utm_source=whatsapp&utm_medium=kanal` i `/?utm_source=facebook&utm_medium=post`: czytelny adres w postach, a Umami zna źródło. Janek: WhatsApp na razie z pełnym linkiem UTM, Facebook z czystym.
+
+## Kolejka: informacja o języku aplikacji na stronie EN (Claude 01.01.2027, do najbliższej publikacji)
+- Dziś „The interface is currently in Polish.” jest tylko w jednej odpowiedzi. Dodać krótką notkę przy przycisku pobierania na /en/ (np. „App interface in Polish. English version planned.”), żeby osoba z zagranicy nie była zaskoczona po instalacji.
