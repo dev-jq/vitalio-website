@@ -207,3 +207,6 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 
 ## Przypomnienie: token Cloudflare `vitalio-pages` wygasa 02.01.2028
 - Przed tą datą nowy token (Cloudflare Pages: Edit) i podmiana sekretu `CLOUDFLARE_API_TOKEN` w repo; inaczej wdrożenia strony zatrzymają się z błędem.
+
+## Do przemyślenia: portfolio i Pachnę na Cloudflare Pages (Claude 02.01.2027)
+- Po migracji Vitalio kredyty Netlify (17 do 24.01) zostały tylko dla portfolio i Pachnę. Przeniesienie ich tą samą drogą (workflow z wrangler, domena w Cloudflare) usunęłoby temat kredytów w całości. Decyzja Janka; portfolio dostanie link do vitalio-app.com z utm_source=portfolio przy wdrożeniu po 24.01 (zlecone w osobnym czacie).
