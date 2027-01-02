@@ -1,0 +1,39 @@
+# Cloudflare Pages (decyzja Janka 02.01.2027): hosting strony bez limitu transferu i zapytań, zamiast kredytów Netlify.
+# main = produkcja (vitalio-app.com), staging = podgląd staging.<projekt>.pages.dev (noindex). Commit z [skip ci] nie wdraża.
+# Repo używa obiektów SHA-256 (actions/checkout ich nie obsługuje), więc zwykły clone. Build tylko na bibliotece standardowej.
+# Sekrety: CLOUDFLARE_API_TOKEN (uprawnienie Cloudflare Pages: Edit) i CLOUDFLARE_ACCOUNT_ID; bez nich krok wdrożenia się pomija.
+name: Cloudflare Pages
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Clone
+        run: git clone --depth 1 --branch "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        working-directory: site
+        env:
+          HOST: cloudflare
+          NOINDEX: ${{ github.ref_name != 'main' && '1' || '' }}
+        run: python3 tools/build.py
+      - name: Deploy
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::warning::Brak sekretów Cloudflare, pomijam wdrożenie"; exit 0; fi
+          npx --yes wrangler@4 pages project list | grep -qw vitalio || npx --yes wrangler@4 pages project create vitalio --production-branch main
+          npx --yes wrangler@4 pages deploy dist --project-name vitalio --branch "${{ github.ref_name }}" --commit-dirty=true

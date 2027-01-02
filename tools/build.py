@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 # Adres produkcyjny: kanoniczne linki, Open Graph i mapa strony zawsze wskazują stronę główną (także w podglądach Netlify).
 SITE = (os.environ.get("SITE_URL") or "https://vitalio-app.com").rstrip("/")  # własna domena od 27.12.2026 (Cloudflare), stary adres *.netlify.app przekierowuje
+# Hosting: Cloudflare Pages od 02.01.2027 (HOST=cloudflare w .github/workflows/pages.yml), wcześniej Netlify.
+CLOUDFLARE = os.environ.get("HOST") == "cloudflare"
 import hashlib
 import base64
 import re
@@ -1201,7 +1203,10 @@ def main():
     # Podgląd staging--vitalio-android.netlify.app to inny host, więc działa dalej.
     # utm_source=stary-adres (Janek 29.12.2026): w Umami widać wejścia ze starego adresu, czyli głównie z aplikacji do 1.13.2
     # (mają go wbudowanego i nie dopisują UTM) oraz ze starych linków; strony mają canonical, więc dla Google adres zostaje czysty.
-    (DIST / "_redirects").write_text("https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat?utm_source=stary-adres 301!\n"
+    # Cloudflare Pages (HOST=cloudflare, od 02.01.2027) nie obsługuje przekierowań po nazwie hosta; stary adres *.netlify.app
+    # zostaje na Netlify (ostatnie tamtejsze wdrożenie ma tę regułę).
+    old_host = "" if CLOUDFLARE else "https://vitalio-android.netlify.app/* https://vitalio-app.com/:splat?utm_source=stary-adres 301!\n"
+    (DIST / "_redirects").write_text(old_host +
                                      "/polec /index.html 200\n/polec/ /index.html 200\n"
         + "".join(f"/apk/vitalio-{r['version']}.apk {dl_url(r)} 302\n" for r in RELEASES), encoding="utf-8")
     shutil.copy(ROOT / "releases.json", DIST / "releases.json")
@@ -1227,7 +1232,19 @@ def main():
     ua_src, ua_conn = (" https://cloud.umami.is", " https://*.umami.is https://*.umami.dev") if UMAMI_ID else ("", "")
     csp = ("default-src 'self'; img-src 'self' data:; style-src 'self' " + csp_hash(CSS) + "; script-src 'self' " + csp_hash(THEME_JS) + ua_src +
            "; font-src 'self'; connect-src 'self'" + ua_conn + "; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests")
-    (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n", encoding="utf-8")
+    # Na Netlify pozostałe nagłówki są w netlify.toml; Cloudflare Pages czyta tylko _headers, więc tam dopisujemy je tutaj.
+    # Podgląd (NOINDEX=1, np. staging) nie trafia do wyszukiwarek.
+    extra = ""
+    if CLOUDFLARE:
+        extra = ("  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n"
+                 "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  Strict-Transport-Security: max-age=31536000\n"
+                 + ("  X-Robots-Tag: noindex\n" if os.environ.get("NOINDEX") else "")
+                 + "/apk/*\n  Content-Type: application/vnd.android.package-archive\n  Content-Disposition: attachment\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "/assets/app.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "/assets/img/*\n  Cache-Control: public, max-age=604800\n"
+                 "/releases.json\n  Cache-Control: public, max-age=300\n  Access-Control-Allow-Origin: *\n")
+    (DIST / "_headers").write_text(f"/*\n  Content-Security-Policy: {csp}\n" + extra, encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": "Vitalio", "short_name": "Vitalio", "description": T["pl"]["desc"], "start_url": "/", "lang": "pl",
         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
