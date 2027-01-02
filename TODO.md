@@ -201,3 +201,9 @@ Bariera instalacji APK (Janek 27.12.2026, obserwacja: instalacja u szwagierki: o
 - W app.js: gdy `utm_source=aplikacja`, porównać `utm_campaign` (wersja, od 1.14.0) z najnowszą wersją znaną stronie (releases.json przy buildzie). Brak `utm_campaign` przy `utm_source=aplikacja` = wersja sprzed 1.14.0, czyli też nieaktualna.
 - Komunikat nad treścią (PL/EN): „Wygląda na to, że masz Vitalio X. Dostępna jest wersja Y.” + przycisk pobierania i zdanie, że aktualizacja zachowuje dane (instalacja na starą wersję). Zamykany; bez komunikatu, gdy wersja równa lub nowsza (np. ze stagingu). Nie na /kawa/.
 - Wszystko w przeglądarce, nic nie jest wysyłane poza ewentualnym zdarzeniem Umami `stara-wersja` {wersja}; jedno zdanie w polityce prywatności, jeśli dodamy zdarzenie. Test na stagingu z parametrami.
+
+## Kolejka: rekord DMARC dla vitalio-app.com (Claude 02.01.2027, niepilne)
+- Zalecenie Cloudflare DNS: rekord TXT `_dmarc` (np. `v=DMARC1; p=quarantine; rua=...`), utrudnia podszywanie się pod kontakt@vitalio-app.com. Poczta przez Cloudflare Email Routing (SPF i DKIM już są). Do zrobienia przez Janka w panelu DNS.
+
+## Przypomnienie: token Cloudflare `vitalio-pages` wygasa 02.01.2028
+- Przed tą datą nowy token (Cloudflare Pages: Edit) i podmiana sekretu `CLOUDFLARE_API_TOKEN` w repo; inaczej wdrożenia strony zatrzymają się z błędem.
